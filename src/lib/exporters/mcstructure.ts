@@ -2,8 +2,8 @@
  * Export als .mcstructure (Bedrock): lässt sich mit einem Konstruktionsblock laden
  * (der Import-Knopf dafür existiert nur unter Windows).
  *
- * Experimentell: Die Zuordnung der Blockzustände ist gegen Wiki und GeyserMC
- * geprüft, das Laden im Spiel aber noch nicht.
+ * Geprüft: Der offizielle Server (26.62 und 26.71) lädt alle Baupläne des Katalogs
+ * mit genau den Blockzuständen, die hier hineingeschrieben werden.
  */
 import { javaToBedrock, type BedrockStateValue } from '../bedrock';
 import { formatBlockState } from '../blockstate';

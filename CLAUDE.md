@@ -76,6 +76,8 @@ Wichtige Zusammenhänge:
   und die GeyserMC-Tabelle geprüft. Eigenheiten: Kolben zählen Richtungen anders (2 = Süden,
   3 = Norden), Wandfackeln speichern die Gegenrichtung, Türen sind um 90° gedreht. Was sich nicht
   übersetzen lässt, landet als Hinweis am Paletteneintrag – nie stillschweigend verwerfen.
+- Seit 26.60 exportiert das Spiel `.mcstructure` in Version 2: `compression` = 1 heißt, `structure` ist
+  ein Byte-Feld mit zlib-gepacktem NBT. Beide Fassungen liest `importSchematic`.
 - Importierte Baupläne sind intern immer `stateSyntax: "java"`.
 - Lokale Importe (`localfarm.ts`) liegen in IndexedDB (`userFarms`) und stecken im Backup. Ein
   Import ist entweder eine eigene Farm (`lokal-…`) oder hängt an einer Katalog-Farm ohne Bauplan
@@ -90,8 +92,8 @@ Wichtige Zusammenhänge:
   in der Farm-Datei bleibt unverändert.
 - `exporters/litematic.ts` schreibt Litematica-Format 6 mit Datenversion 1.21 (liest jede
   aktuelle Mod-Version). Die Tests lesen jede exportierte Datei mit dem Importer zurück.
-- `exporters/mcstructure.ts` nutzt `javaToBedrock` aus `bedrock.ts`. Im Spiel ungetestet –
-  die Oberfläche sagt das auch. Neue Blöcke dort nur mit belegter Zuordnung ergänzen.
+- `exporters/mcstructure.ts` nutzt `javaToBedrock` aus `bedrock.ts`. Auf dem offiziellen Server
+  geprüft (26.62 und 26.71). Neue Blöcke dort nur mit belegter Zuordnung ergänzen.
 - `Preview3D.tsx` (three.js) wird erst beim Öffnen der 3D-Ansicht geladen.
 
 ### Texturen („Wie im Spiel“)

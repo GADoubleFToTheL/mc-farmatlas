@@ -9,6 +9,7 @@
 import { BED_COLORS, bedrockToJava, type BedrockValue } from '../bedrock';
 import { formatBlockState, isAir, type BlockState } from '../blockstate';
 import { bedrockVersionFromBlockVersion, javaVersionFromDataVersion } from '../dataversion';
+import { unzlib } from '../nbt';
 import type { ContainerContent, Edition } from '../schema';
 import { AIR, blockIndex, MAX_PALETTE, totalBlocks, trimStructure, type Size3, type Structure } from '../structure';
 
@@ -80,7 +81,7 @@ export function formatFromFileName(fileName: string): SchematicFormat | null {
 function formatFromRoot(root: Nbt): SchematicFormat | null {
   if (isRecord(root.Regions)) return 'litematic';
   if (isRecord(root.Schematic) || 'BlockData' in root || (isRecord(root.Blocks) && 'Palette' in root)) return 'schem';
-  if (isRecord(root.structure) && 'format_version' in root) return 'mcstructure';
+  if ('structure' in root && 'format_version' in root) return 'mcstructure';
   if ('blocks' in root && ('palette' in root || 'palettes' in root)) return 'nbt';
   return null;
 }
@@ -358,8 +359,17 @@ export async function importSchematic(bytes: Uint8Array, fileName: string): Prom
     throw new SchematicError('Unbekanntes Format. Unterstützt werden .litematic, .schem, .nbt und .mcstructure.');
   }
   if (format === 'mcstructure') {
-    if (!isRecord(root.structure)) throw new SchematicError('Die Datei ist keine gültige .mcstructure-Datei.');
-    return readBedrock(root);
+    let { structure } = root;
+    // Seit 26.60 exportiert das Spiel gepackt: `structure` ist dann ein Byte-Feld mit dem Inhalt als zlib-NBT.
+    if (int(root.compression) === 1 && ArrayBuffer.isView(structure)) {
+      try {
+        structure = await readNBT(await unzlib(structure, 8 * MAX_VOLUME), { littleEndian: true });
+      } catch {
+        throw new SchematicError('Die gepackten Blockdaten in der Datei sind beschädigt.');
+      }
+    }
+    if (!isRecord(structure)) throw new SchematicError('Die Datei ist keine gültige .mcstructure-Datei.');
+    return readBedrock({ ...root, structure });
   }
   return readJava(bytes, format, root);
 }

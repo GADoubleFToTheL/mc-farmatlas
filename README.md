@@ -44,7 +44,7 @@ Das Projekt entsteht in Phasen:
 - **3D-Ansicht:** Zeigt die ganze Farm oder den Stand bis zur gewählten Ebene. Ziehen dreht,
   zwei Finger zoomen, Antippen zeigt den Block.
 - **Blöcke wie im Spiel:** siehe nächster Abschnitt.
-- **Export:** Als `.mcstructure` für den Bedrock-Konstruktionsblock (noch nicht im Spiel getestet)
+- **Export:** Als `.mcstructure` für den Bedrock-Konstruktionsblock (auf dem offiziellen Server geprüft)
   oder als `.litematic` für die Java-Mod Litematica.
 - **Notizen:** Pro Farm eigene Notizen und die Koordinaten, an denen sie in deiner Welt steht.
 

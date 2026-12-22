@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { formatBlockState } from '../blockstate';
 import { computeMaterials } from '../materials';
-import { blueprintFromStructure, structureFromBlueprint, totalBlocks } from '../structure';
+import { blockAt, blueprintFromStructure, structureFromBlueprint, totalBlocks, type Structure } from '../structure';
+import type { Farm } from '../schema';
 import { formatFromFileName, importSchematic, SchematicError } from './schematic';
 
 const fixture = (name: string) =>
@@ -72,6 +73,22 @@ describe('importSchematic – echte .mcstructure-Datei (Bedrock)', () => {
     const r = await importSchematic(fixture('monument.mcstructure'), 'unbekannt');
     expect(r.format).toBe('mcstructure');
     expect(r.blockCount).toBe(94);
+  });
+});
+
+describe('importSchematic – gepackte .mcstructure-Datei (Bedrock ab 26.60)', () => {
+  it('liest denselben Bauplan heraus, der im Spiel stand', async () => {
+    const r = await importSchematic(fixture('bambusfarm-gepackt.mcstructure'), 'bambus.mcstructure');
+    const plan = structureFromBlueprint((JSON.parse(readFileSync(fileURLToPath(new URL('../../../data/farms/bambus-beobachter-kolben.json', import.meta.url)), 'utf8')) as Farm).blueprint!);
+    expect(r.structure.size).toEqual(plan.size);
+    const ids = (s: Structure) => [...s.blocks].map((_, i) => blockAt(s, i % s.size.x, Math.floor(i / (s.size.x * s.size.z)), Math.floor(i / s.size.x) % s.size.z).id);
+    expect(ids(r.structure)).toEqual(ids(plan));
+    expect((await importSchematic(fixture('bambusfarm-gepackt.mcstructure'), 'unbekannt')).blockCount).toBe(r.blockCount);
+  });
+
+  it('meldet beschädigte Daten verständlich', async () => {
+    const broken = fixture('bambusfarm-gepackt.mcstructure').map((b, i) => (i > 400 && i < 440 ? b ^ 0xff : b));
+    await expect(importSchematic(broken, 'x.mcstructure')).rejects.toThrow('beschädigt');
   });
 });
 
