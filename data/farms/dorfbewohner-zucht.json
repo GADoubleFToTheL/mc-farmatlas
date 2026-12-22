@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "id": "dorfbewohner-zucht",
+  "name": "Dorfbewohner-Zucht (Turm mit Kinderzimmer)",
+  "category": "villager-handel",
+  "outputs": [],
+  "tags": [
+    "Dorfbewohner",
+    "Zucht",
+    "Vermehrung",
+    "Kinder",
+    "Betten",
+    "Brot",
+    "Karotten",
+    "villager breeder",
+    "villager breeding"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Mindestens 97 Blöcke Abstand zu jedem Dorf und zu deiner Eisenfarm, sonst wird daraus ein gemeinsames Dorf (Minecraft Wiki, Village mechanics).",
+    "afk": {
+      "required": false,
+      "distance": "höchstens etwa 60 Blöcke entfernt, damit der Bereich geladen bleibt",
+      "note": "Du wirfst nur einmal je Durchgang Futter hinein. Danach reicht es, in der Nähe zu bleiben, bis die Kinder groß sind."
+    },
+    "mobs": [
+      "2 erwachsene Dorfbewohner"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Zwei Dorfbewohner wohnen oben im Turm, alle zehn Betten stehen unten im Zimmer. Haben die beiden genug zu essen und ist ein Bett frei, bekommen sie ein Kind. Vorn am Turm ist ein Spalt von einem Block Höhe: Kinder passen hindurch und fallen zwei Blöcke tief ins Zimmer, Erwachsene bleiben oben. Zurück kommt niemand, denn zwei Blöcke sind zum Springen zu hoch. Zwei Betten gehören den Eltern, die übrigen acht reichen für acht Kinder. Sind alle vergeben, hört es von selbst auf.",
+  "steps": [
+    {
+      "text": "Such dir einen ebenen Platz von 8 × 11 Blöcken. Ebene 1 ist der Boden, dort füllst du nur Löcher. Steht hinter dem Turm ein Hang von zwei Blöcken Höhe, kannst du die Eltern später einfach hineinschieben.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Baue den Sockel des Turms aus Bruchstein, 4 Blöcke breit, 3 tief und 2 hoch. Davor stehen links und rechts zwei Pfeiler, die später die Vorderwand tragen. Dazwischen bleibt der Boden frei.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Ziehe die Wände des Zimmers hoch: unten Bruchstein, darüber Glas, in den vier Ecken Bruchstein für die Fackeln. In die Mitte der Vorderseite kommen zwei Zauntore nebeneinander, so passt auch ein Boot hindurch. Türen taugen hier nicht, die öffnen Dorfbewohner selbst.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Stelle zehn Betten auf, fünf an jede Seite, mit dem Kopfende zur Wand. Die Reihe vor den Toren bleibt frei. Über jedem Bett müssen zwei Blöcke Luft sein, also kein Dach.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Setze die Turmwände auf den Sockel, innen bleiben 2 × 2 Blöcke. Die Vorderwand sitzt nur in der oberen Reihe und hängt zwischen den Pfeilern, einen Block vor der Kante des Sockels. Darunter bleibt der Spalt. Lass die Rückwand zunächst offen.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Setze Fackeln auf die vier Ecken des Zimmers und auf die Rückwand des Turms, damit drinnen keine Monster erscheinen. Bring an der Seite des Turms vier Leitern an, von dort wirfst du das Futter hinein.",
+      "layers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Hole zwei Dorfbewohner auf den Turm. Am einfachsten geht es mit einer Lore: Leg hinter den Turm eine Rampe aus zwei Stufen Erde mit Schienen und einer Antriebsschiene, fahr jeden einzeln hinauf und zerschlag oben die Lore. Schließ dann die Rückwand und räum die Rampe weg.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Wirf am Vormittag 40 Brote oder 160 Karotten über die Wand zu den beiden. Im Test waren nach fünf bis acht Minuten alle acht Kinder da. Sie laufen oben herum und fallen nach und nach ins Zimmer, spätestens zur Nacht schlafen alle unten.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Nach 20 Minuten ist jedes Kind erwachsen. Hol sie mit Boot oder Lore durch die Tore ab. Brich danach alle zehn Betten ab und stell sie wieder hin, erst dann sind sie frei. Mit dem nächsten Futter beginnt der nächste Durchgang.",
+      "layers": [
+        2
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Abgeholte Dorfbewohner behalten ihr Bett, solange sie geladen sind. Im Test standen acht von ihnen 55 Blöcke entfernt, und in acht Minuten Tageslicht kam trotz Futter kein einziges neues Kind. Nach dem Abbrechen und Aufstellen der Betten ging es sofort weiter.",
+    "Der Sockel darf nicht bis unter die Vorderwand reichen. Im ersten Versuch gab es dort eine Stufe im Spalt: Auf beiden Versionen blieb ein Kind darauf stehen und erstickte, als es erwachsen wurde.",
+    "Stell kein Bett in den Turm. Ein Kind könnte dort sein Bett finden, oben bleiben und als Erwachsener nicht mehr durch den Spalt passen.",
+    "Nachts schlafen alle, dann kommt auch bei vollem Bauch kein Kind. Wirf das Futter am Vormittag hinein, sonst verteilt sich der Durchgang auf zwei Tage.",
+    "Auf Servern und Realms muss die Spielregel mobGriefing an sein. Ist sie aus, heben Dorfbewohner kein Futter auf.",
+    "Etwa jedes zehnte Kind wird ein Nichtsnutz im grünen Gewand, der nie einen Beruf annimmt. Plane für eine Handelshalle ein paar mehr ein."
+  ],
+  "editionNotes": {
+    "bedrock": "Gemessen und gedacht für die Bedrock Edition. Hier brauchen beide Eltern ein eigenes Bett und dazu jedes Kind ein freies, hinlaufen müssen die Eltern aber nicht. Auf Java ist der Bau nicht geprüft."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "ground": 1,
+    "palette": {
+      "d": "minecraft:dirt",
+      "b": "minecraft:cobblestone",
+      "L": "minecraft:ladder[facing=west]",
+      "K": "minecraft:red_bed[facing=west,part=head]",
+      "k": "minecraft:red_bed[facing=west,part=foot]",
+      "m": "minecraft:red_bed[facing=east,part=foot]",
+      "M": "minecraft:red_bed[facing=east,part=head]",
+      "T": "minecraft:oak_fence_gate[facing=south,open=false]",
+      "g": "minecraft:glass",
+      "t": "minecraft:torch"
+    },
+    "layers": [
+      [
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd",
+        "dddddddd"
+      ],
+      [
+        "..bbbb..",
+        ".Lbbbb..",
+        "..bbbb..",
+        "bbb..bbb",
+        "bKk..mMb",
+        "bKk..mMb",
+        "bKk..mMb",
+        "bKk..mMb",
+        "bKk..mMb",
+        "b......b",
+        "bbbTTbbb"
+      ],
+      [
+        "..bbbb..",
+        ".Lbbbb..",
+        "..bbbb..",
+        "bgb..bgb",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "g......g",
+        "bgg..ggb"
+      ],
+      [
+        "..bbbb..",
+        ".Lb..b..",
+        "..b..b..",
+        "t.b..b.t",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "t......t"
+      ],
+      [
+        "..bbbb..",
+        ".Lb..b..",
+        "..b..b..",
+        "..bbbb..",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "..t..t..",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........",
+        "........"
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des bekannten Prinzips: zwei Dorfbewohner mit Futter, freie Betten und ein Spalt, durch den nur Kinder passen. Kein fremder Plan übernommen, Maße und Spalt haben wir im Spiel ausprobiert."
+  },
+  "extras": [
+    {
+      "item": "Dorfbewohner",
+      "count": 2,
+      "note": "erwachsen"
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 40,
+      "note": "je Durchgang, oder 160 Karotten"
+    },
+    {
+      "item": "minecraft:minecart",
+      "count": 1,
+      "note": "mit einigen Schienen, um die Eltern hochzubringen"
+    },
+    {
+      "item": "Boot",
+      "count": 1,
+      "note": "zum Abholen, eine Lore geht auch"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Village mechanics (freie Betten, Abstand zwischen Dörfern)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Village_mechanics",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Villager (Vermehrung und Futter)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Villager#Breeding",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [],
+    "conditions": "Je eine Spielstunde auf beiden Versionen, jedes Mal 16 Kinder in zwei Durchgängen zu 8, der erste mit 40 Broten, der zweite mit 160 Karotten. Alle landeten unten im Zimmer, keines starb. Nach 27 und 50 Minuten wurden die Dorfbewohner im Zimmer per Befehl 55 Blöcke weit weggesetzt und die Betten neu aufgestellt. Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt."
+  }
+}
