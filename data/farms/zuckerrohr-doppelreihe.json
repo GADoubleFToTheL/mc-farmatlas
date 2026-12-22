@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "id": "zuckerrohr-doppelreihe",
+  "name": "Zuckerrohrfarm (Doppelreihe)",
+  "category": "pflanzen",
+  "outputs": [
+    "minecraft:sugar_cane"
+  ],
+  "tags": [
+    "Papier",
+    "Zucker",
+    "Raketen",
+    "Feuerwerk",
+    "Kolben",
+    "Beobachter",
+    "sugar cane farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Ebene Fläche von 17 × 8 Blöcken.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Du musst nichts tun. Das Zuckerrohr wächst, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": "Die Farm muss innerhalb der Simulationsdistanz liegen (gemessen mit 4 Chunks).",
+    "chunkAligned": false
+  },
+  "principle": "Zuckerrohr sammelt in Bedrock Wachstumsstufen und wächst nach 16 Stufen einen Block höher. In der Mitte jeder Reihe schaut ein Beobachter auf das unterste Stück Rohr und merkt jede einzelne Stufe. Er gibt dann einen kurzen Impuls an den Block hinter sich, darauf liegt Redstone-Staub, und alle 15 Kolben der Reihe stoßen einmal zu. Was inzwischen auf Höhe der Kolben gewachsen ist, bricht ab und fällt in den Kanal. Das Wasser läuft von beiden Enden zur Mitte, dort ziehen Trichter die Ernte in die Truhe. Das unterste Stück bleibt stehen und wächst nach.",
+  "steps": [
+    {
+      "text": "Such dir eine ebene Fläche. Stell die Truhe hin, die Vorderseite zeigt von der Farm weg. Setze dann die vier Trichter hintereinander: schleichen und jeweils auf den Behälter davor klicken, damit jeder zur Truhe zeigt. Lege rundherum den Boden aus Bruchstein.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Lege die beiden Erdreihen und außen daneben je eine Reihe Bruchstein. Setze an beide Enden des Kanals zwei Glasblöcke. Gieße dann in jede der vier Ecken des Kanals einen Eimer Wasser. Es fließt von beiden Enden zur Mitte und trifft sich über den Trichtern.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Baue außen auf jeder Seite die beiden Reihen aus Bruchstein, die äußere hängt seitlich an der inneren. In der Mitte der inneren Reihe sitzt ein Beobachter mit dem Gesicht zum Kanal. Stell dich dafür nach draußen und schau zum Kanal, dann sitzt er richtig herum.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Setze die Kolben auf die inneren Steinreihen. Stell dich dafür auf die Erdreihe gegenüber und schau über den Kanal, dann zeigt die Stoßfläche zum Wasser. Danach kommt die andere Seite dran.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Pflanze auf jeden Erdblock ein Zuckerrohr. Das geht nur, wenn das Wasser daneben schon steht.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Ziehe die Glaswände an beiden Enden hoch. Steig vorher aus dem Kanal, sonst bist du eingesperrt.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Steig mit ein paar Hilfsblöcken auf die Kolben und streue Redstone-Staub auf die äußeren Steinreihen, 15 Stück je Seite. Ab jetzt stoßen die Kolben von selbst.",
+      "layers": [
+        4
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Das mittlere Rohr jeder Reihe ist der Auslöser. Fehlt es vor dem Beobachter, bleibt die ganze Reihe stehen.",
+    "Die Kolben klacken im Schnitt alle anderthalb Minuten, auch wenn noch nichts gewachsen ist. Das ist richtig so, denn der Beobachter meldet jede Wachstumsstufe.",
+    "Mach die Reihen nicht länger als 15 Pflanzen. Das Wasser reicht von beiden Enden genau bis zu den Trichtern in der Mitte. Für mehr Ertrag baust du eine zweite Farm daneben.",
+    "Der Kanal muss zwei Blöcke breit sein. In einem Vorversuch mit nur einem Block Wasser kam rund ein Fünftel weniger in der Truhe an, der Rest blieb auf der Erde liegen.",
+    "Unter dem Redstone-Staub und hinter den Beobachtern müssen feste, undurchsichtige Blöcke liegen. Glas leitet den Impuls nicht weiter."
+  ],
+  "editionNotes": {
+    "bedrock": "Der Plan ist nur für Bedrock gedacht. In Java löst eine gerade Leitung aus Redstone-Staub die Kolben neben ihr nicht aus."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    "palette": {
+      "T": "minecraft:chest[facing=north]",
+      "H": "minecraft:hopper[facing=north]",
+      "S": "minecraft:cobblestone",
+      "D": "minecraft:dirt",
+      "G": "minecraft:glass",
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "O": "minecraft:observer[facing=south]",
+      "C": "minecraft:sugar_cane",
+      "o": "minecraft:observer[facing=north]",
+      "R": "minecraft:redstone_wire",
+      "P": "minecraft:piston[facing=south]",
+      "p": "minecraft:piston[facing=north]"
+    },
+    "layers": [
+      [
+        "........T........",
+        "........H........",
+        "SSSSSSSSHSSSSSSSS",
+        "SSSSSSSSHSSSSSSSS",
+        "SSSSSSSSHSSSSSSSS",
+        "SSSSSSSSSSSSSSSSS",
+        ".................",
+        "................."
+      ],
+      [
+        ".................",
+        ".SSSSSSSSSSSSSSS.",
+        ".DDDDDDDDDDDDDDD.",
+        "GW1234567654321WG",
+        "GW1234567654321WG",
+        ".DDDDDDDDDDDDDDD.",
+        ".SSSSSSSSSSSSSSS.",
+        "................."
+      ],
+      [
+        ".SSSSSSSSSSSSSSS.",
+        ".SSSSSSSOSSSSSSS.",
+        "GCCCCCCCCCCCCCCCG",
+        "G...............G",
+        "G...............G",
+        "GCCCCCCCCCCCCCCCG",
+        ".SSSSSSSoSSSSSSS.",
+        ".SSSSSSSSSSSSSSS."
+      ],
+      [
+        ".RRRRRRRRRRRRRRR.",
+        ".PPPPPPPPPPPPPPP.",
+        "G...............G",
+        "G...............G",
+        "G...............G",
+        "G...............G",
+        ".ppppppppppppppp.",
+        ".RRRRRRRRRRRRRRR."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns aus Beobachter, Kolbenreihe und Wasserkanal, wie es das Minecraft Wiki beschreibt. Die Anordnung mit zwei Reihen an einem gemeinsamen Kanal und dem Beobachter am untersten Rohr haben wir selbst für Bedrock ausgelegt und auf dem Server gemessen."
+  },
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:sugar_cane",
+        "perHour": 71
+      }
+    ],
+    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 143 (26.62) und 142 (26.71) Zuckerrohr. Liegen blieben dabei höchstens drei Stück."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 4,
+      "note": "Ein Eimer reicht, wenn du ihn viermal füllst."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Sugar cane farming",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Sugar_cane_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

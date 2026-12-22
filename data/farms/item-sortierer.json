@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "id": "item-sortierer",
+  "name": "Item-Sortierer (vier Sorten, erweiterbar)",
+  "category": "lager-sortierung",
+  "outputs": [],
+  "tags": [
+    "Sortieren",
+    "Sortieranlage",
+    "Lager",
+    "Fass",
+    "Truhe",
+    "Trichter",
+    "Filter",
+    "item sorter",
+    "storage"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Anlage arbeitet nur, solange du in der Nähe bist. Gehst du weg, macht sie später an derselben Stelle weiter."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Oben läuft eine Reihe Trichter von der Eingangstruhe zur Restkiste. Darunter hängt für jede Sorte ein Filtertrichter, in dem schon 41 Stück dieser Sorte und vier Platzhalter liegen, deshalb passt nichts anderes hinein. Kommt ein passendes Item dazu, meldet der Komparator genug Füllung, die Redstone-Fackel geht aus und der untere Trichter holt ein Item ins Fass. Was zu keinem Filter passt, fährt weiter in die Restkiste. Die kleine Schaltung links ist die Drossel: Sie lässt immer nur ein Item auf einmal in die Reihe, damit in Bedrock keines an seinem Filter vorbeirutscht.",
+  "steps": [
+    {
+      "text": "Such dir eine ebene Fläche, sieben Blöcke breit und sechs tief, und lass beim Bauen dahinter etwas Platz. Vorn ist die Seite mit den Fässern. Die unterste Ebene liegt im Boden: Unter jedem Repeater muss ein fester Block sein, auf gewachsenem Boden ist er schon da.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Leg hinten eine Reihe Stein, davor die vier Repeater und davor wieder eine Reihe Stein. Setz die Repeater von hinten, dann zeigen sie nach vorn, und lass sie auf der kürzesten Stufe. An die vordere Steinreihe hängst du vorn die vier Redstone-Fackeln. Die vier Steine ganz vorn sind der Sockel für die Fässer.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Stell die Fässer auf den Sockel, Deckel nach vorn. Klick dann schleichend mit je einem Trichter an die Rückseite der Fässer, so zeigt er ins Fass. Dahinter kommen drei Reihen Stein, die vorderste reicht links einen Block weiter. Auf die Steine ganz hinten streust du Redstone-Staub.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Jetzt die Filtertrichter: Sie sitzen auf den unteren Trichtern und zeigen nach hinten, nicht nach unten. Setz dafür an die Stelle des Komparators erst einen Hilfsblock, klick mit dem Trichter an seine Vorderseite und tausch den Hilfsblock dann gegen den Komparator. Den Komparator setzt du von vorn, dann liest er den Filtertrichter. Dahinter kommen zwei Reihen Redstone-Staub.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Bau links die Platte aus zwei mal drei Steinen für die Drossel und rechts neben den letzten Filtertrichter den Stein für die Restkiste.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Stell die Restkiste auf ihren Stein. Häng dann sechs Trichter von rechts nach links aneinander, jeder zeigt zum nächsten und der erste in die Kiste. Auf die Platte kommen Komparator und Repeater, beide von vorn gesetzt, dahinter ein Stein. Links daneben liegen zwei Redstone-Staub, und der Stein davor berührt den ersten Trichter der Reihe.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Füll jetzt die Filter. Benenne im Amboss einen Stapel von 16 Stöcken um, zum Beispiel in Platzhalter, das kostet zusammen nur eine Stufe. Öffne jeden Filtertrichter von vorn: Ins Feld ganz links kommen 41 Stück der gewünschten Sorte, in die vier anderen Felder je ein umbenannter Stock. Die vier Sorten im Plan sind nur ein Beispiel.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Stell zuletzt die Eingangstruhe auf den linken Trichter und leg zum Testen von jeder Sorte drei Stück hinein. Eines bleibt im unteren Trichter hängen, die anderen liegen kurz darauf im richtigen Fass.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Für mehr Sorten setzt du rechts vor der Restkiste beliebig viele gleiche Module an und verlängerst die obere Trichterreihe.",
+      "layers": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Lass die Drossel links nicht weg. Ohne sie rutschten im Test bei bunt gemischten kleinen Stapeln bis zu 93 von 200 Stück Kohle am Filter vorbei in die Restkiste.",
+    "Zeigt ein Filtertrichter nach unten statt nach hinten, läuft er leer und sein Filter nimmt danach alles an.",
+    "Nimm als Platzhalter etwas Umbenanntes, das bis 64 stapelt. Mit normalen Stöcken würde der Filter jeden Stock aus der Reihe mitnehmen.",
+    "Was nicht stapelt, kann kein Filter fassen: Werkzeug, Rüstung, Tränke und verzauberte Bücher landen immer in der Restkiste.",
+    "Items, die nur bis 16 stapeln, brauchen eine andere Menge: 10 statt 41 Stück. Mit Enderperlen und Eiern lief das im Test sauber.",
+    "Ist ein Fass voll, fährt der Überschuss in die Restkiste. Leere sie rechtzeitig, denn wenn auch sie voll ist, bleibt die Reihe stehen.",
+    "Auf 26.62 fehlten einem Filter nach 25-mal Weggehen und Wiederkommen zwei seiner 41 Items. Er füllt sich mit den nächsten passenden Items von selbst auf. Schau trotzdem ab und zu nach, ganz leer darf er nicht werden."
+  ],
+  "editionNotes": {
+    "bedrock": "Volle Trichterreihen schieben in Bedrock einen Teil der Items an den Filtern vorbei, Mojang behandelt das nicht als Fehler. Deshalb hat dieser Plan die Drossel. In Java ist er nicht geprüft."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 2,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "S": "minecraft:stone",
+      "r": "minecraft:redstone_wire",
+      "c": "minecraft:comparator[facing=south,mode=compare]",
+      "f": "minecraft:hopper[facing=north]",
+      "a": "minecraft:hopper[facing=south]",
+      "t": "minecraft:redstone_wall_torch[facing=south]",
+      "v": "minecraft:repeater[facing=north,delay=1]",
+      "k": "minecraft:hopper[facing=east]",
+      "K": "minecraft:chest[facing=south]",
+      "F": "minecraft:barrel[facing=south]",
+      "V": "minecraft:repeater[facing=south,delay=1]"
+    },
+    "layers": [
+      [
+        ".......",
+        "..SSSS.",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      [
+        "..SSSS.",
+        "..vvvv.",
+        "..SSSS.",
+        "..tttt.",
+        ".......",
+        "..SSSS."
+      ],
+      [
+        "..rrrr.",
+        "..SSSS.",
+        "..SSSS.",
+        ".SSSSS.",
+        "..aaaa.",
+        "..FFFF."
+      ],
+      [
+        ".......",
+        "SSrrrr.",
+        "SSrrrr.",
+        "SScccc.",
+        "..ffffS",
+        "......."
+      ],
+      [
+        ".......",
+        "rS.....",
+        "rV.....",
+        "Sc.....",
+        "kkkkkkK",
+        "......."
+      ],
+      [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "K......",
+        "......."
+      ]
+    ],
+    "containers": [
+      {
+        "x": 2,
+        "y": 3,
+        "z": 4,
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 41
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "z": 4,
+        "items": [
+          {
+            "item": "minecraft:coal",
+            "count": 41
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "z": 4,
+        "items": [
+          {
+            "item": "minecraft:redstone",
+            "count": 41
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "z": 4,
+        "items": [
+          {
+            "item": "minecraft:cobblestone",
+            "count": 41
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          },
+          {
+            "item": "Stock (umbenannt)",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "ground": 1
+  },
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Das Filtermodul ist der einfache Trichter-Sortierer aus dem Minecraft Wiki. Selbst ergänzt und im Spiel geprüft: vier Module nebeneinander, Eingangstruhe, Restkiste, Stützsteine und die Drossel, die immer nur ein Item in die Reihe lässt."
+  },
+  "extras": [
+    {
+      "item": "Amboss",
+      "count": 1,
+      "note": "zum Umbenennen der 16 Stöcke, kostet eine Stufe"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Hopper – Basic hopper item sorter",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Hopper#Item_sorter",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2.4,
+    "measured": [],
+    "conditions": "Geprüft wurde die Funktion. In allen acht Ausrichtungen liefen auf beiden Versionen je rund 700 bunt gemischte Items durch, und keines landete im falschen Behälter. Die Anlage schafft etwa 5.100 Items pro Stunde, also gut eines pro Sekunde. Auch mit einem vollen Fass und nach 25-mal Verlassen und Wiederkommen sortierte sie richtig."
+  }
+}

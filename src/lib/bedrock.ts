@@ -179,7 +179,7 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
   if (original === 'unpowered_repeater') props.powered = 'false';
   if (original.startsWith('lit_') && id !== 'jack_o_lantern') props.lit = 'true';
   if (original === 'unlit_redstone_torch') props.lit = 'false';
-  if (original === 'daylight_detector_inverted') props.inverted = 'true';
+  if (id === 'daylight_detector') props.inverted = String(original === 'daylight_detector_inverted');
   if (/_standing_sign$/.test(id)) id = id.replace(/_standing_sign$/, '_sign');
   if (/double_cut_copper_slab$/.test(id)) id = id.replace(/double_cut_copper_slab$/, 'cut_copper_double_slab');
   if (id.endsWith('_double_slab')) {

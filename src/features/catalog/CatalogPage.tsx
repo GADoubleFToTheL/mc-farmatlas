@@ -51,7 +51,7 @@ export function CatalogPage() {
 
   const heading: Record<GroupKey, { title: string; text: string }> = {
     'im-bau': { title: 'Im Bau', text: 'Hier hast du schon angefangen' },
-    bauplan: { title: 'Zum Nachbauen', text: 'Mit Bauplan und Materialliste. Ein Haken heißt: auf dem offiziellen Server gemessen.' },
+    bauplan: { title: 'Zum Nachbauen', text: 'Mit Bauplan und Materialliste. Ein Haken heißt: auf dem offiziellen Server geprüft.' },
     anleitung: { title: 'Nur mit Anleitung', text: 'Kein freier Bauplan, aber ein Video oder Artikel zum Nachbauen' },
     'andere-version': { title: `Für ${version} nicht bestätigt`, text: 'Kann mit einem Update kaputtgegangen sein. Zuletzt bestätigte stehen oben.' },
   };

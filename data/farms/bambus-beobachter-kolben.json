@@ -3,7 +3,7 @@
   "editions": {
     "bedrock": {
       "from": "1.21.0",
-      "to": "26.62"
+      "to": "26.71"
     },
     "java": {
       "from": "1.21",
@@ -166,7 +166,7 @@
   "principle": "Bambus wächst ohne Wasser Block für Block in die Höhe. Jeder Beobachter schaut auf die Stelle, an der der dritte Block erscheint, und gibt dann einen Impuls an den Redstone-Staub hinter sich. Der Staub versorgt die Blöcke hinter den Kolben mit Strom, und alle Kolben stoßen den Bambus auf Höhe des zweiten Blocks ab – alles darüber bricht mit ab. Der unterste Block bleibt stehen und wächst nach. Der Wasserkanal davor dient hier nur dem Transport zum Trichter.",
   "blueprintOrigin": {
     "kind": "standarddesign",
-    "note": "Eigene Umsetzung des verbreiteten Standarddesigns (Kolben auf Höhe 2, Beobachter auf Höhe 3), gleicher Aufbau wie die Zuckerrohrfarm. Das Wiki beschreibt das Prinzip, zeigt aber kein Schema. Noch nicht im Spiel getestet."
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns (Kolben auf Höhe 2, Beobachter auf Höhe 3), gleicher Aufbau wie die Zuckerrohrfarm. Das Wiki beschreibt das Prinzip, zeigt aber kein Schema."
   },
   "sources": [
     {
@@ -181,5 +181,21 @@
       "url": "https://minecraft.wiki/w/Bamboo",
       "license": "CC BY-NC-SA 3.0"
     }
-  ]
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:bamboo",
+        "perHour": 71
+      }
+    ],
+    "conditions": "Zwei gleiche Farmen liefen auf beiden Versionen je zwei Spielstunden: 127 und 152 Bambus auf 26.62, 144 und 141 auf 26.71. Frisch gepflanzt, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4."
+  }
 }

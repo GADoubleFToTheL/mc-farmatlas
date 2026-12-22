@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "id": "lohenfarm",
+  "name": "Lohenfarm am Spawner (Kolbentrichter)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:blaze_rod",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "Lohe",
+    "Lohenrute",
+    "Netherfestung",
+    "Spawner",
+    "XP",
+    "blaze farm",
+    "blaze rod",
+    "Brauen"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "nether"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Ein Lohen-Spawner in einer Netherfestung. Unter ihm brauchst du neun Blöcke Platz nach unten.",
+    "afk": {
+      "required": true,
+      "distance": "höchstens 16 Blöcke vom Spawner; der Raum unten in der Farm liegt nah genug",
+      "note": "Du musst selbst zuschlagen. Lohenruten und Erfahrung gibt es nur, wenn der Treffer von dir kommt."
+    },
+    "mobs": [],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Der Spawner lässt Lohen in einem Raum von 7 × 7 Blöcken entstehen, und sie sinken langsam nach unten. Dort liegen drei Kolbenringe übereinander, jeder enger als der darüber. Ein kleiner Taktgeber lässt alle 48 Kolben ständig vor- und zurückfahren. Jeder Stoß schiebt die Lohen ein Feld weiter zur Mitte, bis sie in einem Schacht von einem Block landen. Durch einen niedrigen Schlitz siehst du nur ihre Beine und schlägst zu. Die Lohenruten fallen durch zwei Trichter in die Truhe, die Erfahrung fliegt zu dir.",
+  "steps": [
+    {
+      "text": "Sichere zuerst den Spawner. Stelle rundherum mindestens zehn Kürbislaternen oder Leuchtsteine auf, bei so viel Licht entstehen keine Lohen. Der Spawner selbst ist schon da und bleibt stehen, er sitzt in Ebene 10 genau in der Mitte. Brich die Festung um ihn herum und darunter weg, bis der Bauplan Platz hat.",
+      "layers": [
+        10
+      ]
+    },
+    {
+      "text": "Zähle vom Spawner neun Blöcke gerade nach unten. Dort kommt der hintere Trichter hin, das ist der Startblock. Setze die Truhe und dahinter die beiden Trichter: Der hintere zeigt in den vorderen, der vordere in die Truhe. Lege rundherum den Boden aus unteren Stufen, darauf entstehen keine Monster.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Baue die Wände deines Raums und dahinter den Glasschacht. Lass den Schlitz von einem Block zwischen Schacht und Raum frei. Lege auf beide Trichter eine Eisenfalltür, geschlossen und in der unteren Hälfte. Auf der Seite gegenüber vom Schacht bleibt ein Eingang offen, ein Block breit und zwei Blöcke hoch.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Zieh die Wände einen Block höher. Hänge den Hebel innen an die linke Wand und leg ihn sofort um, dann steht der Takt still, bis alles fertig ist. Hinter denselben Wandblock (laut Plan auf der Nordseite) kommt die Redstone-Fackel, davor auf die Mauer ein Redstone-Staub.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Setze die Decke deines Raums und führe den Schacht weiter. Der Repeater sitzt über dem Hebelblock, zeigt nach Süden und wird einmal angeklickt (zwei Ticks). Setze die oberen Stufen, sie tragen gleich den Redstone-Staub.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Baue den kleinsten Kolbenring um das Feld von 3 × 3 Blöcken. Alle Kolben zeigen nach innen. Lege außen herum den Redstone-Staub.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Darüber kommt der mittlere Ring um 5 × 5 Blöcke, wieder mit Staub außen herum. Der Staub klettert über die oberen Stufen von Ebene zu Ebene. Setz daneben keine zusätzlichen Blöcke, sonst reißt die Leitung ab.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Setze den obersten Ring um 7 × 7 Blöcke und seinen Redstone-Staub.",
+      "layers": [
+        7
+      ]
+    },
+    {
+      "text": "Zieh die Wände rund um den Spawner hoch: eine Reihe fester Blöcke, drei Reihen Glas, wieder eine feste Reihe. Auf den Spawner kommt eine Säule bis zum Dach, damit keine Lohe auf ihm stehen bleibt.",
+      "layers": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "text": "Nimm jetzt von oben alle Lampen aus dem Raum und schließe das Dach. Ein Trank der Feuerresistenz hilft dabei, denn die ersten Lohen kommen schnell.",
+      "layers": [
+        13
+      ]
+    },
+    {
+      "text": "Geh in den Raum unten, schließe den Eingang hinter dir und leg den Hebel zurück. Die Kolben fangen an zu arbeiten. Stell dich dicht vor den Schlitz und schlag mit dem Schwert auf die Beine der Lohen.",
+      "layers": [
+        2,
+        3
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Nur dein Treffer zählt. Stirbt eine Lohe auf andere Weise, gibt es weder Lohenrute noch Erfahrung.",
+    "Lass die Eisenfalltüren auf den Trichtern nicht weg. Ohne sie fallen die Erfahrungskugeln in die Mulde des Trichters und bleiben dort liegen, im Test kam dann nur ein kleiner Teil beim Spieler an.",
+    "Bau die Lava-Lampe aus dem Wiki-Plan nicht nach. Im Test lief die Lava nach etwa neun Sekunden durch den Schacht bis in den Raum des Spielers.",
+    "Die Kolben laufen ohne Pause und sind laut. Mit dem Hebel hältst du sie an.",
+    "Der Eingang ist offen gezeichnet. Setz eine Tür oder zwei Blöcke davor, sonst kommen Witherskelette herein.",
+    "Mehr als 16 Blöcke vom Spawner entfernt entstehen keine Lohen."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Wiki führt den Grundplan ausdrücklich für die Bedrock Edition. In Bedrock starten alle Kolben im selben Takt, so ist die Schaltung auf beiden Versionen gelaufen."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 5,
+      "y": 0,
+      "z": 5
+    },
+    "palette": {
+      "t": "minecraft:smooth_stone_slab[type=bottom]",
+      "T": "minecraft:smooth_stone_slab[type=top]",
+      "f": "minecraft:cobblestone",
+      "g": "minecraft:glass",
+      "n": "minecraft:piston[facing=north]",
+      "s": "minecraft:piston[facing=south]",
+      "w": "minecraft:piston[facing=west]",
+      "e": "minecraft:piston[facing=east]",
+      "r": "minecraft:redstone_wire",
+      "x": "minecraft:spawner",
+      "h": "minecraft:hopper[facing=south]",
+      "p": "minecraft:repeater[facing=north,delay=2]",
+      "l": "minecraft:lever[face=wall,facing=east]",
+      "I": "minecraft:redstone_wall_torch[facing=north]",
+      "c": "minecraft:chest[facing=south]",
+      "k": "minecraft:iron_trapdoor[facing=north,half=bottom,open=false]"
+    },
+    "layers": [
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "....fff....",
+        "....fhf....",
+        "...ffhff...",
+        "..fttcttf..",
+        "..ftttttf..",
+        "..ftttttf..",
+        "...fffff..."
+      ],
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "....ggg....",
+        "....gkg....",
+        "...fgkgf...",
+        "..f.....f..",
+        "..f.....f..",
+        "..f.....f..",
+        "..fff.ff..."
+      ],
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "....ggg....",
+        "....g.g....",
+        "...fgggf...",
+        "..f.....f..",
+        ".fI.....f..",
+        "..fl....f..",
+        "..rff.ff..."
+      ],
+      [
+        "...........",
+        "...........",
+        "..TTTT.....",
+        "..T........",
+        "..T.ggg.T..",
+        "..T.g.g.T..",
+        "..TfgggfT..",
+        "..f.....f..",
+        "..fTTTTTf..",
+        "..pfffff...",
+        "..f.fff...."
+      ],
+      [
+        "...........",
+        "...TTTT....",
+        "..rrrr.....",
+        "..rfssff.T.",
+        ".Trf...wrT.",
+        ".Tre...wrT.",
+        ".Tre...frT.",
+        ".Trffnnfr..",
+        "..rrrrrrr..",
+        "....TTTT...",
+        "..........."
+      ],
+      [
+        "..TTTTTT...",
+        "...rrrr....",
+        "..fssssff.T",
+        "T.f.....wrT",
+        "Tre.....wrT",
+        "Tre.....wrT",
+        "Tre.....wrT",
+        "Tre.....f.T",
+        "T.ffnnnnf..",
+        "....rrrr...",
+        "...TTTTTT.."
+      ],
+      [
+        "..rrrrrr...",
+        "..ssssssf..",
+        ".f.......wr",
+        "re.......wr",
+        "re.......wr",
+        "re.......wr",
+        "re.......wr",
+        "re.......wr",
+        "re.......f.",
+        "..fnnnnnn..",
+        "...rrrrrr.."
+      ],
+      [
+        "...........",
+        ".fffffffff.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".fffffffff.",
+        "..........."
+      ],
+      [
+        "...........",
+        ".fgggggggf.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".fgggggggf.",
+        "..........."
+      ],
+      [
+        "...........",
+        ".fgggggggf.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g...x...g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".fgggggggf.",
+        "..........."
+      ],
+      [
+        "...........",
+        ".fgggggggf.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g...f...g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".g.......g.",
+        ".fgggggggf.",
+        "..........."
+      ],
+      [
+        "...........",
+        ".fffffffff.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f...f...f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".f.......f.",
+        ".fffffffff.",
+        "..........."
+      ],
+      [
+        "...........",
+        "...........",
+        "..fffffff..",
+        "..fffffff..",
+        "..fffffff..",
+        "..fffffff..",
+        "..fffffff..",
+        "..fffffff..",
+        "..fffffff..",
+        "...........",
+        "..........."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Schichtplan aus dem Minecraft Wiki (Bedrock Edition, nach einem Aufbau von Mumbo Jumbo). Geändert und im Spiel geprüft: Truhe hinter den Trichtern ergänzt, zwei Eisenfalltüren auf die Trichter gelegt, normale statt klebrige Kolben (es hängt kein Block daran), Bruchstein statt poliertem Andesit, die unterste Ebene ohne Aufgabe weggelassen. Die Lava-Lampe samt Knopf, Fackelturm und Werfern fehlt absichtlich: Im Wiki-Plan hängt ein Redstone-Staub dafür in der Luft, und die Lava läuft in den Raum des Spielers."
+  },
+  "extras": [
+    {
+      "item": "Schwert",
+      "count": 1,
+      "note": "je stärker, desto weniger Schläge; mit Plünderung mehr Lohenruten"
+    },
+    {
+      "item": "Kürbislaterne oder Leuchtstein",
+      "count": 10,
+      "note": "nur während des Bauens, damit keine Lohen entstehen"
+    },
+    {
+      "item": "Trank der Feuerresistenz",
+      "count": 2,
+      "note": "für das Öffnen und Schließen des Spawner-Raums"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Blaze farming – Bedrock Edition, Mumbo Jumbo's design",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Blaze_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:blaze_rod",
+        "perHour": 161
+      }
+    ],
+    "conditions": "Je eine Spielstunde pro Version: 123 Ruten aus 279 Lohen auf 26.62 und 199 Ruten aus 382 Lohen auf 26.71. Auch die Erfahrung kam an, der Testspieler stieg von Stufe 0 auf 39 und auf 44. Er stand im Raum unten und traf jede halbe Sekunde einmal mit 8 Schaden, so viel wie ein Diamantschwert ohne Verzauberung. Schwierigkeit Normal, Simulationsdistanz 4. Andere Monster waren abgeschaltet."
+  }
+}

@@ -86,7 +86,7 @@ export function FilterSheet({
       <Group title="Nur zeigen">
         <div>
           <Toggle checked={state.blueprintOnly} onChange={(blueprintOnly) => setCatalogState({ blueprintOnly })} label="Farmen mit Bauplan" />
-          <Toggle checked={state.testedOnly} onChange={(testedOnly) => setCatalogState({ testedOnly })} label="Farmen, die im Spiel gemessen sind" />
+          <Toggle checked={state.testedOnly} onChange={(testedOnly) => setCatalogState({ testedOnly })} label="Farmen, die im Spiel geprüft sind" />
           <Toggle
             checked={state.versionOnly}
             disabled={!versionLabel}

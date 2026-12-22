@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "id": "huehnerkocher",
+  "name": "Hühnerkocher (Lava über der Stufe)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:cooked_chicken",
+    "minecraft:feather"
+  ],
+  "tags": [
+    "Brathähnchen",
+    "Huhn",
+    "Hühnerfarm",
+    "Federn",
+    "Essen",
+    "chicken cooker",
+    "chicken farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Nichts Brennbares in der Nähe der Lava: kein Holz, keine Wolle, kein Laub.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Hühner legen nur Eier, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
+    },
+    "mobs": [
+      "Hühner: zwei zum Anfangen, gemessen mit 40"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Oben sitzen ausgewachsene Hühner auf einem Trichter und legen Eier. Der Trichter gibt jedes Ei an den Werfer darunter weiter. Komparator und Beobachter merken das und lassen den Werfer das Ei gleich in die Kammer daneben werfen; aus etwa jedem achten schlüpft ein Küken. In der Kammer liegt eine untere Stufe, und darüber steht Lava. Ein Küken auf der Stufe ist so klein, dass sein Kopf unter der Lava bleibt. Nach 20 Minuten ist es ausgewachsen, ragt in die Lava und wird gebraten. Das Warten lohnt sich, denn Küken lassen weder Fleisch noch Federn fallen. Fleisch und Federn saugt der Trichter durch die Stufe hindurch in die Truhe.",
+  "steps": [
+    {
+      "text": "Stell die Truhe auf. Setz den Trichter an ihre Rückseite: schleichen und auf die Truhe klicken, dann zeigt sein Auslauf zu ihr. Lege die übrigen Blöcke laut Plan dahinter und daneben.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Stell dich auf die Seite der Truhe und setz von dort den Beobachter, dann den Werfer davor. So schaut der Werfer zu dir und der Beobachter von dir weg. Hinter den Beobachter kommt ein Redstone-Staub.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Lege die Stufe auf den unteren Trichter, und zwar in die untere Hälfte des Blocks. Stell dann Glas um die Stufe und auf die Truhe. Unter Glas geht die Truhe weiter auf.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Klick schleichend von oben auf den Werfer und setz den zweiten Trichter, sein Auslauf zeigt nach unten. Dahinter kommt der Komparator auf den Beobachter, wieder von der Seite der Truhe aus gesetzt: Die zwei hinteren Fackeln zeigen zum Trichter. Der Block hinter dem Komparator gibt das Signal nach unten an den Staub weiter.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Zieh das Glas zwei Lagen hoch. Das Glas über dem Komparator setzt du schleichend. Lass nur den Platz über der Stufe oben noch offen.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Stell dich auf einen Hilfsblock neben die Farm und gieße die Lava von oben in die offene Stelle. Sie bleibt über der Stufe stehen. Setz gleich danach das letzte Glas darauf.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Jetzt kommen die Hühner in das Feld über dem oberen Trichter. Entweder du baust eine kleine Rampe: Mit Samen in der Hand folgen sie dir hinauf und fallen hinein. Oder du wirfst von oben Eier hinein, aus etwa jedem achten schlüpft ein Küken. Zwei Hühner reichen für den Anfang.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Oben kommen zwei Stufen darauf: eine auf das Glas über der Lava, die andere daneben als Deckel über die Hühner. Ohne Deckel springen sie heraus.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Nimm den Deckel ab und zu kurz ab und füttere die Hühner mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Diese Küken bleiben oben, werden groß und legen selbst Eier.",
+      "layers": [
+        5
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Die Stufe in der Kammer muss unten liegen. In der oberen Hälfte stehen schon die Küken in der Lava, und du bekommst nichts.",
+    "In den ersten 20 Minuten bleibt die Truhe leer. Die ersten Küken müssen erst wachsen.",
+    "Lava zündet Holz in der Nähe an. Bau die Farm nicht in ein Holzhaus und nimm Stufen aus Stein.",
+    "Der Werfer klickt nicht, obwohl Eier gelegt werden: Dann ist meist der Komparator oder der Beobachter verkehrt herum gesetzt.",
+    "Locke jedes Huhn einmal mit Samen. Hühner, die nie Futter gesehen haben, verschwinden, wenn du dich weit entfernst. Im Test waren sie bei 40 Blöcken Abstand nach kurzer Zeit alle weg. Gelockte und aus Eiern geschlüpfte Hühner sind geblieben.",
+    "Wenige Hühner bringen wenig. Im Test kam je Huhn etwa ein gebratenes Hühnchen pro Stunde zusammen."
+  ],
+  "editionNotes": {
+    "bedrock": "In Version 26.20 schleuderten geworfene Eier die Küken in die Lava. Mojang hat das mit 26.40 behoben, und im Test auf 26.62 und 26.71 ging kein Küken verloren.",
+    "java": "Nicht für Java gedacht: Dort verbrennt stehende Lava laut Wiki die meisten gebratenen Hühnchen, und mehr als 24 Tiere auf einem Block verletzen sich."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "c": "minecraft:chest[facing=west]",
+      "h": "minecraft:hopper[facing=west]",
+      "B": "minecraft:cobblestone",
+      "g": "minecraft:glass",
+      "s": "minecraft:cobblestone_slab[type=bottom]",
+      "D": "minecraft:dispenser[facing=west]",
+      "o": "minecraft:observer[facing=east]",
+      "r": "minecraft:redstone_wire",
+      "l": "minecraft:lava[level=0]",
+      "H": "minecraft:hopper[facing=down]",
+      "C": "minecraft:comparator[facing=west]"
+    },
+    "layers": [
+      [
+        ".B...",
+        "chBBB",
+        ".B..."
+      ],
+      [
+        ".g...",
+        "gsDor",
+        ".g..."
+      ],
+      [
+        ".gg..",
+        "glHCB",
+        ".gg.."
+      ],
+      [
+        ".gg..",
+        ".g.g.",
+        ".gg.."
+      ],
+      [
+        ".....",
+        ".ss..",
+        "....."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des verbreiteten Hühnerkochers. Das Minecraft Wiki beschreibt die Teile: untere Stufe über dem Trichter als Filter für Küken, Lava darüber, Werfer auf Höhe der Stufe und Komparator mit Beobachter statt eines Taktgebers. Anordnung und Maße sind von uns und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "minecraft:lava_bucket",
+      "count": 1
+    },
+    {
+      "item": "Huhn",
+      "count": 2,
+      "note": "zum Anfangen; gemessen haben wir mit 40"
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 32,
+      "note": "zum Locken und Füttern, zwei je Küken"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Egg farming – Chicken farming and cooking",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Egg_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "MCPE-238865: Eier schleudern Küken in Hühnerkochern",
+      "author": "Mojang Bug Tracker",
+      "url": "https://mojira.dev/MCPE-238865"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:cooked_chicken",
+        "perHour": 42
+      },
+      {
+        "item": "minecraft:feather",
+        "perHour": 40
+      }
+    ],
+    "conditions": "Je zwei Spielstunden auf beiden Versionen mit 40 Hühnern, gezählt ab der 20. Minute, wenn die ersten Küken groß sind: 47,5 gebratene Hühnchen pro Stunde auf 26.71 und 36,5 auf 26.62. Jedes gebratene Huhn kam in der Truhe an, von den 40 Hühnern oben ging keines verloren. Simulationsdistanz 4, Testspieler acht Blöcke entfernt, die Hühner waren von Anfang an ausgewachsen. In einem kürzeren Lauf mit 40 Blöcken Abstand lief die Farm genauso weiter."
+  }
+}

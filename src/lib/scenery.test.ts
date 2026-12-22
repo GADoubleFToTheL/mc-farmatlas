@@ -4,7 +4,7 @@ import { structureFromBlueprint } from './structure';
 
 describe('Kulisse', () => {
   it('legt eine Bodenplatte ringsum etwas größer als die Farm', () => {
-    const { structure, margin, y } = groundPlate({ size: { x: 20, y: 5, z: 4 } }, 'nether');
+    const { structure, margin, y } = groundPlate({ size: { x: 20, y: 5, z: 4 }, blocks: new Uint16Array(400) }, 'nether');
     expect(margin).toBe(2);
     expect(structure.size).toEqual({ x: 24, y: 1, z: 8 });
     expect(structure.palette[1]!.id).toBe('minecraft:netherrack');
@@ -13,10 +13,13 @@ describe('Kulisse', () => {
   });
 
   it('umrahmt eine Farm im Boden auf Höhe der Oberfläche', () => {
-    const { structure, y } = groundPlate({ size: { x: 3, y: 9, z: 2 }, ground: 9 }, 'overworld');
-    expect(y).toBe(8);
-    // 5 × 4 Platte mit einem Loch von 3 × 2
-    expect([...structure.blocks]).toEqual([1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]);
+    // Zwei Ebenen, die untere liegt im Boden: links ein Ring um eine Grube, rechts zwei Spalten frei
+    const farm = [1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0];
+    const { structure, y } = groundPlate({ size: { x: 5, y: 2, z: 3 }, blocks: Uint16Array.from([...farm, ...farm]), ground: 1 }, 'overworld');
+    expect(y).toBe(0);
+    const rows = Array.from({ length: 5 }, (_, z) => [...structure.blocks.slice(z * 7, z * 7 + 7)].join(''));
+    // Wo die Farm steht und in ihrer Grube liegt kein Boden, daneben schon
+    expect(rows).toEqual(['1111111', '1000111', '1000111', '1000111', '1111111']);
   });
 
   it('schaut von der Seite, auf der die Technik zu sehen ist', () => {

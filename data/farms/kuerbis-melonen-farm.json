@@ -1,56 +1,217 @@
 {
   "schema": 1,
-  "editions": {
-    "bedrock": {
-      "from": "1.21.0",
-      "to": "26.62"
-    },
-    "java": {
-      "from": "1.21",
-      "to": "26.3"
-    }
-  },
-  "rate": null,
-  "status": "ungeprueft",
-  "steps": [],
-  "pitfalls": [
-    "Im Feld der Pflanze muss Lichtlevel 9 oder mehr herrschen.",
-    "Ein Beobachter direkt über der Pflanze verhindert das Wachstum.",
-    "Sieht der Beobachter auch den Kolbenarm, löst die Farm in einer Dauerschleife aus."
-  ],
-  "blueprint": null,
-  "extras": [],
-  "blueprintOrigin": null,
   "id": "kuerbis-melonen-farm",
-  "name": "Kürbis- und Melonenfarm (automatisch)",
+  "name": "Kürbis- und Melonenfarm (Tageslicht-Takt)",
   "category": "pflanzen",
   "outputs": [
-    "minecraft:pumpkin",
-    "minecraft:melon_slice"
+    "minecraft:melon_slice",
+    "minecraft:pumpkin"
   ],
   "tags": [
     "Melone",
     "Kürbis",
-    "Handel"
+    "Handel",
+    "Smaragde",
+    "Kolben",
+    "pumpkin farm",
+    "melon farm"
   ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
   "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
   "requirements": {
     "dimension": [
       "overworld"
     ],
     "biome": null,
     "yLevel": null,
-    "specialLocation": null,
+    "specialLocation": "Freier Himmel über der Farm und ebener Boden, 13 × 7 Blöcke.",
     "afk": {
       "required": false,
       "distance": null,
-      "note": "Wächst nur in geladenen Chunks innerhalb der Simulationsdistanz."
+      "note": "Du musst nichts tun. Die Pflanzen wachsen, solange du in der Nähe bist."
     },
     "mobs": [],
-    "simulationDistance": null,
+    "simulationDistance": "Die Farm muss innerhalb der Simulationsdistanz liegen (gemessen mit 4 Chunks).",
     "chunkAligned": false
   },
-  "principle": "Die Pflanze steht auf Ackerboden und lässt ihre Frucht auf einem benachbarten Erd- oder Grasblock wachsen. Ein Kolben, der in die Frucht stößt, zerbricht sie zu Items. Automatische Farmen erkennen die neue Frucht mit einem Beobachter und sammeln die Items mit Trichtern oder einer Trichterlore unter dem Feld.",
+  "principle": "Kürbis- und Melonenpflanzen lassen ihre Frucht auf einem freien Erdblock direkt neben sich wachsen. Diese Erdblöcke liegen hier zwischen den Pflanzen, und hinter jedem sitzt ein Kolben. Den Takt gibt ein Tageslicht-Detektor. Sein Signal ändert sich etwa 30-mal am Tag, der Beobachter daneben macht daraus jedes Mal einen kurzen Impuls, und alle zehn Kolben stoßen zu. Liegt dort eine Frucht, zerbricht sie und rutscht in die mittlere Reihe. Darunter sitzen Trichter, die durch Wasser und Ackerboden hindurch alles aufsammeln und in die Truhe schieben.",
+  "steps": [
+    {
+      "text": "Die beiden untersten Ebenen liegen im Boden. Hebe für die mittlere Reihe einen Graben aus, zwei Blöcke tief und neun lang, dazu am Ende den Platz für die Truhe. Grabe direkt vor der Truhe noch ein Loch von einem Block Tiefe. Von dort aus kommst du später an die Truhe.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Stell die Truhe hinein und setze die neun Trichter der Reihe nach daran: schleichen und jeweils auf den Behälter davor klicken, damit alle zur Truhe zeigen.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Lege auf jeden zweiten Trichter einen Block Erde, angefangen direkt neben der Truhe: schleichen und auf den Trichter klicken. In die vier Lücken dazwischen kommt je ein Eimer Wasser. Der Platz direkt über der Truhe bleibt leer, sonst geht sie nicht auf.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Setze die Mauern und die Kolben. Stell dich dafür ins Beet und schau nach außen, dann zeigt jede Stoßfläche nach innen. An dem Ende ohne Truhe kommen die Querwand und die beiden Blöcke für Beobachter und Detektor dazu.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Steig auf die Mauern und arbeite von dort aus. Mach mit der Hacke Ackerboden aus der Erde in der Mitte und aus jedem zweiten Feld der beiden Reihen daneben, so wie im Plan. Die übrigen Felder bleiben Erde oder Gras, dort liegen später die Früchte.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Pflanze Melonenkerne in die beiden äußeren Reihen und Kürbiskerne in die mittlere. Setze danach die drei Glasblöcke auf der Seite der Truhe.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Decke das Beet mit Glas ab. Lege Redstone-Staub auf die äußeren Mauern und die Querwand. Setze den Beobachter so, dass sein Gesicht zum Detektor zeigt, und als Letztes den Tageslicht-Detektor.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Stelle zwei Fackeln auf das Glasdach. Mit ihrem Licht wachsen die Pflanzen auch nachts.",
+      "layers": [
+        5
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Der Tageslicht-Detektor braucht freien Himmel. In einer Höhle oder unter einem Dach kommt nie ein Impuls.",
+    "Nachts macht der Takt gut sieben Minuten Pause. Was dann reif wird, holen die Kolben am Morgen.",
+    "Lauf und spring nicht auf dem Ackerboden herum, sonst wird er wieder zu Erde. Hacke und pflanze deshalb von den Mauern aus.",
+    "Die ersten Früchte lassen auf sich warten, denn die Pflanzen müssen erst auswachsen. Knochenmehl hilft dabei, auf die Früchte selbst wirkt es nicht.",
+    "Beide Sorten landen in derselben Truhe. Leere sie ab und zu, sonst stauen sich die Trichter."
+  ],
+  "editionNotes": {
+    "bedrock": "Der Plan ist nur auf Bedrock gemessen."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 3
+    },
+    "ground": 2,
+    "palette": {
+      "T": "minecraft:chest[facing=west]",
+      "H": "minecraft:hopper[facing=west]",
+      "D": "minecraft:dirt",
+      "P": "minecraft:piston[facing=south]",
+      "S": "minecraft:cobblestone",
+      "R": "minecraft:redstone_wire",
+      "p": "minecraft:piston[facing=north]",
+      "A": "minecraft:farmland[moisture=7]",
+      "K": "minecraft:pumpkin_stem[age=7]",
+      "G": "minecraft:glass",
+      "M": "minecraft:melon_stem[age=7]",
+      "W": "minecraft:water[level=0]",
+      "O": "minecraft:observer[facing=east]",
+      "L": "minecraft:daylight_detector[inverted=false,power=0]",
+      "F": "minecraft:torch"
+    },
+    "layers": [
+      [
+        ".............",
+        ".............",
+        ".............",
+        "THHHHHHHHH...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".DADADADAD...",
+        ".AWAWAWAWA...",
+        ".DADADADAD...",
+        ".............",
+        "............."
+      ],
+      [
+        ".SSSSSSSSSS..",
+        ".PSPSPSPSPS..",
+        "G.M.M.M.M.S..",
+        "GK.K.K.K.KSSS",
+        "G.M.M.M.M.S..",
+        ".pSpSpSpSpS..",
+        ".SSSSSSSSSS.."
+      ],
+      [
+        ".RRRRRRRRRR..",
+        "..........R..",
+        ".GGGGGGGGGR..",
+        ".GGGGGGGGGROL",
+        ".GGGGGGGGGR..",
+        "..........R..",
+        ".RRRRRRRRRR.."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...F...F.....",
+        ".............",
+        ".............",
+        "............."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns: Kolben zerbrechen die Früchte, Trichter unter dem Beet sammeln sie ein. Den Takt über einen Tageslicht-Detektor nennt das Minecraft Wiki als eine Möglichkeit. Wir haben ihn gewählt, weil er im Vergleich auf dem Server mehr Kürbisse brachte als Beobachter an den Pflanzen. Die Anordnung selbst ist unsere. Der Plan stammt nicht aus dem verlinkten Video."
+  },
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:melon_slice",
+        "perHour": 153
+      },
+      {
+        "item": "minecraft:pumpkin",
+        "perHour": 24
+      }
+    ],
+    "conditions": "Zwei Spielstunden auf einem leeren Server mit Tag und Nacht, klarem Wetter, normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4. Die Pflanzen waren zu Beginn schon ausgewachsen. In der Truhe lagen danach 298 Melonenscheiben und 53 Kürbisse (26.62) sowie 313 und 44 (26.71)."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 4,
+      "note": "Ein Eimer reicht, wenn du ihn viermal füllst."
+    },
+    {
+      "item": "Hacke",
+      "count": 1,
+      "note": "Zum Anlegen der 13 Felder Ackerboden."
+    }
+  ],
   "sources": [
     {
       "title": "Tutorial: Pumpkin and melon farming",

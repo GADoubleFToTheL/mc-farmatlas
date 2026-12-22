@@ -56,14 +56,14 @@ export function FarmCard({ summary, favorite, doneLayers }: { summary: FarmSumma
           {title}
           {detail && <span className="block text-sm font-normal text-muted">{detail}</span>}
         </h3>
-        {main && (
+        {(main || measured) && (
           <p className="mt-1 flex items-start gap-1 text-sm">
             {measured && <Icon name="check" className="mt-0.5 size-4 shrink-0 text-accent" />}
             <span>
-              {main.perHour !== null && measured ? `${main.perHour.toLocaleString('de-DE')} ` : ''}
-              {displayName(main.item)}
-              {main.perHour !== null && measured && <span className="text-muted"> pro Stunde</span>}
-              {measured && <span className="sr-only"> (im Spiel gemessen)</span>}
+              {main?.perHour != null && measured ? `${main.perHour.toLocaleString('de-DE')} ` : ''}
+              {main ? displayName(main.item) : 'im Spiel geprüft'}
+              {main?.perHour != null && measured && <span className="text-muted"> pro Stunde</span>}
+              {main && measured && <span className="sr-only"> (im Spiel geprüft)</span>}
             </span>
           </p>
         )}

@@ -103,7 +103,8 @@ describe('exportMcstructure', () => {
       if (!result.ok || !result.farm.blueprint) continue;
       const structure = structureFromBlueprint(result.farm.blueprint);
       const { bytes, warnings } = exportMcstructure(structure, { bedrockVersion: '26.62' });
-      expect(warnings, file).toEqual([]);
+      // Filter-Items muss man im Spiel selbst einlegen; das sagt der Export dazu.
+      expect(warnings, file).toEqual(structure.containers?.length ? [expect.stringContaining('Inhalt von Behältern')] : []);
       const back = await importSchematic(bytes, `${result.farm.id}.mcstructure`);
       expect(back.format).toBe('mcstructure');
       expect(back.mcVersion).toBe('26.62');

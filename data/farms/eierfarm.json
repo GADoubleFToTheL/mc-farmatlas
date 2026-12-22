@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "eierfarm",
+  "name": "Eierfarm (Trichter unter dem Hühnerstall)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:egg"
+  ],
+  "tags": [
+    "Ei",
+    "Eier",
+    "Huhn",
+    "Hühner",
+    "Kuchen",
+    "Kürbiskuchen",
+    "Anfänger",
+    "egg farm",
+    "chicken"
+  ],
+  "editions": {
+    "java": {
+      "from": "1.21",
+      "to": "26.3"
+    },
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 1,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Hühner legen nur Eier, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
+    },
+    "mobs": [
+      "Hühner: zwei zum Anfangen, gemessen mit 20"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Ein ausgewachsenes Huhn legt alle fünf bis zehn Minuten ein Ei, ganz ohne Futter. Hier stehen alle Hühner auf demselben Trichter. Er saugt jedes Ei sofort ein und gibt es an die große Truhe weiter. Die Glaswand ist zwei Blöcke hoch, darüber springt kein Huhn. Auf Bedrock dürfen viele Hühner auf einem Block stehen, ohne sich zu verletzen. Deshalb kommt die Farm mit so wenig Platz aus.",
+  "steps": [
+    {
+      "text": "Stell zwei Truhen nebeneinander, sie werden zu einer großen Truhe.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Setz den Trichter an die Rückseite der Truhe: schleichen und auf die Truhe klicken, dann zeigt sein Auslauf zu ihr. Lege an seine drei freien Seiten je einen Block.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Zieh rund um den Trichter zwei Lagen Glas hoch. Ein Glas steht auf der Truhe, das setzt du schleichend. Sie geht trotzdem auf. Oben bleibt der Schacht offen, das ist der Eingang.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Bau aus ein paar Blöcken eine kleine Treppe bis zum oberen Glasrand. Halte Samen in der Hand: Die Hühner folgen dir hinauf und fallen in den Schacht. Hast du noch keine Hühner in der Nähe, wirf Eier hinein. Aus etwa jedem achten schlüpft ein Küken.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Bei rund 20 Hühnern kannst du aufhören. Nimm danach die Treppe weg.",
+      "layers": [
+        3
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Der Auslauf des Trichters muss zur Truhe zeigen. Zeigt er woandershin, läuft der Trichter voll, und die übrigen Eier verschwinden nach fünf Minuten.",
+    "Küken legen nicht. Nach dem Schlüpfen dauert es 20 Minuten, bis aus ihnen Legehühner werden.",
+    "Eine Lage Glas reicht nicht, einen Block hoch springen Hühner. Mit zwei Lagen ist im Test keines entkommen.",
+    "Eier stapeln sich nur bis 16. Bei 20 Hühnern ist die große Truhe nach gut fünf Stunden voll.",
+    "Locke jedes Huhn einmal mit Samen. Hühner, die nie Futter gesehen haben, verschwinden auf Bedrock, wenn du dich weit entfernst. Im Test waren bei 40 Blöcken Abstand nach kurzer Zeit alle 20 weg, nach dem Locken blieben alle 20.",
+    "Hühner aus warmen und kalten Biomen legen braune und blaue Eier. Die stapeln sich getrennt und füllen die Truhe schneller."
+  ],
+  "editionNotes": {
+    "java": "In Java verletzen sich Tiere, wenn mehr als 24 auf einem Block stehen. Halte dort höchstens 24 Hühner in dem Schacht. Gemessen haben wir nur auf Bedrock."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 2,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "c": "minecraft:chest[facing=east,type=left]",
+      "C": "minecraft:chest[facing=east,type=right]",
+      "h": "minecraft:hopper[facing=east]",
+      "B": "minecraft:cobblestone",
+      "g": "minecraft:glass"
+    },
+    "layers": [
+      [
+        ".Bc",
+        "BhC",
+        ".B."
+      ],
+      [
+        ".g.",
+        "g.g",
+        ".g."
+      ],
+      [
+        ".g.",
+        "g.g",
+        ".g."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Schichtplan „3x3x4 Automatic Farm“ aus dem Minecraft Wiki. Die drei Blöcke neben dem Trichter sind von uns, damit das Glas auch ohne Erdboden darunter Halt hat. Die Richtung von Truhe und Trichter ergibt sich aus der Funktion."
+  },
+  "extras": [
+    {
+      "item": "Huhn",
+      "count": 2,
+      "note": "zum Anfangen; gemessen haben wir mit 20"
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 40,
+      "note": "zum Locken und Füttern, zwei je Küken"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Egg farming – 3x3x4 Automatic Farm",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Egg_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:egg",
+        "perHour": 157
+      }
+    ],
+    "conditions": "Je zwei Spielstunden auf beiden Versionen mit 20 ausgewachsenen Hühnern (315 und 313 Eier). Kein Ei blieb liegen, kein Huhn ist aus dem oben offenen Schacht entkommen, auch nicht, als der Testspieler mit Samen davorstand. Die Truhe ließ sich mit dem Glas darüber öffnen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt."
+  }
+}

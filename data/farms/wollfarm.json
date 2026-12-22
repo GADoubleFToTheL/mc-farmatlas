@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "id": "wollfarm",
+  "name": "Wollfarm (ein Schaf je Farbe)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:white_wool"
+  ],
+  "tags": [
+    "Wolle",
+    "Schaf",
+    "Schafe",
+    "Farbe",
+    "Teppich",
+    "Bett",
+    "Banner",
+    "Schere",
+    "wool farm",
+    "sheep farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Eine Wiese. Dann ist das Gras schon da, und du brauchst kein Werkzeug mit Behutsamkeit.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Das Schaf frisst nur, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
+    },
+    "mobs": [
+      "1 Schaf je Modul"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Ein Schaf steht auf einem einzelnen Grasblock. Ab und zu frisst es das Gras ab: Seine Wolle wächst nach, und aus dem Grasblock wird Erde. Der Beobachter daneben sieht das und löst den Werfer aus, dessen Schere das Schaf sofort schert. Die Wolle fällt auf den Block, und die Trichterlore darunter saugt sie durch den Block hindurch ein. Über Trichter und Truhe kommt sie bei dir an. Das Gras der sieben Nachbarblöcke wächst auf die Erde zurück, dann geht es von vorn los.",
+  "steps": [
+    {
+      "text": "Such dir eine Wiese. Die unteren drei Ebenen liegen in der Erde: Erde und Gras im Plan sind schon da und bleiben stehen. Grab nur die Stellen aus, an denen der Plan leer ist oder einen anderen Block zeigt, dazu den Grasblock in der Mitte.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Häng die Leitern in den Einstieg und stell unten die Truhe auf. Klick dann schleichend von oben auf die Rückseite der Truhe und setz den Trichter, so zeigt sein Auslauf zu ihr.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Leg schleichend die Schiene auf den Trichter und setz die Trichterlore darauf. Mach das jetzt, solange der Schacht von oben offen ist. Die Lore rollt nicht weg, denn vor und hinter ihr ist Erde.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Schließ den Schacht über der Lore mit einem Block Erde. Er wird später von selbst wieder zu Gras.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Steig in das Loch hinter dem mittleren Block, schau zu ihm und setz den Beobachter. Sein Gesicht muss zum mittleren Block zeigen. Dahinter kommt der feste Block und darauf ein Redstone-Staub.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Stell dich zwei Blöcke vor die Mitte und setz den Werfer auf den Beobachter, seine Öffnung zeigt zum Platz des Schafs. Leg neun Scheren hinein, für den Anfang reicht auch eine. Stell die Fackel auf: Gras wächst nur bei Licht nach, ohne sie steht die Farm nachts still.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Jetzt kommt das Schaf. Bau das Glas zuerst nur gegenüber vom Werfer und lass die beiden Seiten offen. Geh mit Weizen in der Hand durch die Lücke, das Schaf läuft dir nach. Steht es auf dem mittleren Block, schließ beide Seiten zwei Lagen hoch. Mit einer Leine geht es noch leichter.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Für jede Farbe baust du ein eigenes Modul daneben. Färbe das Schaf vor dem Einsperren: Farbstoff in die Hand nehmen und auf das Schaf klicken. Die Farbe bleibt, auch die nachwachsende Wolle hat sie."
+    }
+  ],
+  "pitfalls": [
+    "Die Trichterlore muss genau unter dem Schaf stehen. Ein normaler Trichter saugt nicht durch einen vollen Block hindurch, dann bleibt die Wolle liegen.",
+    "Lass rundherum Gras stehen. Mit drei statt sieben Grasblöcken als Nachbarn kam im Test nur ein Drittel der Wolle an, weil die Erde viel langsamer zuwächst.",
+    "Eine Schere hält 238 Schuren. Neun Scheren reichen damit für rund 100 Spielstunden. Danach steht die Farm still, bis du neue in den Werfer legst.",
+    "Zeigt der Beobachter in die falsche Richtung, passiert nichts. Sein Gesicht schaut zum mittleren Block, der rote Punkt nach hinten.",
+    "Schafe springen einen Block hoch. Zwei Lagen Glas halten sie fest.",
+    "Ist in deiner Welt die Spielregel mobGriefing aus, bleibt das Gras beim Fressen stehen, und der Beobachter merkt nichts."
+  ],
+  "editionNotes": {
+    "bedrock": "Eine unbestätigte Fehlermeldung aus Version 26.51 sagt, das Gras werde beim Fressen nicht mehr zu Erde (MCPE-242938). Im Test auf 26.62 und 26.71 lief alles wie beschrieben.",
+    "java": "Das Wiki beschreibt den Aufbau ohne Unterschied zwischen den Editionen. Gemessen haben wir nur auf Bedrock."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "d": "minecraft:dirt",
+      "L": "minecraft:ladder[facing=south]",
+      "c": "minecraft:chest[facing=west]",
+      "h": "minecraft:hopper[facing=west]",
+      "G": "minecraft:grass_block",
+      "g": "minecraft:glass",
+      "r": "minecraft:rail[shape=north_south]",
+      "B": "minecraft:cobblestone",
+      "D": "minecraft:dispenser[facing=west]",
+      "o": "minecraft:observer[facing=west]",
+      "w": "minecraft:redstone_wire",
+      "t": "minecraft:torch"
+    },
+    "layers": [
+      [
+        "ddddd",
+        "Lchdd",
+        "ddddd"
+      ],
+      [
+        "ddddd",
+        "L.rdd",
+        "ddddd"
+      ],
+      [
+        "GGGGG",
+        "LGGoB",
+        "GGGGG"
+      ],
+      [
+        "..gt.",
+        ".g.Dw",
+        "..g.."
+      ],
+      [
+        "..g..",
+        ".g.g.",
+        "..g.."
+      ]
+    ],
+    "containers": [
+      {
+        "x": 3,
+        "y": 3,
+        "z": 1,
+        "items": [
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          },
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "ground": 3
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Umsetzung des einfachen Aufbaus aus dem Minecraft Wiki: Werfer über dem Beobachter, Grasblock davor, Staub auf dem Block dahinter, Trichterlore unter dem Gras. Trichter, Truhe, Einstieg mit Leitern, Fackel und das Gras rundherum sind von uns ergänzt und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "Schaf",
+      "count": 1,
+      "note": "je Farbe eines"
+    },
+    {
+      "item": "minecraft:hopper_minecart",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 1,
+      "note": "zum Anlocken"
+    },
+    {
+      "item": "Farbstoff",
+      "count": 1,
+      "note": "nur, wenn du bunte Wolle willst"
+    },
+    {
+      "item": "Schaufel",
+      "count": 1
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Wool farming – How to build a simple automatic wool farm",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Wool_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:white_wool",
+        "perHour": 42
+      }
+    ],
+    "conditions": "Je zwei Spielstunden auf beiden Versionen mit Tag und Nacht, drei gleiche Module mit je einem Schaf nebeneinander. Die Zahl gilt für ein Modul (250 Wolle auf 26.71 und 252 auf 26.62 aus sechs Modulstunden), jede Farbe kam gleich gut an. Keine Wolle blieb liegen, kein Schaf ist entkommen. In einem eigenen Test hielt eine Schere 238 Schuren. Simulationsdistanz 4, Testspieler acht Blöcke entfernt."
+  }
+}

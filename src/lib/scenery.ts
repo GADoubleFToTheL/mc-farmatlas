@@ -13,14 +13,29 @@ const GROUND: Record<Dimension, string> = {
 
 /**
  * Eine Schicht Boden, ringsum etwas größer als die Farm. Gehört nicht zum Bauplan.
- * Liegt ein Teil der Farm im Boden, umrahmt die Schicht sie auf Höhe der Oberfläche.
+ * Liegt ein Teil der Farm im Boden, umschließt die Schicht sie auf Höhe der Oberfläche.
  */
-export function groundPlate({ size, ground = 0 }: Pick<Structure, 'size' | 'ground'>, dimension: Dimension): { structure: Structure; margin: number; y: number } {
+export function groundPlate(
+  { size, blocks: farm, ground = 0 }: Pick<Structure, 'size' | 'blocks' | 'ground'>,
+  dimension: Dimension,
+): { structure: Structure; margin: number; y: number } {
   const margin = Math.max(1, Math.round(Math.max(size.x, size.z) / 10));
   const plate: Size3 = { x: size.x + 2 * margin, y: 1, z: size.z + 2 * margin };
   const blocks = new Uint16Array(plate.x * plate.z).fill(1);
   if (ground > 0) {
     for (let z = 0; z < size.z; z++) blocks.fill(0, blockIndex(plate, margin, 0, z + margin), blockIndex(plate, margin + size.x, 0, z + margin));
+    // Freie Felder, die bis zum Rand reichen, hebt niemand aus: Dort bleibt der gewachsene Boden. Umbaute Gruben bleiben offen.
+    const todo: Array<[number, number]> = [];
+    for (let x = 0; x < size.x; x++) todo.push([x, 0], [x, size.z - 1]);
+    for (let z = 0; z < size.z; z++) todo.push([0, z], [size.x - 1, z]);
+    for (let cell = todo.pop(); cell; cell = todo.pop()) {
+      const [x, z] = cell;
+      if (x < 0 || z < 0 || x >= size.x || z >= size.z) continue;
+      const i = blockIndex(plate, x + margin, 0, z + margin);
+      if (blocks[i] !== 0 || farm[blockIndex(size, x, ground - 1, z)] !== 0) continue;
+      blocks[i] = 1;
+      todo.push([x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]);
+    }
   }
   return { margin, y: ground - 1, structure: { size: plate, syntax: 'java', palette: [AIR, { id: GROUND[dimension], props: {} }], blocks } };
 }

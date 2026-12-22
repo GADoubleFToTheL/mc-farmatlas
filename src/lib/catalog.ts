@@ -123,7 +123,7 @@ export interface CatalogFilter {
   sizeClasses: SizeClass[];
   afk: 'egal' | 'noetig' | 'nicht-noetig';
   blueprintOnly: boolean;
-  /** Nur Farmen, deren Ertrag auf dem offiziellen Server gemessen ist. */
+  /** Nur Farmen, die auf dem offiziellen Server gelaufen sind. */
   testedOnly: boolean;
   favoritesOnly: boolean;
 }

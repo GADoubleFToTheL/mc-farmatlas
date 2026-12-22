@@ -3,17 +3,32 @@
   "id": "zuckerrohr-beobachter-kolben",
   "name": "Zuckerrohrfarm (Beobachter + Kolben)",
   "category": "pflanzen",
-  "outputs": ["minecraft:sugar_cane"],
-  "tags": ["Papier", "Zucker", "Raketen"],
+  "outputs": [
+    "minecraft:sugar_cane"
+  ],
+  "tags": [
+    "Papier",
+    "Zucker",
+    "Raketen"
+  ],
   "editions": {
-    "bedrock": { "from": "1.21.0", "to": "26.62" },
-    "java": { "from": "1.21", "to": "26.3" }
+    "bedrock": {
+      "from": "1.21.0",
+      "to": "26.71"
+    },
+    "java": {
+      "from": "1.21",
+      "to": "26.3"
+    }
   },
   "difficulty": 2,
   "rate": null,
   "status": "ungeprueft",
   "requirements": {
-    "dimension": ["overworld", "end"],
+    "dimension": [
+      "overworld",
+      "end"
+    ],
     "biome": null,
     "yLevel": null,
     "specialLocation": null,
@@ -28,12 +43,42 @@
   },
   "principle": "Zuckerrohr wächst von selbst bis zu drei Blöcke hoch. Jeder Beobachter schaut auf die Stelle, an der der dritte Block erscheint. Wächst dort etwas, gibt er einen kurzen Impuls an den Redstone-Staub hinter sich. Der Staub versorgt die Blöcke hinter den Kolben mit Strom, und alle Kolben stoßen gleichzeitig das Zuckerrohr auf Höhe des zweiten Blocks ab. Der unterste Block bleibt stehen und wächst nach. Das abgebrochene Zuckerrohr fällt in den Wasserkanal davor und treibt zum Trichter.",
   "steps": [
-    { "text": "Setze die Truhe. Sie ist der Startblock und liegt später unter dem Trichter – halte den Zugang zu ihr frei.", "layers": [1] },
-    { "text": "Setze den Trichter auf die Truhe (schleichen und auf die Truhe klicken) und lege westlich davon den Boden des Wasserkanals.", "layers": [2] },
-    { "text": "Baue die Glaswände, lege die Erdreihe und setze die Wasserquelle ganz im Westen des Kanals. Das Wasser fließt genau bis über den Trichter.", "layers": [3] },
-    { "text": "Pflanze Zuckerrohr auf jeden Erdblock, ziehe die Glaswand höher und setze die Stützreihe hinter das Zuckerrohr.", "layers": [4] },
-    { "text": "Setze die Kolben mit der Stoßfläche zum Zuckerrohr (nach Norden) und dahinter eine Reihe fester Blöcke.", "layers": [5] },
-    { "text": "Setze die Beobachter auf die Kolben, Gesicht zum Zuckerrohr (nach Norden). Lege Redstone-Staub auf die festen Blöcke dahinter.", "layers": [6] }
+    {
+      "text": "Setze die Truhe. Sie ist der Startblock und liegt später unter dem Trichter – halte den Zugang zu ihr frei.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Setze den Trichter auf die Truhe (schleichen und auf die Truhe klicken) und lege westlich davon den Boden des Wasserkanals.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Baue die Glaswände, lege die Erdreihe und setze die Wasserquelle ganz im Westen des Kanals. Das Wasser fließt genau bis über den Trichter.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Pflanze Zuckerrohr auf jeden Erdblock, ziehe die Glaswand höher und setze die Stützreihe hinter das Zuckerrohr.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Setze die Kolben mit der Stoßfläche zum Zuckerrohr (nach Norden) und dahinter eine Reihe fester Blöcke.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Setze die Beobachter auf die Kolben, Gesicht zum Zuckerrohr (nach Norden). Lege Redstone-Staub auf die festen Blöcke dahinter.",
+      "layers": [
+        6
+      ]
+    }
   ],
   "pitfalls": [
     "Beobachter falsch herum: Das Gesicht muss zum Zuckerrohr zeigen, der rote Punkt nach hinten zum Redstone-Staub.",
@@ -48,7 +93,11 @@
   "blueprint": {
     "format": "grid",
     "stateSyntax": "java",
-    "start": { "x": 8, "y": 0, "z": 1 },
+    "start": {
+      "x": 8,
+      "y": 0,
+      "z": 1
+    },
     "palette": {
       "T": "minecraft:chest[facing=north]",
       "H": "minecraft:hopper[facing=down]",
@@ -69,20 +118,59 @@
       "R": "minecraft:redstone_wire"
     },
     "layers": [
-      ["..........", "........T.", "..........", "..........", ".........."],
-      ["..........", ".SSSSSSSH.", "..........", "..........", ".........."],
-      [".GGGGGGGG.", "GW1234567G", ".DDDDDDDD.", "..........", ".........."],
-      [".GGGGGGGG.", "G........G", ".CCCCCCCC.", ".SSSSSSSS.", ".........."],
-      [".GGGGGGGG.", "..........", "..........", ".PPPPPPPP.", ".SSSSSSSS."],
-      ["..........", "..........", "..........", ".OOOOOOOO.", ".RRRRRRRR."]
+      [
+        "..........",
+        "........T.",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      [
+        "..........",
+        ".SSSSSSSH.",
+        "..........",
+        "..........",
+        ".........."
+      ],
+      [
+        ".GGGGGGGG.",
+        "GW1234567G",
+        ".DDDDDDDD.",
+        "..........",
+        ".........."
+      ],
+      [
+        ".GGGGGGGG.",
+        "G........G",
+        ".CCCCCCCC.",
+        ".SSSSSSSS.",
+        ".........."
+      ],
+      [
+        ".GGGGGGGG.",
+        "..........",
+        "..........",
+        ".PPPPPPPP.",
+        ".SSSSSSSS."
+      ],
+      [
+        "..........",
+        "..........",
+        "..........",
+        ".OOOOOOOO.",
+        ".RRRRRRRR."
+      ]
     ]
   },
   "blueprintOrigin": {
     "kind": "standarddesign",
-    "note": "Eigene Umsetzung des verbreiteten Standarddesigns (Kolben auf Höhe 2, Beobachter auf Höhe 3, Wasserkanal mit einem Trichter), wie es das Minecraft Wiki beschreibt. Noch nicht im Spiel getestet."
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns (Kolben auf Höhe 2, Beobachter auf Höhe 3, Wasserkanal mit einem Trichter), wie es das Minecraft Wiki beschreibt."
   },
   "extras": [
-    { "item": "minecraft:water_bucket", "count": 1 }
+    {
+      "item": "minecraft:water_bucket",
+      "count": 1
+    }
   ],
   "sources": [
     {
@@ -91,5 +179,21 @@
       "url": "https://minecraft.wiki/w/Tutorial:Sugar_cane_farming",
       "license": "CC BY-NC-SA 3.0"
     }
-  ]
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:sugar_cane",
+        "perHour": 11
+      }
+    ],
+    "conditions": "Zwei gleiche Farmen liefen auf beiden Versionen je zwei Spielstunden und brachten jedes Mal 22 oder 23 Zuckerrohr. Frisch gepflanzt, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4. Mehr je Pflanze bringt die Doppelreihe."
+  }
 }

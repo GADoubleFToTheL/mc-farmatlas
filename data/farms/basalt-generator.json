@@ -3,7 +3,7 @@
   "editions": {
     "bedrock": {
       "from": "1.21.0",
-      "to": "26.62"
+      "to": "26.71"
     },
     "java": {
       "from": "1.21",
@@ -41,7 +41,7 @@
   "pitfalls": [
     "Seelensand statt Seelenerde: Es muss Seelenerde sein, mit Seelensand entsteht kein Basalt.",
     "Packeis oder normales Eis statt blauem Eis funktioniert nicht.",
-    "Ein Teil des Basalts kann in die Lava fallen und verbrennen."
+    "Ein Teil des Basalts fällt in die Lava und verbrennt. Im Test war es knapp ein Drittel."
   ],
   "blueprint": {
     "format": "grid",
@@ -112,7 +112,7 @@
   "principle": "Fließt Lava in ein Feld, das auf Seelenerde liegt und seitlich an blaues Eis grenzt, wird sie zu Basalt. Baust du den Basalt ab, fließt aus der Lavaquelle daneben neue Lava nach und es entsteht der nächste Block. Wasser wird nicht gebraucht, deshalb funktioniert der Generator auch im Nether.",
   "blueprintOrigin": {
     "kind": "standarddesign",
-    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Seelenerde unten, blaues Eis daneben, Lava fließt hinein), aufgebaut wie der Bruchstein-Graben. Das Wiki zeigt dafür kein Schema. Noch nicht im Spiel getestet."
+    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Seelenerde unten, blaues Eis daneben, Lava fließt hinein), aufgebaut wie der Bruchstein-Graben. Das Wiki zeigt dafür kein Schema."
   },
   "sources": [
     {
@@ -127,5 +127,16 @@
       "url": "https://minecraft.wiki/w/Basalt",
       "license": "CC BY-NC-SA 3.0"
     }
-  ]
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 0.18,
+    "measured": [],
+    "conditions": "Der Basalt wurde 60-mal hintereinander entfernt. Jedes Mal lag nach anderthalb Sekunden der nächste Block da, auf beiden Versionen gleich."
+  }
 }

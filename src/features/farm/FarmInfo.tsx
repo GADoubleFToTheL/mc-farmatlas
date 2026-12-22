@@ -10,7 +10,7 @@ import {
 } from '../../lib/catalog';
 import { displayName } from '../../lib/names';
 import { EDITIONS, type Edition, type Farm } from '../../lib/schema';
-import { Difficulty, Section } from '../../ui/controls';
+import { Difficulty, Fold, Section } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { formatPerHour, formatSize } from '../catalog/FarmCard';
 import { FarmPicture } from '../viewer/FarmPicture';
@@ -25,12 +25,6 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
     </div>
   );
 }
-
-const ORIGIN_LABELS: Record<NonNullable<Farm['blueprintOrigin']>['kind'], string> = {
-  quelle: 'aus der Quelle übernommen',
-  standarddesign: 'eigene Umsetzung eines Standarddesigns',
-  import: 'aus einer Schematic-Datei importiert',
-};
 
 const ACCESS_LABELS = {
   frei: 'frei ladbar',
@@ -55,11 +49,19 @@ function ExternalLink({ href, title, text }: { href: string; title: ReactNode; t
 /** Was die Farm liefert – gemessene Zahlen, sonst die Angabe der Quelle. */
 function Yields({ farm }: { farm: Farm }) {
   const { measured, items } = yieldsOf(farm);
-  if (items.length === 0) return null;
+  if (items.length === 0 && !farm.test) return null;
   const rateSource = farm.rate ? farm.sources[farm.rate.source] : undefined;
   const { test, rate } = farm;
+  const conditions = test && (
+    <p className="max-w-prose text-sm leading-5 text-muted">
+      {test.conditions} Gelaufen ist sie am {new Date(test.date).toLocaleDateString('de-DE')} auf dem offiziellen Server, insgesamt{' '}
+      {test.hours < 1 ? `${Math.round(test.hours * 60)} Spielminuten` : test.hours === 1 ? 'eine Spielstunde' : `${test.hours.toLocaleString('de-DE')} Spielstunden`}.
+    </p>
+  );
+  const testedOn = test && `${EDITION_LABELS[test.edition]} ${test.versions.join(' und ')}`;
+  if (items.length === 0) return <Section title={`Geprüft auf ${testedOn}`}>{conditions}</Section>;
   return (
-    <Section title="Das liefert sie" aside={measured ? 'im Spiel gemessen' : rate ? 'laut Quelle' : undefined}>
+    <Section title="Das liefert sie" aside={test?.measured.length ? 'im Spiel gemessen' : test ? 'im Spiel geprüft' : rate ? 'laut Quelle' : undefined}>
       <ul>
         {items.map(({ item, perHour }) => (
           <li key={item} className="flex min-h-14 items-center gap-3 border-t border-line py-2">
@@ -69,12 +71,7 @@ function Yields({ farm }: { farm: Farm }) {
           </li>
         ))}
       </ul>
-      {test && (
-        <p className="border-t border-line pt-3 text-sm leading-5 text-muted">
-          Gemessen am {new Date(test.date).toLocaleDateString('de-DE')} auf dem offiziellen {EDITION_LABELS[test.edition]}-Server (Version {test.versions.join(' und ')}
-          ), {test.hours === 1 ? 'eine Stunde' : `${test.hours.toLocaleString('de-DE')} Stunden`} Spielzeit. {test.conditions}
-        </p>
-      )}
+      {test && <Fold title={`Geprüft auf ${testedOn}`}>{conditions}</Fold>}
       {rate && (rate.note || measured) && (
         <p className="pt-2 text-sm leading-5 text-muted">
           {measured && `Laut Quelle${rateSource ? ` (${rateSource.author})` : ''}: ${rate.entries.map((e) => `${displayName(e.item)} ${formatPerHour(e.perHour)}`).join(', ')}. `}
@@ -136,7 +133,11 @@ export function FarmInfo({
               {size ? (
                 <>
                   {formatSize(size)} <span className="text-muted">Blöcke breit, hoch, tief{!summary.sizeFromBlueprint && ' (laut Quelle)'}</span>
-                  {farm.blueprint?.ground && <span className="block text-muted">Die unteren {farm.blueprint.ground} Ebenen liegen im Boden</span>}
+                  {farm.blueprint?.ground && (
+                    <span className="block text-muted">
+                      {farm.blueprint.ground === 1 ? 'Die unterste Ebene liegt' : `Die unteren ${farm.blueprint.ground} Ebenen liegen`} im Boden
+                    </span>
+                  )}
                 </>
               ) : (
                 <span className="text-muted">nicht bekannt</span>
@@ -246,7 +247,7 @@ export function FarmInfo({
           ))}
           {farm.blueprintOrigin && (
             <p className="border-t border-line pt-3 text-sm leading-5 text-muted">
-              Bauplan {ORIGIN_LABELS[farm.blueprintOrigin.kind]}. {farm.blueprintOrigin.note}
+              <span className="text-ink">Zum Bauplan:</span> {farm.blueprintOrigin.note}
             </p>
           )}
         </Section>

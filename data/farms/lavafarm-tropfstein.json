@@ -3,7 +3,7 @@
   "editions": {
     "bedrock": {
       "from": "1.21.0",
-      "to": "26.62"
+      "to": "26.71"
     },
     "java": {
       "from": "1.21",
@@ -130,7 +130,7 @@
   "principle": "Hängt ein spitzer Tropfstein unter einem Block, auf dem eine Lavaquelle liegt, tropft Lava herunter. Steht darunter ein leerer Kessel, füllt er sich nach einiger Zeit vollständig. Mit einem Eimer schöpfst du die Lava ab; die Quelle oben wird dabei nie verbraucht. Jeder Kessel braucht seinen eigenen Tropfstein und seine eigene Lavaquelle.",
   "blueprintOrigin": {
     "kind": "standarddesign",
-    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Lavaquelle – Block – hängender Tropfstein – Kessel). Das Wiki zeigt dafür kein Schema. Noch nicht im Spiel getestet."
+    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Lavaquelle – Block – hängender Tropfstein – Kessel). Das Wiki zeigt dafür kein Schema."
   },
   "sources": [
     {
@@ -139,5 +139,21 @@
       "url": "https://minecraft.wiki/w/Pointed_Dripstone",
       "license": "CC BY-NC-SA 3.0"
     }
-  ]
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:lava_bucket",
+        "perHour": 9.5
+      }
+    ],
+    "conditions": "Auf 40 gleichen Farmen mit zusammen 120 Kesseln waren nach einer Spielstunde 115 voll, auf beiden Versionen gleich viele. Das macht im Schnitt 19 Minuten je Kessel. Die Zahl gilt, wenn du jeden vollen Kessel gleich leerst."
+  }
 }
