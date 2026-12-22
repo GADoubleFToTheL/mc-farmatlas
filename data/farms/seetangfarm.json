@@ -1,27 +1,7 @@
 {
   "schema": 1,
-  "editions": {
-    "bedrock": {
-      "from": "1.21.0",
-      "to": "26.62"
-    },
-    "java": {
-      "from": "1.21",
-      "to": "26.3"
-    }
-  },
-  "rate": null,
-  "status": "ungeprueft",
-  "steps": [],
-  "pitfalls": [
-    "Seetang legt beim Pflanzen zufällig fest, wie hoch er höchstens wird. Manche Pflanzen bleiben deshalb kurz.",
-    "Wächst der Seetang bis in das fließende Wasser oben, unterbricht er den Strom."
-  ],
-  "blueprint": null,
-  "extras": [],
-  "blueprintOrigin": null,
   "id": "seetangfarm",
-  "name": "Seetangfarm (Kolben)",
+  "name": "Seetangfarm (Beobachter und Kolben)",
   "category": "pflanzen",
   "outputs": [
     "minecraft:kelp"
@@ -29,30 +9,206 @@
   "tags": [
     "Brennstoff",
     "Getrockneter Seetang",
-    "Knochenmehl"
+    "Knochenmehl",
+    "Kolben",
+    "Beobachter",
+    "kelp farm"
   ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
   "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
   "requirements": {
     "dimension": [
       "overworld"
     ],
     "biome": null,
     "yLevel": null,
-    "specialLocation": null,
+    "specialLocation": "Ebene Fläche von 10 × 6 Blöcken. Seetang braucht kein Licht, die Farm darf also auch unter der Erde stehen.",
     "afk": {
       "required": false,
       "distance": null,
-      "note": "Wächst nur in geladenen Chunks innerhalb der Simulationsdistanz."
+      "note": "Du musst nichts tun. Der Seetang wächst, solange du in der Nähe bist."
     },
     "mobs": [],
-    "simulationDistance": null,
+    "simulationDistance": "Die Farm muss innerhalb der Simulationsdistanz liegen (gemessen mit 4 Chunks).",
     "chunkAligned": false
   },
-  "principle": "Seetang wächst in einer Wassersäule nach oben. Ein Kolben bricht ihn am zweiten Block ab, der unterste Block bleibt stehen und wächst nach. Oben spült fließendes Wasser die Items in einen Trichter.",
+  "principle": "In einem Wasserbecken wachsen zwei Reihen mit je sechs Seetangpflanzen. Über jedem Kolben sitzt ein Beobachter, der auf das dritte Stück der Pflanze wartet. Sobald eine Pflanze so hoch ist, stoßen alle sechs Kolben der Reihe zu und brechen den Seetang über dem untersten Stück ab. Die Stücke treiben nach oben in einen Strom, der auf Schildern liegt, und schwimmen zum Ende des Beckens. Dort fallen sie durch einen offenen Schacht auf die Trichter und landen in der Truhe. Das unterste Stück bleibt stehen und wächst nach.",
+  "steps": [
+    {
+      "text": "Stell die Truhe hin, die Vorderseite zeigt von der Farm weg. Setze den ersten Trichter so, dass er in die Truhe zeigt, und den zweiten so, dass er in den ersten zeigt: jeweils schleichen und auf den Behälter klicken. Lege daneben den Boden aus Bruchstein.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Baue die erste Lage Wände. Am Ende bei der Truhe ist die Wand aus Glas, sonst geht die Truhe nicht auf. Gieße dann Wasser auf die Felder für den Seetang und pflanze ihn hinein. Es reicht, wenn du wie auf einem Schachbrett jedes zweite Feld füllst, die anderen werden von selbst zu Quellen. Das Feld über den Trichtern bleibt frei, dort läuft das Wasser nur hinunter.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Setze die Kolben. Stell dich dafür ins Becken und schau nach außen, dann zeigt jede Stoßfläche nach innen. Dahinter kommt außen je eine Reihe Bruchstein. Fülle danach auch diese Lage mit Wasser, wieder jedes zweite Feld.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Setze auf jeden Kolben einen Beobachter mit dem Gesicht zum Becken. Bau dir dafür draußen einen zwei Blöcke hohen Hilfsturm und schau von dort zum Becken. Fülle die Lage mit Wasser.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Ziehe die Wände höher und fülle auch hier alles mit Wasser. Hänge dann über jede Pflanze ein Schild an die Wand, mitten in das Wasser hinein.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Baue die letzte Lage Wände und gieße am geschlossenen Ende zwei Eimer Wasser hinein, einen je Reihe. Das Wasser fließt über die Schilder bis zum Schacht vor dem Glas.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Lege ganz zum Schluss Redstone-Staub auf die beiden Steinreihen hinter den Beobachtern. Vorher würden die Kolben schon beim Füllen zustoßen.",
+      "layers": [
+        4
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Die Schilder sind nötig. Sie tragen den Strom und halten den Seetang klein. Über blankem Wasser blieb der Strom im Test nach einem Block stehen.",
+    "Der Schacht über den Trichtern muss von oben bis unten offen sein. Mit einer Schwelle am Ende des Beckens blieb im Test gut ein Viertel der Ernte hängen.",
+    "Das Feld am geschlossenen Ende bekommt weder Seetang noch Kolben. Von dort füllt sich das Becken nach jedem Kolbenstoß wieder auf.",
+    "Gieße nur in Felder, deren Wände schon stehen, sonst läuft das Wasser aus der Farm.",
+    "Für mehr Ertrag baust du eine zweite Farm direkt daneben, Staubreihe an Staubreihe. Im Test haben sich die beiden nicht gestört."
+  ],
   "editionNotes": {
-    "java": "Ein Beobachter kann das Wachstum erkennen. Bleibt eine Pflanze bei zwei Blöcken stehen, löst er aber nie aus – eine Uhr oder ein Schalter als Reserve ist nötig.",
-    "bedrock": null
+    "bedrock": "Der Plan ist nur auf Bedrock gemessen."
   },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 9,
+      "y": 0,
+      "z": 2
+    },
+    "palette": {
+      "S": "minecraft:cobblestone",
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "K": "minecraft:kelp[age=0]",
+      "v": "minecraft:water[level=15]",
+      "H": "minecraft:hopper[facing=east]",
+      "G": "minecraft:glass",
+      "h": "minecraft:hopper[facing=north]",
+      "T": "minecraft:chest[facing=east]",
+      "R": "minecraft:redstone_wire",
+      "P": "minecraft:piston[facing=south]",
+      "O": "minecraft:observer[facing=south]",
+      "N": "minecraft:oak_wall_sign[facing=south,waterlogged=true]",
+      "p": "minecraft:piston[facing=north]",
+      "o": "minecraft:observer[facing=north]",
+      "n": "minecraft:oak_wall_sign[facing=north,waterlogged=true]"
+    },
+    "layers": [
+      [
+        "..........",
+        ".SSSSSSSS.",
+        "SSSSSSSSHT",
+        "SSSSSSSShS",
+        ".SSSSSSSS.",
+        ".........."
+      ],
+      [
+        "..........",
+        ".SSSSSSSS.",
+        "SSKKKKKKvG",
+        "SSKKKKKKvG",
+        ".SSSSSSSS.",
+        ".........."
+      ],
+      [
+        "..SSSSSS..",
+        ".SPPPPPPS.",
+        "SWWWWWWWvG",
+        "SWWWWWWWvG",
+        ".SppppppS.",
+        "..SSSSSS.."
+      ],
+      [
+        "..RRRRRR..",
+        ".SOOOOOOS.",
+        "SWWWWWWWvG",
+        "SWWWWWWWvG",
+        ".SooooooS.",
+        "..RRRRRR.."
+      ],
+      [
+        "..........",
+        ".SSSSSSSS.",
+        "SWNNNNNNvG",
+        "SWnnnnnnvG",
+        ".SSSSSSSS.",
+        ".........."
+      ],
+      [
+        "..........",
+        ".SSSSSSSS.",
+        "SW1234567G",
+        "SW1234567G",
+        ".SSSSSSSS.",
+        ".........."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns, wie es das Minecraft Wiki beschreibt: Ein Kolben bricht den Seetang am zweiten Block, ein Strom darüber trägt ihn zum Trichter. Die zwei Reihen in einem Becken, die Schilder unter dem Strom und den Schacht am Ende haben wir nach Tests auf dem Server selbst ausgelegt. Der Plan stammt nicht aus dem verlinkten Video."
+  },
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:kelp",
+        "perHour": 79
+      }
+    ],
+    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 148 (26.62) und 167 (26.71) Seetang, daneben lag nichts. Zwei Farmen direkt nebeneinander brachten zusammen 327 und 308. Das Becken haben wir zusätzlich wie von Hand mit Eimern gefüllt, auch so lief die Farm."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 29,
+      "note": "So viele Füllungen brauchst du mindestens. Leg dir dafür neben der Farm eine unendliche Wasserquelle an."
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 4,
+      "note": "Für den kleinen Turm beim Setzen der Beobachter."
+    }
+  ],
   "sources": [
     {
       "title": "Tutorial: Kelp farming",

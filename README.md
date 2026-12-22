@@ -18,27 +18,28 @@ Das Projekt entsteht in Phasen:
 | R | Recherche weiterer Farmen für Bedrock und Java ([Bericht](docs/recherche-bericht.md)) | fertig |
 | 3 | 3D-Vorschau, Drehen/Spiegeln, Export, Notizen | fertig |
 | 4 | Blöcke wie im Spiel (Original-Texturen aufs Gerät laden), 3D-Ansicht im Bau-Modus | fertig |
+| 5 | Neue Gestaltung, viele neue Farmen, Baupläne im echten Spiel geprüft | läuft |
 
 ## Was die App kann
 
-- **Übersicht:** Suche nach Name oder Item („Eisen“, „XP“), Filter nach Kategorie, Edition,
-  Version, Schwierigkeit, Größe und AFK, Sortierung, Favoriten.
-- **Detailseite:** Steckbrief, Voraussetzungen, Funktionsprinzip, Bauschritte, häufige Fehler, Quellen.
+- **Übersicht:** Oben stehen die Farmen mit Bauplan, darunter die mit Anleitung und zum Schluss die,
+  die für deine Version nicht bestätigt sind. Dazu Suche nach Name oder Item („Eisen“, „XP“), Filter
+  nach Kategorie, Edition, Schwierigkeit, Größe und AFK, Sortierung und Favoriten.
+- **Detailseite:** Bild der fertigen Farm, Ertrag, Voraussetzungen, Funktionsprinzip, Bauschritte,
+  häufige Fehler und Quellen.
 - **Ebenen-Viewer:** eine Ebene als Raster, Norden ist oben. Wischen oder ±-Tasten wechseln die
   Ebene, zwei Finger zoomen, Antippen zeigt Name und Zustand eines Blocks. Die Ebene darunter
   lässt sich blass einblenden. Das Lineal zählt vom Startblock aus.
-- **Materialliste:** gesamt oder pro Ebene, umgerechnet in Stacks und Shulkerkisten, zum Abhaken.
+- **Materialliste:** gesamt oder pro Ebene, umgerechnet in Stapel und Shulker-Kisten, zum Abhaken.
 - **Bau-Modus:** Vollbild, Ebene für Ebene abhaken, der Bildschirm bleibt an, der Fortschritt bleibt gespeichert.
   Er startet in der 3D-Ansicht: Was schon gebaut ist, steht fest da, der Rest der Farm ist blass
   angedeutet. Oben links wechselst du zur Ebenen-Ansicht von oben.
 - **Backup:** In den Einstellungen (Zahnrad) lassen sich alle eigenen Daten als Datei speichern und
   auf einem anderen Gerät wieder laden.
-
 - **Schematic-Import:** Über das Pfeil-Symbol oben rechts lädst du eine `.litematic`-, `.schem`-,
   `.nbt`- (Java) oder `.mcstructure`-Datei (Bedrock). Bauplan und Materialliste entstehen automatisch.
   Die Datei bleibt auf deinem Gerät. Bei Farmen mit dem Hinweis „Bauplan fehlt“ kannst du den
   importierten Bauplan direkt an die Farm hängen – dann stehen Steckbrief und Quellen daneben.
-
 - **Drehen und Spiegeln:** Im Reiter „Bauplan“ drehst du die Farm in die Richtung, in der sie bei dir
   stehen soll. Die Ausrichtung aller Blöcke (Kolben, Beobachter, Trichter, Schienen …) dreht mit.
 - **3D-Ansicht:** Zeigt die ganze Farm oder den Stand bis zur gewählten Ebene. Ziehen dreht,
@@ -53,11 +54,9 @@ Das Projekt entsteht in Phasen:
 Ohne weiteres Zutun zeigt die App Blöcke als einfache Farben mit Symbolen. So schaltest du das
 echte Aussehen ein:
 
-1. Eine Farm mit Bauplan öffnen (Reiter „Bauplan“ oder Bau-Modus).
-2. Im Kasten „Blöcke wie im Spiel anzeigen?“ auf **Wie im Spiel anzeigen** tippen
-   (braucht einmal Internet, wenige Sekunden).
-3. Fertig – ab jetzt sehen Blöcke in der 3D-Ansicht, im Bauplan von oben und in der Legende aus
-   wie im Spiel. Das funktioniert danach auch offline.
+1. Im Kasten „Blöcke wie im Spiel anzeigen“ auf **Texturen laden** tippen. Er steht in der Übersicht
+   und bei jedem Bauplan. Das braucht einmal Internet und dauert wenige Sekunden.
+2. Fertig – ab jetzt sehen Blöcke und Items überall in der App aus wie im Spiel, auch offline.
 
 Dasselbe geht über das Zahnrad oben rechts → **Aussehen der Blöcke**. Dort schaltest du auch
 zurück auf einfache Farben.
@@ -70,10 +69,9 @@ Minecraft-EULA. Mit **Texturen löschen** entfernst du sie wieder.
 Grenzen der Darstellung:
 
 - Würfel, Stufen, Treppen, Kolben, Beobachter, Trichter, Truhen, Repeater, Schienen, Pflanzen,
-  Zäune, Mauern und Flüssigkeiten haben ihre eigene Form. Seltene Sonderformen sind vereinfacht
-  (ansteigende Schienen liegen flach, Türen sind geschlossen, Redstone-Staub ist angenähert).
-- Blöcke, die das Spiel nicht als normale Blocktextur zeichnet (Betten, Schilder, Banner), und
-  Blöcke, die das Paket nicht kennt, erscheinen weiter als farbiger Würfel.
+  Zäune, Mauern, Betten, Schilder und Flüssigkeiten haben ihre eigene Form. Seltene Sonderformen
+  sind vereinfacht (ansteigende Schienen liegen flach, Türen sind geschlossen).
+- Banner und Blöcke, die das Paket nicht kennt, erscheinen weiter als farbiger Würfel.
 - Kommt eine neue Farm mit neuen Blöcken dazu, lädst du die fehlenden Bilder mit demselben Knopf nach.
 
 ### Symbole im Bauplan
@@ -89,7 +87,7 @@ Mit Original-Texturen blendest du die Pfeile über **Pfeile an/aus** ein oder au
 | halb gefülltes Feld | obere bzw. untere Stufe |
 | Blau mit Rahmen / gestreift | Wasserquelle / fließendes Wasser |
 | grüne Ecke | Startblock |
-| weiße Raute | Behälter mit Inhalt (nur bei Importen) – antippen zeigt, was hineingehört |
+| weiße Raute | Behälter mit Inhalt – antippen zeigt, was hineingehört |
 
 ## App aufs Handy holen
 
@@ -108,11 +106,17 @@ Favoriten, Baufortschritt, Notizen und importierte Farmen liegen nur auf deinem 
 
 ## Woher die Farmen kommen
 
-- Jede Farm nennt ihre Quelle und verlinkt das Original.
-- Baupläne werden nie geraten. Fehlt ein gesicherter Plan, steht dort
-  „Bauplan fehlt → Schematic importieren“.
-- Neue Farmen sind als „ungeprüft“ markiert, bis sie im Spiel getestet wurden.
-- Raten pro Stunde stammen immer aus der verlinkten Quelle („laut Quelle“).
+- Jede Farm nennt ihre Quelle und verlinkt das Original. Die Texte sind in eigenen Worten geschrieben.
+- **Baupläne werden nie geraten.** Sie stammen aus frei weitergebbaren Schichtplänen des
+  [Minecraft Wiki](https://minecraft.wiki) oder setzen ein bekanntes Standarddesign um. Unter
+  „Quellen“ steht bei jeder Farm, was übernommen und was geändert wurde.
+- **Baupläne sind im echten Spiel geprüft.** Jeder lief auf dem offiziellen Bedrock-Server in den
+  Versionen 26.62 und 26.71. „Im Spiel gemessen“ heißt: So viel lag dort nach einer Spielstunde in der
+  Truhe. Unter welchen Bedingungen, steht zum Aufklappen dabei. In deiner Welt kann es mehr oder
+  weniger sein. Farmen, die im Test nicht liefen, stehen nicht mit Bauplan in der App.
+- **Farmen ohne Bauplan** verweisen auf ein Video oder einen Artikel. Einen Plan daraus abzuleiten wäre
+  geraten, deshalb steht dort „Bauplan fehlt“. „Laut Quelle“ heißt: Die Zahl nennt der Ersteller.
+- „Selbst gebaut“ steht bei jeder Farm auf „noch nicht“, bis du sie in deiner Welt gebaut hast.
 
 ## Für Entwicklung
 
@@ -163,8 +167,13 @@ den Eintrag **GitHub Actions** wählen.
 
 ## Rechtliches
 
+Baupläne und Angaben aus dem Minecraft Wiki stehen unter
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Die Farm-Dateien in `data/farms/`,
+die darauf beruhen (Feld `sources` mit Lizenzangabe), gelten deshalb unter derselben Lizenz: mit
+Namensnennung, nicht kommerziell, Weitergabe unter gleichen Bedingungen.
+
 Farmatlas ist ein privates Fanprojekt und steht in keiner Verbindung zu Mojang oder
 Microsoft. Das Repository enthält keine Texturen oder Grafiken aus Minecraft; ohne weiteres
-Zutun werden Blöcke mit eigenen Farben und Symbolen dargestellt. Wer in den Einstellungen
-„Original-Texturen laden“ wählt, lädt die Bilder selbst von Mojangs offiziellem
-Beispiel-Paket auf das eigene Gerät; dafür gilt die Minecraft-EULA.
+Zutun werden Blöcke mit eigenen Farben und Symbolen dargestellt. Wer auf „Texturen laden“ tippt,
+lädt die Bilder selbst aus Mojangs offiziellem Beispiel-Paket auf das eigene Gerät; dafür gilt die
+Minecraft-EULA.

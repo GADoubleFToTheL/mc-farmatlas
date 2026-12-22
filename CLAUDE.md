@@ -4,8 +4,8 @@ Web-App (PWA), um Minecraft-Farmen nachzuschlagen und Ebene für Ebene nachzubau
 Rein statisch, gehostet auf GitHub Pages unter `/mc-farmatlas/`. Oberfläche, Texte,
 Kommentare und Commit-Messages sind auf Deutsch.
 
-Zielsystem des Nutzers: **Bedrock Edition 26.62**. Der Katalog enthält Farmen für
-Bedrock und Java, jeweils klar gekennzeichnet.
+Zielsystem des Nutzers: **Bedrock Edition 26.62** (Ende 2026 ist 26.71 aktuell). Der Katalog enthält
+Farmen für Bedrock und Java, jeweils klar gekennzeichnet.
 
 ## Befehle
 
@@ -25,8 +25,16 @@ Bedrock und Java, jeweils klar gekennzeichnet.
 - **Niemals Baupläne erfinden.** Ein falscher Redstone-Plan ist schlimmer als keiner.
 - Kein Bauplan aus Videos, Bildern oder Beschreibungstexten ableiten. Kein eindeutiger
   Fund → `"blueprint": null` (die App zeigt „Bauplan fehlt → Schematic importieren“).
-- Jede Farm braucht mindestens eine Quelle mit Link. Texte in eigenen Worten.
+- Neue Baupläne nur mit Messung (`test`): Genau dieser Plan ist auf dem offiziellen Bedrock-Server
+  gelaufen und hat geliefert (siehe „Prüfstand“). Liefert er nicht, kommt er nicht in den Katalog.
+- Jede Farm braucht mindestens eine Quelle mit Link. Texte in eigenen Worten, kurze Sätze, Du-Form.
 - Raten nur mit Quelle (`rate.source` verweist auf `sources`); die App zeigt „laut Quelle“.
+  Gemessenes steht in `test.measured` und geht in der Anzeige vor. Zahlen nie schönen.
+- Block- und Item-Namen wie im deutschen Bedrock (Repeater, Komparator, Kompostierer, Blitzstab,
+  Tageslicht-Detektor). Maßgeblich ist `de_DE.lang` aus Mojangs `bedrock-samples`.
+- Versionsbereich bei Anleitungen ohne Bauplan: `from` = ab wann es laut Quelle läuft, `to` = Version,
+  die beim Erscheinen aktuell war oder für die ein späterer Nachbau belegt ist – nicht die nachträglich
+  erhöhte Zahl im Videotitel. Bekannte Fehler (bugs.mojang.com) und Zweifel in `editionNotes.bedrock`.
 - Neue Farmen starten mit `"status": "ungeprueft"`. Nur der Nutzer setzt den Status hoch.
 - Fremde Schematics kommen nur ins Repo, wenn der Ersteller die Weitergabe erlaubt.
 - Keine Mojang-Texturen und keine fremden Bilder ins Repo – auch nicht in Tests oder `public/`.
@@ -47,8 +55,8 @@ Bedrock und Java, jeweils klar gekennzeichnet.
 | Ordner | Inhalt |
 |---|---|
 | `data/farms/` | eine JSON-Datei pro Farm |
-| `src/lib/` | Kernlogik ohne UI: `schema`, `version`, `blockstate`, `structure`, `traits`, `materials`, `catalog`, `userdata`, `names`, `blockstyle`, `bedrock`, `dataversion`, `localfarm`, `transform`, `nbt` |
-| `src/lib/textures/` | Texturpaket-Index (`pack`), TGA-Leser (`tga`), Blockmodelle (`blockmodel`), Geometrie (`meshdata`) |
+| `src/lib/` | Kernlogik ohne UI: `schema`, `version`, `blockstate`, `structure`, `traits`, `materials`, `catalog`, `userdata`, `names`, `blockstyle`, `bedrock`, `dataversion`, `localfarm`, `transform`, `nbt`, `scenery` |
+| `src/lib/textures/` | Texturpaket-Index (`pack`), Item-Bilder (`items`), TGA-Leser (`tga`), Blockmodelle (`blockmodel`), Geometrie (`meshdata`) |
 | `src/lib/exporters/` | Export als `.litematic` und `.mcstructure` |
 | `src/lib/importers/` | Schematic-Parser (`schematic.ts`) und echte Testdateien (`fixtures/`) |
 | `src/db/` | IndexedDB (`database.ts`) und Zustand im Speicher (`store.ts`) |
@@ -64,6 +72,12 @@ Wichtige Zusammenhänge:
   Flüssigkeit). Achtung: Bei `repeater`/`comparator` ist der Pfeil die Signalrichtung, also
   entgegen `facing`; beim Beobachter zeigt `facing` auf die beobachtete Seite.
 - `materials.ts` zählt Wasser- und Lavaquellen getrennt von Items; fließende Flüssigkeit kostet nichts.
+- `catalog.ts` teilt die Übersicht in Gruppen (`groupFarms`: im Bau, mit Bauplan, Anleitung, andere
+  Version) und liefert die Erträge (`yieldsOf`: gemessen vor „laut Quelle“). Der Teil des Namens in
+  Klammern wird zur Unterzeile (`splitName`).
+- `scenery.ts` legt den Boden unter die Farm und wählt die Ecke, aus der man am meisten sieht;
+  `viewer/three/pictures.ts` rendert daraus die Bilder für Übersicht und Detailseite (nur mit
+  geladenen Texturen, Ablage in der Cache-API).
 - Neue Blöcke: deutschen Namen in `names.ts`, Farbe in `blockstyle.ts` ergänzen.
   `npm run validate` gibt einen Hinweis, wenn einer Farm ein deutscher Name fehlt.
 
@@ -95,6 +109,20 @@ Wichtige Zusammenhänge:
 - `exporters/mcstructure.ts` nutzt `javaToBedrock` aus `bedrock.ts`. Auf dem offiziellen Server
   geprüft (26.62 und 26.71). Neue Blöcke dort nur mit belegter Zuordnung ergänzen.
 - `Preview3D.tsx` (three.js) wird erst beim Öffnen der 3D-Ansicht geladen.
+
+### Prüfstand
+
+So sind die Werte in `test` entstanden, und so geht es wieder (Server-Dateien und Welten nie ins Repo;
+der EULA muss der Nutzer zustimmen):
+
+- Offizieller Bedrock Dedicated Server für Linux, je einer für 26.62 und 26.71, leere Welt, Simulationsdistanz 4.
+- Ein eigenes Behavior-Pack (`@minecraft/server` und `@minecraft/server-gametest`, beide Beta-Fassung) lädt den
+  Plan als `.mcstructure` aus unserem Exporter, vergleicht jeden Block mit dem Soll, stellt einen
+  Testspieler dazu und zählt nach ein bis zwei Spielstunden, was in den Behältern liegt.
+- `libfaketime` lässt die Server-Uhr schneller laufen: Pflanzen und Redstone bis 60-fach, alles mit Mobs
+  oder Dorfbewohnern höchstens 40-fach, sonst finden sie ihre Wege nicht mehr.
+- Eisengolems und Monster erscheinen nur mit Testspieler in 24 bis 44 Blöcken Entfernung.
+- In Bedrock wachsen Pflanzen langsamer als in Java (Zufallstakt 1 statt 3). Java-Raten nie übernehmen.
 
 ### Texturen („Wie im Spiel“)
 
@@ -132,8 +160,12 @@ Quelle der Wahrheit ist `src/lib/schema.ts` (zod). Kurzfassung:
   - zweites Format `"format": "indexed"` für große Importe: `size`, `palette` als Liste
     (Index 0 = Luft) und `runs` (Paare aus Palettenindex und Anzahl, Reihenfolge y → z → x)
   - optional `containers`: Inhalt von Behältern je Position (z. B. Filter-Items)
+  - optional `ground`: so viele der untersten Ebenen liegen im Boden (nur für Bild und Hinweis)
 - `blueprintOrigin` (Pflicht bei Bauplan): `quelle` (aus der Quelle übernommen),
   `standarddesign` (eigene Umsetzung eines Standarddesigns) oder `import`, jeweils mit Erklärung
+- `test` (nur mit Bauplan): `edition`, `versions`, `date`, `hours` (Laufzeit je Version mal Anzahl der
+  Versionen), `measured` (`{item, perHour}`, leer bei reiner Funktionsprüfung) und `conditions`
+- `icon`: Symbol in der Übersicht für Farmen ohne `outputs` (Lager, Zucht, Werkstatt)
 - `extras`: was nicht im Bauplan steht (Wassereimer, Mobs, Werkzeug)
 - `sources`, optional `schematics` (bekannte Downloads samt Zugangsart)
 
@@ -145,8 +177,8 @@ Nur Farmen ohne Bauplan dürfen `size` (laut Quelle) angeben.
 1. Quelle prüfen: Ist das Design eindeutig und passt es zu Edition und Version?
 2. Datei `data/farms/<id>.json` anlegen; `id` in Kleinbuchstaben mit Bindestrichen.
 3. Steckbrief, Voraussetzungen und Texte ausfüllen (eigene Worte, Quelle verlinken).
-4. Bauplan nur eintragen, wenn er gesichert ist – sonst `"blueprint": null`.
-   Ebene 1 ist die unterste, Norden ist oben, jede Zeile gleich lang.
+4. Bauplan nur eintragen, wenn er gesichert ist und auf dem Server geliefert hat (`test`) – sonst
+   `"blueprint": null`. Ebene 1 ist die unterste, Norden ist oben, jede Zeile gleich lang.
 5. `"status": "ungeprueft"` setzen.
 6. `npm run validate` – meldet Tippfehler im Raster, unbekannte Kürzel und falsche Zustände.
 7. In der App ansehen (`npm run dev`), dann `npm run check` und committen.

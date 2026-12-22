@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "id": "eisenfarm-gross",
+  "name": "Große Eisenfarm (Dorf unter dem Wasserbecken)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:iron_ingot",
+    "minecraft:poppy"
+  ],
+  "tags": [
+    "Eisengolem",
+    "Dorf",
+    "Dorfbewohner",
+    "Lava",
+    "unterirdisch",
+    "große Eisenfarm",
+    "iron farm",
+    "iron golem farm",
+    "villager"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Kein verschneites Biom, dort gefriert das Wasser im Becken.",
+    "yLevel": null,
+    "specialLocation": "Mindestens 97 Blöcke Abstand zum nächsten Dorf, sonst verschmelzen beide (Minecraft Wiki, Village mechanics). Mit 120 Blöcken bist du auf der sicheren Seite, denn Dörfer wachsen. Auch dein eigenes Bett zählt.",
+    "afk": {
+      "required": true,
+      "distance": "höchstens etwa 60 Blöcke entfernt",
+      "note": "Du musst nichts tun, aber in der Nähe bleiben: Golems erscheinen nur, solange das Dorf geladen ist."
+    },
+    "mobs": [
+      "2 Dorfbewohner zum Anfangen, der Rest kommt in der Kammer zur Welt"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "In einer Kammer unter der Erde leben gut 20 Dorfbewohner mit Betten und Bognertischen. Das Spiel hält die Kammer für ein Dorf und lässt zu ihrem Schutz Eisengolems erscheinen. Die landen im Becken darüber, das 8 × 15 Blöcke groß ist und fast den ganzen Bereich abdeckt, in dem Golems auftauchen können. Das Wasser schiebt sie über eine Stufe in die vordere Ecke. Dort steckt ihr Kopf in der Lava, die drei Schilder an ihrem Platz halten. Eisen und Mohnblumen bleiben unten im Wasser, laufen in den Trichter und landen in der Doppeltruhe.",
+  "steps": [
+    {
+      "text": "Hebe das Becken aus. Der hintere Teil ist 8 Blöcke breit, 7 lang und 2 tief, der vordere 8 breit, 8 lang und 3 tief. Der Rand liegt auf Höhe des Bodens. Erde steht im Plan für jeden festen Block: Was schon da ist, lässt du stehen, nur Löcher stopfst du.",
+      "layers": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Tausche rund um die Ecke, in die später die Lava kommt, zehn Randblöcke gegen Bruchstein. Daran hängen die Schilder, und Endermen können Bruchstein nicht wegtragen.",
+      "layers": [
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Grabe von den ersten vier Reihen des vorderen Beckens aus vier Blöcke nach unten. Von dort höhlst du die Kammer noch drei Reihen weit unter die Stufe aus, über ihr bleiben zwei Schichten Erde stehen. Fertig ist sie 8 × 7 Blöcke groß und drei Blöcke hoch. Stell eine Leiter hinein, damit du wieder herauskommst.",
+      "layers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Setze 24 Bognertische in die Wände, eine Reihe über dem Boden der Kammer. Lege dann den ganzen Boden mit 28 Betten aus. Wie herum sie liegen, zeigt der Plan. Lass keine Nische in der Wand frei, auch nicht für eine Fackel.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Grabe neben der Lavaecke den Gang zur Truhe: einen Schacht mit vier Leitern und daneben zwei Blöcke Platz zum Stehen. Setze die Doppeltruhe und darüber zwei Glasblöcke, damit sie aufgeht. Klicke dann geduckt mit dem Trichter auf die Truhe, damit er in sie hineinzeigt. Eine Fackel am Ende hält den Gang hell.",
+      "layers": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Stelle die Mauer auf den Rand, setze die sechs Fackeln darauf und lege die Falltür über den Schacht. So fällt nachts nichts in die Baustelle, auch du nicht. Stell auch ins trockene Becken ein paar Fackeln, solange noch kein Wasser darin ist.",
+      "layers": [
+        8,
+        9
+      ]
+    },
+    {
+      "text": "Verschließe die Decke der Kammer von oben mit vier Reihen Erde und lass über der Mitte ein Loch von einem Block. Bring mit Boot oder Lore zwei Dorfbewohner her und lass sie durch das Loch fallen. Wirf 64 Brote hinterher und leg danach einen Block auf das Loch.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Wirf am nächsten Morgen noch 32 Brote hinein. Im Test waren aus den beiden nach zehn Minuten 14 bis 17 Dorfbewohner geworden und nach einer halben Stunde 23 oder 24. Sind es bei dir weniger als 20, gib ein paar Brote nach. Wer nicht warten will, bringt gleich 20 Erwachsene hinein.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Warte, bis alle Kinder groß sind, das dauert vom ersten Brot an etwa eine Stunde. In dieser Zeit können schon Golems im trockenen Becken stehen, die tun dir nichts. Schließ dann das Loch in der Decke.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Hänge die drei Schilder auf, zuerst das untere über dem Trichter. Sie müssen an der Wand hängen, nicht stehen.",
+      "layers": [
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Gieße das Wasser ein: im hinteren Becken in die hinterste Reihe, im vorderen an die Seite gegenüber der Truhe, dort ab der zweiten Reihe. Es genügt, jeden zweiten Block zu füllen und dazu den letzten der Reihe. Die Lücken werden von selbst zu Quellen.",
+      "layers": [
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Gieße zum Schluss die Lava in das Feld zwischen den oberen Schildern. Ziele dabei auf den Bruchstein und nicht auf ein Schild, sonst öffnet sich das Textfeld.",
+      "layers": [
+        7
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Es darf nie mehr Dorfbewohner als Betten geben. Im Test lebten einmal 21 Dorfbewohner bei 20 Betten, und in einer halben Stunde kam kein einziger Golem. Deshalb liegen hier 28 Betten. Wirf nicht viel mehr als 96 Brote hinein.",
+    "Lass in der Kammer keine Nische, die nur einen Block hoch ist. Im Test standen zwei Kinder in der Fackelnische, als sie erwachsen wurden, und sind dort erstickt.",
+    "Ohne Licht ist im Test nachts zweimal ein Creeper am Becken explodiert: Einmal fielen alle Schilder ab, einmal lief das Wasser aus. Mit den Fackeln auf der Mauer ist das nicht mehr passiert. Beleuchte trotzdem auch die Umgebung.",
+    "Stell nichts Brennbares neben die Lava. Ein Holzzaun am Rand ist im Test abgebrannt, darum steht dort eine Mauer aus Bruchstein.",
+    "Betten, Glocken und Arbeitsblöcke in der Nähe rechnet das Spiel zum Dorf, auch dein eigenes Bett. Dann verschiebt sich die Mitte des Dorfes. In einem Test reichte ein einziges Bett drei Blöcke höher, und die Golems erschienen draußen auf der Wiese.",
+    "In der Truhe landen auch Fäden von Katzen und ein wenig Monsterbeute. Leere sie ab und zu, sonst fehlt irgendwann der Platz für das Eisen. Etwa jedes zehnte Kind wird ein Nichtsnutz im grünen Gewand, das stört hier nicht."
+  ],
+  "editionNotes": {
+    "bedrock": "Gilt nur für die Bedrock Edition. In Java erscheinen Golems nach ganz anderen Regeln, dort liefert dieser Aufbau nichts."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 4
+    },
+    "ground": 7,
+    "palette": {
+      "d": "minecraft:dirt",
+      "k": "minecraft:red_bed[facing=east,part=foot]",
+      "K": "minecraft:red_bed[facing=east,part=head]",
+      "M": "minecraft:red_bed[facing=west,part=head]",
+      "m": "minecraft:red_bed[facing=west,part=foot]",
+      "f": "minecraft:fletching_table",
+      "L": "minecraft:ladder[facing=east]",
+      "h": "minecraft:hopper[facing=east]",
+      "c": "minecraft:chest[facing=east,type=right]",
+      "C": "minecraft:chest[facing=east,type=left]",
+      "t": "minecraft:torch",
+      "v": "minecraft:water[level=15]",
+      "w": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "g": "minecraft:glass",
+      "b": "minecraft:cobblestone",
+      "s": "minecraft:oak_wall_sign[facing=west]",
+      "n": "minecraft:oak_wall_sign[facing=north]",
+      "l": "minecraft:lava[level=0]",
+      "z": "minecraft:cobblestone_wall",
+      "F": "minecraft:oak_trapdoor[facing=east,half=bottom,open=false]"
+    },
+    "layers": [
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "dddddddddd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dkKkKMmMmd.",
+        "dddddddddd.",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ],
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "dffffffffd.",
+        "f........f.",
+        "d........d.",
+        "f........f.",
+        "d........d.",
+        "f........f.",
+        "d........d.",
+        "f........f.",
+        "dffffffffd.",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ],
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "dddddddddd.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "dddddddddd.",
+        "...........",
+        "..........d",
+        "..........d",
+        "..........d"
+      ],
+      [
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "ddddddddddL",
+        "ddddddddhc.",
+        "dddddddddCt"
+      ],
+      [
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dddddddddd.",
+        "dvvvvvvvvd.",
+        "dw1111111d.",
+        "dw1222222d.",
+        "dw1233333d.",
+        "dw1234444d.",
+        "dw1234555d.",
+        "dw1234566dL",
+        "dw1234567g.",
+        "dddddddddg."
+      ],
+      [
+        "dddddddddd.",
+        "dwwwwwwwwd.",
+        "d11111111d.",
+        "d22222222d.",
+        "d33333333d.",
+        "d44444444d.",
+        "d55555555d.",
+        "d66666666d.",
+        "d77777777d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........bL",
+        "d.......sbd",
+        "dddddddbbbd"
+      ],
+      [
+        "dddddddddd.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d........d.",
+        "d.......sbL",
+        "d......nlbd",
+        "dddddddbbbd"
+      ],
+      [
+        "zzzzzzzzzz.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........z.",
+        "z........zF",
+        "z........z.",
+        "zzzzzzzzzz."
+      ],
+      [
+        "t........t.",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "t........t.",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "t........t."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des bekannten Prinzips aus dem Minecraft Wiki: Dorfbewohner mit Betten unter einem Wasserbecken, Lava über Schildern, Trichter in der Ecke. Maße, Stufe im Becken, Mauer und Truhengang sind von uns und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "Dorfbewohner",
+      "count": 2,
+      "note": "zum Anfangen, am leichtesten mit Boot oder Lore"
+    },
+    {
+      "item": "minecraft:bread",
+      "count": 96,
+      "note": "erst 64, am nächsten Tag 32"
+    },
+    {
+      "item": "minecraft:water_bucket",
+      "count": 2,
+      "note": "mit einer unendlichen Wasserstelle daneben, du brauchst neun Füllungen"
+    },
+    {
+      "item": "minecraft:lava_bucket",
+      "count": 1
+    },
+    {
+      "item": "Fackeln",
+      "count": 16,
+      "note": "zusätzlich zum Plan, für die Baustelle und die Umgebung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Iron golem farming",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Iron_golem_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Village mechanics (Abstand zwischen Dörfern, Vermehrung)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Village_mechanics",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Iron Golem (Bedingungen für das Erscheinen)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Iron_Golem",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:iron_ingot",
+        "perHour": 377
+      },
+      {
+        "item": "minecraft:poppy",
+        "perHour": 94
+      }
+    ],
+    "conditions": "Je eine Spielstunde auf beiden Versionen mit 20 erwachsenen Dorfbewohnern (402 Barren auf 26.71, 352 auf 26.62). Ebene Wiese von 41 × 47 Blöcken in sonst leerer Welt, also ohne Höhlen, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Vermehrung und Bauablauf liefen getrennt je 80 Spielminuten auf beiden Versionen: Aus 2 Dorfbewohnern und 96 Broten wurden 24 und 23."
+  }
+}
