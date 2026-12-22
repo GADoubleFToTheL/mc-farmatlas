@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "id": "werker-automat",
+  "name": "Werker-Automat (neun gleiche Items zu einem Block)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:crafter",
+  "tags": [
+    "Werker",
+    "Crafter",
+    "Autocrafter",
+    "automatisch herstellen",
+    "Eisenblock",
+    "Barren",
+    "Klumpen",
+    "Bambusblock",
+    "Heuballen",
+    "Redstone"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld",
+      "nether",
+      "end"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Anlage arbeitet, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Aus der oberen Truhe läuft das Material Stück für Stück in den Werker. Ein Komparator misst, wie viele der neun Felder belegt sind, und ein zweiter zieht davon einen festen Wert ab. Der kommt aus einem Trichter mit genau 60 Steinen. Übrig bleibt ein schwaches Signal, das über den Redstone-Staub nur dann bis zum Werker reicht, wenn alle neun Felder belegt sind. Dann stellt er einen Block her und wirft ihn in die untere Truhe.",
+  "steps": [
+    {
+      "text": "Such dir eine ebene Stelle von vier mal vier Blöcken. Die unterste Ebene liegt im Boden: Unter dem Redstone-Staub muss ein fester Block sein, auf gewachsenem Boden ist er schon da.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Setz die fünf Steine und leg den Redstone-Staub um den hinteren Stein herum. Lass keinen Staub weg und leg keinen dazu, die Länge der Leitung gehört zur Schaltung.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Stell die Ausgabetruhe auf den vordersten Stein. Setz dahinter den Werker so, dass seine Öffnung zur Truhe zeigt. Rechts neben den Werker kommt ein Komparator, der vom Werker weg zeigt. Klick ihn einmal an, bis seine vordere Fackel leuchtet. Rechts davon liegt auf dem Stein noch ein Stück Redstone-Staub.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Der zweite Komparator steht dahinter und zeigt auf den ersten. Setz an seine Stelle erst einen Hilfsblock, klick schleichend mit dem Trichter an dessen Rückseite und tausch den Hilfsblock dann gegen den Komparator. Wohin der Trichter zeigt, spielt keine Rolle. Dieser Komparator bleibt, wie er ist, seine vordere Fackel ist aus.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Leg 60 Stück Bruchstein in diesen hinteren Trichter. Es müssen genau 60 sein.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Klick schleichend mit dem zweiten Trichter links an den Werker, dann zeigt er hinein. Stell die Eingangstruhe darauf und leg das Material hinein.",
+      "layers": [
+        3,
+        4
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Es geht nur mit Rezepten aus einer einzigen Zutat, die alle neun Felder füllen: Klumpen zu Barren, Barren zu Blöcken, Weizen zu Heuballen, Bambus zu Bambusblöcken.",
+    "Leg immer nur eine Sorte hinein und eine Menge, die durch neun teilbar ist. Ein Rest bleibt im Werker liegen, und die nächste Sorte mischt sich dazu.",
+    "Liegen im hinteren Trichter mehr oder weniger als 60 Stück, stimmt der Vergleich nicht mehr. Der Trichter darf auch keine Items von oben bekommen, also stell nichts Fallendes darüber.",
+    "Ist die Ausgabetruhe voll, wirft der Werker die Blöcke davor auf den Boden."
+  ],
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Schaltung nach dem freien Plan „Simple Self-powered Crafter“ von Wrecker Dibs im Minecraft Wiki. Die beiden Truhen und die Steine darunter haben wir ergänzt."
+  },
+  "extras": [
+    {
+      "item": "Hilfsblock",
+      "count": 1,
+      "note": "nur zum Setzen des hinteren Trichters"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Crafter – Simple Self-powered Crafter (Wrecker Dibs)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Crafter",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Crafter (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Crafter",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 0.5,
+    "measured": [],
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis: Aus 576 Eisenklumpen wurden 64 Barren, aus 63 Eisenbarren sieben Blöcke, aus 576 Bambus 64 Bambusblöcke und aus 315 Roheisen 35 Blöcke. Nichts blieb übrig. Ein Block dauert knapp vier Sekunden, das sind rund 990 pro Stunde."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 1,
+      "y": 1,
+      "z": 3
+    },
+    "palette": {
+      "S": "minecraft:stone",
+      "r": "minecraft:redstone_wire",
+      "h": "minecraft:hopper[facing=south]",
+      "c": "minecraft:comparator[facing=north,mode=compare,powered=true]",
+      "e": "minecraft:hopper[facing=east]",
+      "K": "minecraft:crafter[orientation=south_up]",
+      "s": "minecraft:comparator[facing=west,mode=subtract]",
+      "C": "minecraft:chest[facing=south]"
+    },
+    "layers": [
+      [
+        ".SSS",
+        ".S.S",
+        "....",
+        "...."
+      ],
+      [
+        ".rrr",
+        ".rSr",
+        ".SSS",
+        ".S.."
+      ],
+      [
+        "..h.",
+        "..c.",
+        "eKsr",
+        ".C.."
+      ],
+      [
+        "....",
+        "....",
+        "C...",
+        "...."
+      ]
+    ],
+    "ground": 1,
+    "containers": [
+      {
+        "x": 2,
+        "y": 2,
+        "z": 0,
+        "items": [
+          {
+            "item": "minecraft:cobblestone",
+            "count": 60
+          }
+        ]
+      }
+    ]
+  }
+}

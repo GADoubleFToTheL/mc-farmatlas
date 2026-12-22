@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "id": "honigwabenfarm",
+  "name": "Honigwabenfarm (drei Bienenstöcke)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:honeycomb"
+  ],
+  "tags": [
+    "Honig",
+    "Waben",
+    "Bienen",
+    "Bienenstock",
+    "Kerzen",
+    "Kupfer wachsen",
+    "honeycomb farm",
+    "bee farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Eine Wiese unter freiem Himmel. Der Tageslicht-Detektor muss den Himmel sehen.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Bienen arbeiten nur, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
+    },
+    "mobs": [
+      "9 Bienen (drei je Stock), zwei reichen zum Anfangen"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "In drei Bienenstöcken leben je drei Bienen. Sie sammeln an den Blumen davor Nektar und füllen die Stöcke mit Honig. Über jedem Stock sitzt ein Werfer mit einer Schere. Ein Beobachter schaut auf einen Tageslicht-Detektor, dessen Wert sich rund 30-mal am Tag ändert, und löst jedes Mal alle Werfer aus. Ist ein Stock voll, springen drei Waben heraus. Ist er noch nicht voll, passiert nichts, auch die Schere nutzt sich dabei nicht ab. Die Waben landen vorn in der Trichterrinne oder hinten im Wassergraben, der sie in denselben Trichterweg spült. Weil ein Werfer schert, werden die Bienen nicht wütend.",
+  "steps": [
+    {
+      "text": "Such dir eine Wiese. Die unteren zwei Ebenen liegen in der Erde: Erde und Gras im Plan sind schon da und bleiben stehen. Grab die Rinne auf der Blumenseite zwei Blöcke tief aus, ebenso den Weg der Trichter bis zur Truhe. Der Graben auf der anderen Seite der Stöcke ist nur einen Block tief.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Fang mit den Werfern an, denn sie müssen nach unten zeigen. Setz die zwei festen Blöcke an die Enden und leg eine Ebene darüber eine Reihe Hilfsblöcke von einem Ende zum anderen. Stell dich unten in die leere Rinne, schau nach oben und setz die drei Werfer von unten an die Hilfsblöcke. Nimm die Hilfsblöcke danach weg. Über den flacheren Graben kommst du wieder heraus.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Jetzt die Truhe und die Trichter, von der Truhe aus rückwärts: Klick schleichend auf die Truhe und setz den ersten Trichter, klick auf ihn und setz den nächsten. So zeigt jeder Auslauf zum vorigen Teil. Das Loch über der Truhe bleibt offen, durch das öffnest du sie. Die Löcher über den zwei Trichtern zwischen Rinne und Wassergraben füllst du wieder mit Erde, sonst fliegen die Bienen hinaus.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Stell dich auf die Blumenseite und setz die drei Bienenstöcke unter die Werfer. Ihre Vorderseite mit dem Einflugloch zeigt dann zur Rinne.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Leg in jeden Werfer eine Schere. An die Werfer kommst du auch später heran, von hinten über den Graben hinweg. Pflanz die drei Blumen und stell das Glas laut Plan auf.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Stell dich auf die Seite der Truhe und setz den Beobachter auf den festen Block am anderen Ende. Sein Gesicht zeigt dann von den Werfern weg, und an dieses Gesicht hängst du den Tageslicht-Detektor. Auf jeden Werfer kommt schleichend ein Redstone-Staub. Das Glasdach über den Blumen und der Rinne lässt du noch offen.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Gieß einen Eimer Wasser in den Graben hinter den Stöcken, an dem Ende ohne Trichter. Es fließt genau bis über den Trichter am anderen Ende.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Bring Bienen neben die Farm, mit einer Blume in der Hand oder an der Leine. Sie suchen sich selbst einen freien Stock. Warte, bis es ganz dunkel ist und keine Biene mehr fliegt. Dann sind alle in den Stöcken, und du schließt das Glasdach.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Hast du weniger als neun Bienen, vermehre sie vorher: Gib zwei Bienen je eine Blume, dann bekommen sie ein Junges. In jeden Stock passen drei. Mit einem Werkzeug mit Behutsamkeit kannst du auch nachts ein wildes Nest samt Bienen abbauen und an den Platz eines Stocks setzen."
+    }
+  ],
+  "pitfalls": [
+    "Lass den Wassergraben nicht weg. Auf Bedrock springen die Waben auch nach hinten durch feste Blöcke. Ohne den Graben ging im Test jede fünfte verloren.",
+    "Zeigt ein Werfer zur Seite, erntet er nicht. Beim Setzen müssen deine Augen tiefer sein als der Werfer, steiles Hochschauen allein reicht nicht. Im Test klappte es unten in der leeren Rinne, auf einem Trichter stehend nicht.",
+    "Eine Schere hält 238 Ernten, das sind bei drei Bienen je Stock rund 35 Spielstunden. Mit mehr Scheren im Werfer musst du seltener nachlegen.",
+    "Nachts und bei Regen bleiben die Bienen im Stock, dann kommt nichts dazu.",
+    "Der Tageslicht-Detektor braucht freien Himmel. Unter einem Dach ändert sich sein Wert nicht, und die Werfer lösen nie aus.",
+    "In einem Schneebiom friert der Wassergraben zu. Bau die Farm dort, wo es regnet und nicht schneit.",
+    "Schlag keine Biene und bau keinen bewohnten Stock ohne Behutsamkeit ab. Wütende Bienen stechen und sterben danach."
+  ],
+  "editionNotes": {
+    "bedrock": "Gilt nur für Bedrock. Hier entstehen die Waben am Rand der Nachbarblöcke, deshalb gibt es zwei Auffangwege.",
+    "java": "In Java fallen die Waben laut Wiki im Stock selbst heraus. Dort genügt ein Trichter unter dem Stock."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 2,
+      "y": 0,
+      "z": 6
+    },
+    "palette": {
+      "g": "minecraft:glass",
+      "H": "minecraft:beehive[facing=west]",
+      "D": "minecraft:dispenser[facing=down]",
+      "B": "minecraft:cobblestone",
+      "o": "minecraft:observer[facing=north]",
+      "s": "minecraft:daylight_detector",
+      "h": "minecraft:hopper[facing=south]",
+      "c": "minecraft:chest[facing=south]",
+      "f": "minecraft:dandelion",
+      "G": "minecraft:grass_block",
+      "w": "minecraft:redstone_wire",
+      "d": "minecraft:dirt",
+      "i": "minecraft:hopper[facing=west]",
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]"
+    },
+    "layers": [
+      [
+        "dddddd",
+        "dddddd",
+        "ddhddd",
+        "ddhddd",
+        "ddhddd",
+        "ddhiid",
+        "ddcddd"
+      ],
+      [
+        "GGGGGG",
+        "GGGGWG",
+        "GG.H1G",
+        "GG.H2G",
+        "GG.H3G",
+        "GGGG4G",
+        "GG.GGG"
+      ],
+      [
+        "......",
+        ".ggB..",
+        "gf.D..",
+        "gf.D..",
+        "gf.D..",
+        ".ggB..",
+        "......"
+      ],
+      [
+        "...s..",
+        ".ggo..",
+        ".ggw..",
+        ".ggw..",
+        ".ggw..",
+        "......",
+        "......"
+      ]
+    ],
+    "containers": [
+      {
+        "x": 3,
+        "y": 2,
+        "z": 2,
+        "items": [
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "z": 3,
+        "items": [
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "z": 4,
+        "items": [
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "ground": 2
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung. Dass ein Werfer mit Schere über dem Stock erntet und wohin die Waben auf Bedrock springen, beschreibt das Minecraft Wiki. Den Takt über den Tageslicht-Detektor und den Wassergraben hinter den Stöcken haben wir ergänzt und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "Biene",
+      "count": 9,
+      "note": "drei je Stock; zwei reichen zum Anfangen"
+    },
+    {
+      "item": "minecraft:water_bucket",
+      "count": 1
+    },
+    {
+      "item": "Blume",
+      "count": 8,
+      "note": "zum Anlocken und Vermehren, jede kleine Blume geht"
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 5,
+      "note": "nur zum Setzen der Werfer, kommen wieder weg"
+    },
+    {
+      "item": "Schaufel",
+      "count": 1
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Honey farming – Automatic harvesting",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Honey_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:honeycomb",
+        "perHour": 62
+      }
+    ],
+    "conditions": "Je zwei Spielstunden (sechs Spieltage) auf beiden Versionen mit neun Bienen, Tag und Nacht, ohne Regen: 128 Waben auf 26.71 und 120 auf 26.62. Nur eine einzige Wabe blieb liegen, keine Biene ist gestorben. Rundherum war Erde wie in einer Wiese, die Bienen saßen von Anfang an unter dem Glasdach. In einem eigenen Lauf sind draußen freigelassene Bienen am ersten Tag selbst eingezogen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt."
+  }
+}

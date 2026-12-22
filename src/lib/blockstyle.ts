@@ -95,6 +95,7 @@ const EXACT: Record<string, string> = {
   chest: '#b27a2e',
   trapped_chest: '#b2622e',
   ender_chest: '#2e4a48',
+  copper_chest: '#c06c50',
   barrel: '#8e6a3c',
   furnace: '#6a6a6e',
   blast_furnace: '#5a5c64',

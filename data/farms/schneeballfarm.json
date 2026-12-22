@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "id": "schneeballfarm",
+  "name": "Schneeballfarm (Schneegolem)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:snowball"
+  ],
+  "tags": [
+    "Schnee",
+    "Schneeball",
+    "Schneeblock",
+    "Schneegolem",
+    "Anfänger",
+    "snow farm",
+    "snowball"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 1,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Kein heißes Biom: In Wüste, Tafelbergen, Savanne, Dschungel und Pilzland legt der Golem auf Bedrock keinen Schnee.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Du räumst den Schnee selbst mit der Schaufel weg."
+    },
+    "mobs": [
+      "1 Schneegolem, du baust ihn selbst"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Schneegolem legt eine dünne Schneeschicht unter sich, sobald dort keine mehr liegt. Hier steht er in einer kleinen Kammer, und du räumst die Schicht mit der Schaufel weg. Jede gibt einen Schneeball, und sofort liegt die nächste da. Die offene Falltür auf Kopfhöhe hält den Golem fest und lässt unten einen Spalt für die Schaufel. Das Dach schützt ihn vor Regen, denn Nässe schadet ihm.",
+  "steps": [
+    {
+      "text": "Leg einen Boden von drei mal drei Blöcken. Er liegt im Boden, auf festem Grund kannst du ihn weglassen.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Stell an drei Seiten je zwei Glasblöcke übereinander. Die vierte Seite bleibt offen, dort stehst du.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Setz auf Kopfhöhe in die Kammer einen Hilfsblock und häng die Falltür außen auf deiner Seite daran. Öffne sie und nimm den Hilfsblock wieder weg. Sie steht jetzt senkrecht vor der Kammer.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Bau den Golem in der Kammer: zwei Schneeblöcke übereinander und von oben einen geschnitzten Kürbis darauf.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Leg gleich danach die drei Stufen als Dach darüber, die erste auf das Glas. Stell dich vor die Öffnung und halte mit der Schaufel auf den Schnee zu seinen Füßen.",
+      "layers": [
+        4
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Nimm immer eine Schaufel. Mit der bloßen Hand räumst du den Schnee zwar weg, bekommst aber nichts: Im Test gab es für 140 Schichten keinen einzigen Schneeball.",
+    "Dein Inventar ist nach gut zwei Minuten voll, denn Schneebälle stapeln nur bis 16. Im Test war bei 560 Schluss. Mach aus je vier einen Schneeblock.",
+    "Ziel auf den Boden und nicht auf den Golem. Er hält nur zwei Herzen aus.",
+    "Bau die Farm nicht ins Freie, wenn du sie nachts benutzt. Der Golem bewirft Monster, und die greifen ihn dann an."
+  ],
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene kleine Kammer nach dem bekannten Prinzip, das auch das Minecraft Wiki beschreibt: Schneegolem in einer Zelle, der Spieler gräbt den Schnee ab."
+  },
+  "extras": [
+    {
+      "item": "minecraft:snow_block",
+      "count": 2,
+      "note": "für den Golem"
+    },
+    {
+      "item": "minecraft:carved_pumpkin",
+      "count": 1,
+      "note": "für den Golem, Kürbis mit der Schere anklicken"
+    },
+    {
+      "item": "Schaufel",
+      "count": 1,
+      "note": "Eisen hält 250 Schichten, Diamant deutlich länger"
+    },
+    {
+      "item": "Hilfsblock",
+      "count": 1,
+      "note": "nur zum Setzen der Falltür"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Snow farming",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Snow_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Snow Golem (Schneespur, Biome, Nässe)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Snow_Golem",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 0.1,
+    "measured": [],
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Der Testspieler räumte viermal pro Sekunde eine Schicht weg und bekam in einer Minute 238 Schneebälle. Eine Eisenschaufel war nach 250 Schichten verbraucht."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "S": "minecraft:stone",
+      "G": "minecraft:glass",
+      "t": "minecraft:oak_trapdoor[facing=south,half=bottom,open=true]",
+      "R": "minecraft:smooth_stone_slab[type=bottom]"
+    },
+    "layers": [
+      [
+        "SSS",
+        "SSS",
+        "SSS"
+      ],
+      [
+        ".G.",
+        "G.G",
+        "..."
+      ],
+      [
+        ".G.",
+        "G.G",
+        ".t."
+      ],
+      [
+        "...",
+        "RRR",
+        "..."
+      ]
+    ],
+    "ground": 1
+  }
+}

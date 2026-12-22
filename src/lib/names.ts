@@ -149,6 +149,7 @@ const NAMES: Record<string, string> = {
   chest: 'Truhe',
   trapped_chest: 'Redstone-Truhe',
   ender_chest: 'Endertruhe',
+  copper_chest: 'Kupfertruhe',
   barrel: 'Fass',
   shulker_box: 'Shulker-Kiste',
   furnace: 'Ofen',

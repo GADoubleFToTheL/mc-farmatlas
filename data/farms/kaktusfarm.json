@@ -1,57 +1,241 @@
 {
   "schema": 1,
-  "editions": {
-    "bedrock": {
-      "from": "1.21.0",
-      "to": "26.62"
-    },
-    "java": {
-      "from": "1.21",
-      "to": "26.3"
-    }
-  },
-  "rate": null,
-  "status": "ungeprueft",
-  "steps": [],
-  "pitfalls": [
-    "Items, die einen Kaktus berühren, werden zerstört. Ein Teil der Ernte geht deshalb immer verloren.",
-    "Zwei Kakteen dürfen nie direkt nebeneinander stehen."
-  ],
-  "blueprint": null,
-  "extras": [],
-  "blueprintOrigin": null,
   "id": "kaktusfarm",
-  "name": "Kaktusfarm (automatisch)",
+  "name": "Kaktusfarm (Zaun über Wasserbecken)",
   "category": "pflanzen",
   "outputs": [
     "minecraft:cactus"
   ],
   "tags": [
     "Grüner Farbstoff",
-    "XP durch Schmelzen"
+    "XP durch Schmelzen",
+    "ohne Redstone",
+    "Wüste",
+    "cactus farm"
   ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
   "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
   "requirements": {
     "dimension": [
       "overworld"
     ],
     "biome": null,
     "yLevel": null,
-    "specialLocation": null,
+    "specialLocation": "Ebene Fläche von 17 × 11 Blöcken mit festem Boden.",
     "afk": {
       "required": false,
       "distance": null,
-      "note": "Kaktus wächst nur in geladenen Chunks innerhalb der Simulationsdistanz."
+      "note": "Du musst nichts tun. Die Kakteen wachsen, solange du in der Nähe bist."
     },
     "mobs": [],
-    "simulationDistance": null,
+    "simulationDistance": "Die Farm muss innerhalb der Simulationsdistanz liegen (gemessen mit 4 Chunks).",
     "chunkAligned": false
   },
-  "principle": "Ein Kaktus wächst auf Sand in die Höhe. Steht neben der Stelle, an der das neue Stück erscheint, irgendein Block, bricht das Stück sofort ab und fällt als Item herunter. Dünne Blöcke wie Zäune, Eisengitter oder Glasscheiben eignen sich am besten, weil das Item an ihnen vorbei nach unten fällt. Ein Wasserstrom unter den Kakteen spült die Items in einen Trichter.",
+  "principle": "Ein Kaktus wächst auf Sand nach oben, verträgt aber keinen festen Block direkt neben sich. Auf Höhe des zweiten Stücks läuft deshalb ein Zaun an den Kakteen entlang. Sobald dort ein Stück nachwächst, bricht es ab und fällt herunter. Der Sand liegt auf einzelnen Steinen, die über dem Becken schweben, damit das Wasser darunter frei fließen kann. Es kommt von beiden Enden und trägt die Stücke zu den Trichtern in der Mitte, und die schieben alles in die Truhe. Redstone braucht die Farm nicht.",
+  "steps": [
+    {
+      "text": "Die unterste Ebene liegt im Boden. Die Erde im Plan steht für jeden festen Block, was schon da ist, lässt du stehen. Hebe in der Mitte einen Graben aus, einen Block tief, und setze die Truhe und die neun Trichter hinein: schleichen und jeweils auf den Behälter davor klicken, damit alle zur Truhe zeigen. Grabe vor der Truhe noch ein Loch von einem Block Tiefe, damit du an sie herankommst.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Baue den Rand des Beckens, einen Block hoch. Über der Truhe sitzt Glas, sonst geht sie nicht auf. Wasser kommt erst ganz zum Schluss hinein.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Mauere auf den beiden kurzen Seiten die vier Pfosten hoch. Lege dann auf Höhe der Stützsteine zwei Reihen Hilfsblöcke von Pfosten zu Pfosten quer über das Becken. Die Stützsteine setzt du seitlich daran.",
+      "layers": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Steig auf die Hilfsblöcke und lege auf jeden Stützstein einen Block Sand.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Ziehe den Zaun von Pfosten zu Pfosten. Er liegt zwei Ebenen über dem Sand, genau dort, wo später das zweite Stück Kaktus wächst.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Pflanze jetzt die Kakteen auf den Sand. Fang am hinteren Ende an und arbeite dich auf den Hilfsblöcken rückwärts heraus, dabei nimmst du die Hilfsblöcke gleich mit. Die Stützsteine bleiben in der Luft stehen. Von der ersten Bahn aus pflanzt du nur die äußere Reihe, von der zweiten die beiden anderen. So stehst du nie zwischen Kakteen.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Gieße an beiden Enden in jede zweite Bahn einen Eimer Wasser, fünf auf jeder Seite, angefangen am Rand. Die Lücken dazwischen füllen sich von selbst, und das Wasser trifft sich über den Trichtern.",
+      "layers": [
+        2
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Ein Teil der Ernte geht verloren, geschätzt rund ein Viertel. Manche Stücke fallen auf den eigenen Kaktus, und der zerstört sie. Das gehört zu jeder Kaktusfarm dieser Art. Der angegebene Ertrag zählt nur, was in der Truhe ankam.",
+    "Neben dem gepflanzten Kaktus darf auf gleicher Höhe kein Block stehen, sonst bricht er sofort ab. Der Zaun gehört genau eine Ebene darüber.",
+    "Statt Zaun gehen auch Eisengitter oder Glasscheiben, im Test waren sie etwa gleich gut. Volle Blöcke sind schlechter, weil Stücke darauf liegen bleiben. Mit Faden und mit Leitern brach im Test gar nichts ab.",
+    "Mach das Becken nicht länger. Das Wasser reicht von beiden Enden genau bis zu den Trichtern.",
+    "Lass an den Rändern des Beckens die freien Bahnen. Mit Kakteen direkt am Rand blieb im Test ein Teil der Ernte auf der Mauer liegen."
+  ],
   "editionNotes": {
-    "bedrock": "Beim Schmelzen gibt Kaktus in Bedrock deutlich weniger Erfahrung als in Java.",
-    "java": null
+    "bedrock": "Der Plan ist nur auf Bedrock gemessen. Beim Schmelzen gibt Kaktus in Bedrock deutlich weniger Erfahrung als in Java."
   },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 8,
+      "y": 0,
+      "z": 0
+    },
+    "ground": 1,
+    "palette": {
+      "T": "minecraft:chest[facing=north]",
+      "D": "minecraft:dirt",
+      "H": "minecraft:hopper[facing=north]",
+      "S": "minecraft:cobblestone",
+      "G": "minecraft:glass",
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "A": "minecraft:sand",
+      "K": "minecraft:cactus",
+      "Z": "minecraft:oak_fence"
+    },
+    "layers": [
+      [
+        "........T........",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        ".DDDDDDDHDDDDDDD.",
+        "................."
+      ],
+      [
+        "SSSSSSSSGSSSSSSSS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SW1234567654321WS",
+        "SSSSSSSSSSSSSSSSS"
+      ],
+      [
+        ".................",
+        ".................",
+        ".................",
+        "...S.S.S.S.S.S...",
+        "S...............S",
+        "...S.S.S.S.S.S...",
+        "S...............S",
+        "...S.S.S.S.S.S...",
+        ".................",
+        ".................",
+        "................."
+      ],
+      [
+        ".................",
+        ".................",
+        ".................",
+        "...A.A.A.A.A.A...",
+        "S...............S",
+        "...A.A.A.A.A.A...",
+        "S...............S",
+        "...A.A.A.A.A.A...",
+        ".................",
+        ".................",
+        "................."
+      ],
+      [
+        ".................",
+        ".................",
+        ".................",
+        "...K.K.K.K.K.K...",
+        "S...............S",
+        "...K.K.K.K.K.K...",
+        "S...............S",
+        "...K.K.K.K.K.K...",
+        ".................",
+        ".................",
+        "................."
+      ],
+      [
+        ".................",
+        ".................",
+        ".................",
+        ".................",
+        "SZZZZZZZZZZZZZZZS",
+        ".................",
+        "SZZZZZZZZZZZZZZZS",
+        ".................",
+        ".................",
+        ".................",
+        "................."
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des verbreiteten Standarddesigns, wie es das Minecraft Wiki beschreibt: Ein dünner Block neben dem Nachwuchs bricht den Kaktus ab, Wasser darunter sammelt ihn ein. Die drei Reihen, die durchgehenden Zaunlinien und das freie Becken haben wir nach Tests auf dem Server selbst ausgelegt. Der Plan stammt nicht aus dem verlinkten Video."
+  },
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:cactus",
+        "perHour": 34
+      }
+    ],
+    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 68 (26.62) und 67 (26.71) Kakteen. In einem zweiten Lauf mit Boden ringsum haben wir nur die zehn Wasserquellen gesetzt: Das Wasser verteilte sich wie im Plan, und neben dem Becken blieb nichts liegen."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 10,
+      "note": "Ein Eimer reicht, wenn du ihn zehnmal füllst."
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 30,
+      "note": "Zum Beispiel Erde. Du brauchst sie nur beim Bauen und bekommst sie zurück."
+    }
+  ],
   "sources": [
     {
       "title": "Tutorial: Cactus farming",
