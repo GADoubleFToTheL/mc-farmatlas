@@ -24,6 +24,8 @@ const FACING6 = ['down', 'up', 'north', 'south', 'west', 'east'] as const;
 const PISTON6 = ['down', 'up', 'south', 'north', 'east', 'west'] as const;
 const STAIRS4 = ['east', 'west', 'south', 'north'] as const;
 const TRAPDOOR4 = ['east', 'west', 'south', 'north'] as const;
+/** Vierer-Richtung älterer Blöcke (Bett, Bienenstock, Kakao …). */
+const DIRECTION4 = ['south', 'west', 'north', 'east'] as const;
 const RAIL_SHAPES = [
   'north_south', 'east_west', 'ascending_east', 'ascending_west', 'ascending_north',
   'ascending_south', 'south_east', 'south_west', 'north_west', 'north_east',
@@ -167,6 +169,12 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
   const skip = new Set<string>();
 
   // --- Besonderheiten, die an der ID hängen ---
+  // Ältere Strukturen führen neben der neuen Richtungsangabe noch die alte Zahl mit.
+  if (states['minecraft:cardinal_direction'] !== undefined) skip.add('direction').add('facing_direction');
+  if (original === 'bed') {
+    id = 'white_bed'; // Die Farbe steht in Bedrock beim Block-Objekt, nicht im Zustand (siehe BED_COLORS)
+    props.part = truthy(states.head_piece_bit ?? 0) ? 'head' : 'foot';
+  }
   if (original === 'powered_repeater' || original === 'powered_comparator') props.powered = 'true';
   if (original === 'unpowered_repeater') props.powered = 'false';
   if (original.startsWith('lit_') && id !== 'jack_o_lantern') props.lit = 'true';
@@ -209,6 +217,7 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
   const isTrapdoor = id.endsWith('trapdoor');
   const isLever = id === 'lever';
   const isSlab = id.endsWith('_slab');
+  const isStem = id === 'melon_stem' || id === 'pumpkin_stem';
 
   for (const [key, value] of Object.entries(states)) {
     if (skip.has(key) || IGNORED.has(key)) continue;
@@ -220,8 +229,14 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
           else if (n === 1) props.face = 'floor';
           else props.face = 'wall';
           props.facing = n >= 2 && FACING6[n] ? FACING6[n]! : 'north';
+        } else if (isStem) {
+          // Ein Stiel, der zur Frucht zeigt, ist in Java ein eigener Block.
+          if (n >= 2 && FACING6[n]) {
+            id = `attached_${id}`;
+            props.facing = FACING6[n]!;
+          }
         } else {
-          const dir = (isPiston ? PISTON6 : FACING6)[n];
+          const dir = (isPiston || id === 'end_rod' ? PISTON6 : FACING6)[n];
           if (dir) props.facing = dir;
           else unmapped.push(`${key}=${String(value)}`);
         }
@@ -234,7 +249,7 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
         props.facing = isDoor ? (DOOR_FACING[String(value)] ?? String(value)) : String(value);
         break;
       case 'direction': {
-        const dir = isTrapdoor ? TRAPDOOR4[num(value)] : undefined;
+        const dir = isTrapdoor ? TRAPDOOR4[num(value)] : /_bed$|^bee(hive|_nest)$|^loom$|^cocoa$|^tripwire_hook$/.test(id) ? DIRECTION4[num(value)] : undefined;
         if (dir) props.facing = dir;
         else unmapped.push(`${key}=${String(value)}`);
         break;
@@ -255,7 +270,11 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
       case 'top_slot_bit':
         props.type = truthy(value) ? 'top' : 'bottom';
         break;
+      case 'orientation':
+        props.orientation = String(value);
+        break;
       case 'pillar_axis':
+      case 'portal_axis':
         props.axis = String(value);
         break;
       case 'repeater_delay':
@@ -314,7 +333,7 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
       case 'age':
       case 'growth':
       case 'kelp_age':
-        props.age = String(num(value));
+        props.age = String(GROWTH[id] ? GROWTH[id]!.filter((from) => from <= num(value)).length - 1 : num(value));
         break;
       case 'moisturized_amount':
         props.moisture = String(num(value));
@@ -345,6 +364,7 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
     }
   }
 
+  if (id.startsWith('attached_')) delete props.age;
   return { state: { id: `${namespace}:${id}`, props }, unmapped };
 }
 
@@ -358,6 +378,8 @@ export interface JavaToBedrock {
   name: string;
   states: Record<string, BedrockStateValue>;
   waterlogged: boolean;
+  /** Bettfarbe – Bedrock speichert sie neben dem Blockzustand. */
+  bedColor?: number;
   /** Java-Eigenschaften, die nicht nach Bedrock übertragen wurden. */
   dropped: string[];
 }
@@ -405,7 +427,23 @@ const JAVA_TO_BEDROCK_ID: Record<string, string> = {
   redstone_wall_torch: 'redstone_torch',
   soul_wall_torch: 'soul_torch',
   copper_wall_torch: 'copper_torch',
+  light_gray_glazed_terracotta: 'silver_glazed_terracotta',
+  attached_melon_stem: 'melon_stem',
+  attached_pumpkin_stem: 'pumpkin_stem',
+  item_frame: 'frame',
+  glow_item_frame: 'glow_frame',
+  chain: 'iron_chain',
+  cave_vines_plant: 'cave_vines',
 };
+
+/** Reihenfolge der Farbnummern in Bedrock. */
+export const BED_COLORS = [
+  'white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+  'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black',
+];
+
+/** Java zählt das Wachstum von Roter Bete und Fackellilien gröber als Bedrock. */
+const GROWTH: Record<string, number[]> = { beetroots: [0, 3, 4, 7], torchflower_crop: [0, 4] };
 
 const DOOR_FACING_BACK: Record<string, string> = { north: 'east', east: 'south', south: 'west', west: 'north' };
 
@@ -440,6 +478,8 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
   };
   const isTrue = (key: string): boolean => take(key) === 'true';
   const index6 = (order: readonly string[], dir: string | undefined): number => Math.max(0, order.indexOf(dir ?? 'north'));
+  const direction4 = () => int('direction', index6(DIRECTION4, take('facing')));
+  let bedColor: number | undefined;
 
   if (id === 'piston' || id === 'sticky_piston' || id === 'piston_head') {
     if (id === 'piston_head') name = take('type') === 'sticky' ? 'sticky_piston_arm_collision' : 'piston_arm_collision';
@@ -463,7 +503,67 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
     str('minecraft:cardinal_direction', take('facing') ?? 'north');
     bit('output_subtract_bit', take('mode') === 'subtract');
     bit('output_lit_bit', powered);
-  } else if (/^(chest|trapped_chest|ender_chest|furnace|blast_furnace|smoker|stonecutter|carved_pumpkin|jack_o_lantern|lectern|loom|anvil)$/.test(id)) {
+  } else if (id.endsWith('_bed')) {
+    name = 'bed';
+    bedColor = Math.max(0, BED_COLORS.indexOf(id.slice(0, -4)));
+    direction4();
+    bit('head_piece_bit', take('part') === 'head');
+  } else if (id.endsWith('_hanging_sign')) {
+    const wall = id.endsWith('_wall_hanging_sign');
+    name = id.replace('_wall_hanging_sign', '_hanging_sign');
+    bit('hanging', !wall);
+    bit('attached_bit', isTrue('attached'));
+    if (wall) int('facing_direction', index6(FACING6, take('facing')));
+    else int('ground_sign_direction', Number(take('rotation') ?? 0));
+  } else if (id.endsWith('_sign')) {
+    // Eiche heißt in Bedrock schlicht „standing_sign“, Schwarzeiche schreibt sich zusammen.
+    const wall = id.endsWith('_wall_sign');
+    const wood = id.replace(/_(wall_)?sign$/, '').replace('dark_oak', 'darkoak');
+    name = `${wood === 'oak' ? '' : `${wood}_`}${wall ? 'wall' : 'standing'}_sign`;
+    if (wall) int('facing_direction', index6(FACING6, take('facing')));
+    else int('ground_sign_direction', Number(take('rotation') ?? 0));
+  } else if (id === 'beehive' || id === 'bee_nest' || id === 'loom') {
+    direction4();
+    if (id !== 'loom') int('honey_level', Number(take('honey_level') ?? 0));
+  } else if (id === 'cocoa') {
+    direction4();
+    int('age', Number(take('age') ?? 0));
+  } else if (id === 'tripwire_hook') {
+    direction4();
+    bit('attached_bit', isTrue('attached'));
+    bit('powered_bit', isTrue('powered'));
+  } else if (id === 'campfire' || id === 'soul_campfire') {
+    str('minecraft:cardinal_direction', take('facing') ?? 'north');
+    bit('extinguished', take('lit') === 'false');
+  } else if (id === 'crafter') {
+    str('orientation', take('orientation') ?? 'north_up');
+    bit('triggered_bit', isTrue('triggered'));
+    bit('crafting', isTrue('crafting'));
+  } else if (id.endsWith('copper_chest')) {
+    str('minecraft:cardinal_direction', take('facing') ?? 'north');
+    take('type');
+  } else if (/(^|_)(melon|pumpkin)_stem$/.test(id)) {
+    int('growth', id.startsWith('attached_') ? 7 : Number(take('age') ?? 0));
+    int('facing_direction', id.startsWith('attached_') ? index6(FACING6, take('facing')) : 0);
+  } else if (id === 'sweet_berry_bush') {
+    int('growth', Number(take('age') ?? 0));
+  } else if (id.startsWith('cave_vines')) {
+    if (isTrue('berries')) name = id === 'cave_vines' ? 'cave_vines_head_with_berries' : 'cave_vines_body_with_berries';
+    int('growing_plant_age', Number(take('age') ?? 0));
+  } else if (id === 'bamboo') {
+    str('bamboo_leaf_size', `${(take('leaves') ?? 'none').replace('none', 'no')}_leaves`);
+    str('bamboo_stalk_thickness', take('age') === '1' ? 'thick' : 'thin');
+    bit('age_bit', take('stage') === '1');
+  } else if (id === 'sea_pickle') {
+    int('cluster_count', Number(take('pickles') ?? 1) - 1);
+    bit('dead_bit', p.waterlogged === 'false');
+  } else if (id === 'snow') {
+    int('height', Number(take('layers') ?? 1) - 1);
+  } else if (id === 'nether_portal') {
+    str('portal_axis', take('axis') ?? 'x');
+  } else if (id.endsWith('_leaves')) {
+    bit('persistent_bit', isTrue('persistent'));
+  } else if (/^(chest|trapped_chest|ender_chest|furnace|blast_furnace|smoker|stonecutter|carved_pumpkin|jack_o_lantern|lectern|anvil)$/.test(id)) {
     if ((id === 'furnace' || id === 'blast_furnace' || id === 'smoker') && isTrue('lit')) name = `lit_${id}`;
     str('minecraft:cardinal_direction', take('facing') ?? 'north');
     take('type');
@@ -535,16 +635,19 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
     int('age', Number(take('age') ?? 0));
   } else if (id === 'kelp' || id === 'kelp_plant') {
     int('kelp_age', Number(take('age') ?? 0));
-  } else if (/^(wheat|carrots|potatoes|beetroots)$/.test(id)) {
+  } else if (/^(wheat|carrots|potatoes|beetroots|torchflower_crop)$/.test(id)) {
     if (id === 'beetroots') name = 'beetroot';
-    int('growth', Number(take('age') ?? 0));
+    const age = Number(take('age') ?? 0);
+    int('growth', GROWTH[id]?.[age] ?? age);
   } else if (id === 'redstone_lamp') {
     if (isTrue('lit')) name = 'lit_redstone_lamp';
   } else if (id.endsWith('fence_gate')) {
     str('minecraft:cardinal_direction', take('facing') ?? 'north');
     bit('open_bit', isTrue('open'));
     bit('in_wall_bit', isTrue('in_wall'));
-  } else if (id === 'ladder' || id.endsWith('_glazed_terracotta') || id === 'end_rod' || id === 'lightning_rod') {
+  } else if (id === 'end_rod') {
+    int('facing_direction', index6(PISTON6, take('facing')));
+  } else if (id === 'ladder' || id.endsWith('_glazed_terracotta') || id.endsWith('lightning_rod') || id.endsWith('item_frame')) {
     int('facing_direction', index6(FACING6, take('facing')));
   } else if (id === 'lantern' || id === 'soul_lantern') {
     bit('hanging', isTrue('hanging'));
@@ -561,5 +664,5 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
   const dropped = Object.keys(p)
     .filter((k) => !used.has(k) && !JAVA_IGNORED.has(k))
     .map((k) => `${k}=${p[k]}`);
-  return { name: `${namespace}:${name}`, states, waterlogged, dropped };
+  return { name: `${namespace}:${name}`, states, waterlogged, dropped, ...(bedColor === undefined ? {} : { bedColor }) };
 }

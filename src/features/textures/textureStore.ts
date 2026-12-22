@@ -8,6 +8,8 @@ import type { Tint } from '../../lib/textures/blockmodel';
 import { PACK_BASE, PACK_FILES, PACK_VERSION, PackIndex, parseLooseJson } from '../../lib/textures/pack';
 
 const CACHE_NAME = `farmatlas-texturen-${PACK_VERSION}`;
+/** Fertige Farmbilder (siehe viewer/three/pictures.ts); enthalten die Texturen und werden mit ihnen gelöscht. */
+export const PICTURE_CACHE = 'farmatlas-bilder-1';
 /** Merkt sich, welche Texturen als .tga vorliegen oder fehlen – spart wiederholte Fehlversuche. */
 const KINDS_URL = `${PACK_BASE}__farmatlas_kinds.json`;
 
@@ -83,7 +85,7 @@ export async function removePack(): Promise<void> {
   indexPromise = null;
   kinds = null;
   images.clear();
-  if ('caches' in globalThis) await caches.delete(CACHE_NAME);
+  if ('caches' in globalThis) await Promise.all([caches.delete(CACHE_NAME), caches.delete(PICTURE_CACHE)]);
 }
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -117,29 +119,22 @@ async function loadRaw(path: string): Promise<ImageData | null> {
     const response = await fetchCached(`${PACK_BASE}${path}.${kind}`);
     if (!response) return null;
     const bytes = new Uint8Array(await response.arrayBuffer());
-    let width: number;
-    let height: number;
-    let source: CanvasImageSource | ImageData;
     if (kind === 'tga') {
-      const img = decodeTga(bytes);
-      width = img.width;
-      height = img.height;
-      source = new ImageData(img.data as Uint8ClampedArray<ArrayBuffer>, width, height);
-    } else {
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
-      width = bitmap.width;
-      height = bitmap.height;
-      source = bitmap;
+      // Ohne Umweg über ein Canvas: Das würde die Farbe unter durchsichtigen Pixeln löschen,
+      // und genau dort liegt bei der Grasblock-Seite die Erde.
+      const { width, height, data } = decodeTga(bytes);
+      const frame = Math.min(width, height);
+      return new ImageData(data.slice(0, width * frame * 4), width, frame);
     }
-    // Animierte Texturen sind Streifen aus quadratischen Bildern – nur das erste nehmen.
-    const frame = Math.min(width, height);
+    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    // Animierte Texturen sind senkrechte Streifen aus quadratischen Bildern – nur das erste nehmen.
+    const frame = Math.min(bitmap.width, bitmap.height);
     const canvas = document.createElement('canvas');
-    canvas.width = frame;
+    canvas.width = bitmap.width;
     canvas.height = frame;
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-    if (source instanceof ImageData) ctx.putImageData(source, 0, 0);
-    else ctx.drawImage(source, 0, 0);
-    return ctx.getImageData(0, 0, frame, frame);
+    ctx.drawImage(bitmap, 0, 0);
+    return ctx.getImageData(0, 0, canvas.width, frame);
   };
 
   const kind = known[path];

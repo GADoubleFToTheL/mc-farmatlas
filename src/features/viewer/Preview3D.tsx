@@ -6,28 +6,33 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   BoxGeometry,
-  ConeGeometry,
   EdgesGeometry,
+  Group,
   LineBasicMaterial,
   LineSegments,
-  Mesh,
-  MeshBasicMaterial,
   PerspectiveCamera,
   Raycaster,
   Scene,
   Vector2,
+  Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { bestCorner, groundPlate } from '../../lib/scenery';
+import type { Dimension } from '../../lib/schema';
 import type { Structure } from '../../lib/structure';
 import type { PackIndex } from '../../lib/textures/pack';
+import { cx } from '../../ui/controls';
 import { BlockScene, type PickResult, type SceneOptions } from './three/blockScene';
+import { START_COLOR } from './LayerCanvas';
 import { ModelResolver } from './three/models';
-import type { BlockVisual } from './visuals';
+import { buildVisuals, type BlockVisual } from './visuals';
 
 interface Props {
   structure: Structure;
   visuals: Array<BlockVisual | null>;
+  /** Bestimmt Himmel und Boden. */
+  dimension: Dimension;
   /** Texturpaket; null = einfache farbige Blöcke. */
   pack: PackIndex | null;
   /** Gezeigt werden die Ebenen 0 … maxLayer (nullbasiert). */
@@ -48,9 +53,24 @@ interface Api {
   update: (options: SceneOptions, selected: PickResult | null) => void;
 }
 
+/** Kleinster Abstand, bei dem alle Punkte aus Richtung `dir` im Bild sind. */
+function fitDistance(camera: PerspectiveCamera, target: Vector3, dir: Vector3, points: readonly Vector3[]): number {
+  const right = new Vector3(0, 1, 0).cross(dir).normalize();
+  const up = dir.clone().cross(right);
+  const tanV = Math.tan((camera.fov * Math.PI) / 360);
+  const tanH = tanV * camera.aspect;
+  let distance = 0;
+  for (const point of points) {
+    const p = point.clone().sub(target);
+    distance = Math.max(distance, p.dot(dir) + Math.max(Math.abs(p.dot(right)) / tanH, Math.abs(p.dot(up)) / tanV));
+  }
+  return distance;
+}
+
 export default function Preview3D({
   structure,
   visuals,
+  dimension,
   pack,
   maxLayer,
   start,
@@ -62,6 +82,7 @@ export default function Preview3D({
   className,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
+  const needle = useRef<SVGPathElement>(null);
   const api = useRef<Api | null>(null);
   const [state, setState] = useState<'laedt' | 'bereit' | 'fehler'>('laedt');
   const latest = useRef({ maxLayer, dimBelow, ghostAbove, highlight, selected, onPick });
@@ -95,24 +116,25 @@ export default function Preview3D({
     controls.enableDamping = false;
     controls.maxDistance = span * 6 + 20;
     controls.minDistance = 1.5;
-    // Blick von Südosten schräg oben; Norden (−z) liegt hinten. Der Abstand wird so
-    // gewählt, dass der ganze Bauplan gerade ins Bild passt.
-    const radius = Math.hypot(size.x, size.y, size.z) / 2;
+    const resolver = new ModelResolver(structure, visuals, pack);
+    const { structure: plate, margin, y: plateY } = groundPlate(structure, dimension);
+    // Blick schräg von oben aus der Ecke, die am meisten zeigt; der ganze Bauplan passt gerade ins Bild.
+    const corner = bestCorner(structure, (p) => resolver.solidPalette(p));
+    const direction = new Vector3(corner[0] * 0.62, 0.6, corner[1] * 0.78).normalize();
+    // Alle Ecken von Farm und Bodenplatte
+    const corners = [0, 1, 2, 3].flatMap((i) => [
+      new Vector3(i & 1 ? size.x : 0, 0, i & 2 ? size.z : 0),
+      new Vector3(i & 1 ? size.x : 0, size.y, i & 2 ? size.z : 0),
+      new Vector3(i & 1 ? size.x + margin : -margin, plateY, i & 2 ? size.z + margin : -margin),
+      new Vector3(i & 1 ? size.x + margin : -margin, plateY + 1, i & 2 ? size.z + margin : -margin),
+    ]);
     let touched = false;
     controls.addEventListener('start', () => {
       touched = true;
     });
     const frameAll = () => {
-      const vertical = (camera.fov * Math.PI) / 180;
-      const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * camera.aspect);
-      const distance = Math.min(controls.maxDistance, (radius / Math.sin(Math.min(vertical, horizontal) / 2)) * 0.92);
-      const dir = { x: 0.55, y: 0.55, z: 0.63 };
-      const length = Math.hypot(dir.x, dir.y, dir.z);
-      camera.position.set(
-        size.x / 2 + (dir.x / length) * distance,
-        size.y / 2 + (dir.y / length) * distance,
-        size.z / 2 + (dir.z / length) * distance,
-      );
+      controls.target.set(size.x / 2, (size.y - 1) / 2, size.z / 2);
+      camera.position.copy(controls.target).addScaledVector(direction, Math.min(controls.maxDistance, fitDistance(camera, controls.target, direction, corners) * 1.04));
       controls.update();
     };
     frameAll();
@@ -120,36 +142,41 @@ export default function Preview3D({
     let frame = 0;
     const render = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => renderer.render(scene, camera));
+      frame = requestAnimationFrame(() => {
+        renderer.render(scene, camera);
+        needle.current?.setAttribute('transform', `rotate(${(controls.getAzimuthalAngle() * 180) / Math.PI} 24 24)`);
+      });
     };
     controls.addEventListener('change', render);
 
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#6cc566';
-    // Pfeil am Boden: zeigt nach Norden
-    const arrow = new Mesh(new ConeGeometry(Math.max(0.35, span * 0.035), Math.max(1.1, span * 0.11), 4), new MeshBasicMaterial({ color: accent }));
-    arrow.rotation.x = -Math.PI / 2;
-    arrow.position.set(size.x / 2, 0.1, -Math.max(1.4, span * 0.1));
-    scene.add(arrow);
-    // Startblock und Auswahl als Rahmen
+    // Startblock (gelb) und Auswahl (weiß) als Rahmen
     const frameGeometry = new EdgesGeometry(new BoxGeometry(1.04, 1.04, 1.04));
-    const startFrame = new LineSegments(frameGeometry, new LineBasicMaterial({ color: accent }));
+    const startFrame = new LineSegments(frameGeometry, new LineBasicMaterial({ color: START_COLOR }));
     startFrame.position.set(start.x + 0.5, start.y + 0.5, start.z + 0.5);
     scene.add(startFrame);
-    const selectFrame = new LineSegments(frameGeometry, new LineBasicMaterial({ color: '#ffffff' }));
+    const selectFrame = new LineSegments(frameGeometry, new LineBasicMaterial({ color: '#ffffff', depthTest: false }));
     selectFrame.visible = false;
+    selectFrame.renderOrder = 3;
     scene.add(selectFrame);
 
-    const blocks = new BlockScene(new ModelResolver(structure, visuals, pack));
+    const blocks = new BlockScene(resolver);
+    const ground = new BlockScene(new ModelResolver(plate, buildVisuals(plate), pack));
+    const base = new Group();
+    base.position.set(-margin, plateY, -margin);
+    scene.add(base);
     const update = (options: SceneOptions, sel: PickResult | null) => {
       blocks.update(scene, options);
+      // Solange noch unter der Oberfläche gebaut wird, würde der Boden die Sicht in die Grube versperren.
+      base.visible = plateY < 0 || options.maxLayer >= plateY;
       startFrame.visible = start.y <= options.maxLayer;
       selectFrame.visible = sel !== null && sel.y <= options.maxLayer;
       if (sel) selectFrame.position.set(sel.x + 0.5, sel.y + 0.5, sel.z + 0.5);
       render();
     };
 
-    void blocks.prepare().then(() => {
+    void Promise.all([blocks.prepare(), ground.prepare()]).then(() => {
       if (disposed) return;
+      ground.update(base, { maxLayer: 0, dimBelow: false });
       const l = latest.current;
       api.current = { update };
       update({ maxLayer: l.maxLayer, dimBelow: l.dimBelow, ghostAbove: l.ghostAbove, highlight: l.highlight }, l.selected);
@@ -195,22 +222,36 @@ export default function Preview3D({
       canvas.removeEventListener('pointerup', onUp);
       controls.dispose();
       void blocks.dispose(scene);
-      arrow.geometry.dispose();
+      void ground.dispose(base);
       frameGeometry.dispose();
       renderer.dispose();
       canvas.remove();
     };
-  }, [structure, visuals, pack, start]);
+  }, [structure, visuals, dimension, pack, start]);
 
   useEffect(() => {
     api.current?.update({ maxLayer, dimBelow, ghostAbove, highlight }, selected);
   }, [maxLayer, dimBelow, ghostAbove, highlight, selected]);
 
   return (
-    <div ref={host} className={`relative ${className ?? ''}`}>
+    <div ref={host} data-dimension={dimension} className={cx('sky relative overflow-hidden', className)}>
+      <svg
+        viewBox="0 0 48 48"
+        role="img"
+        aria-label="Kompass: Die Spitze zeigt nach Norden"
+        className={cx('pointer-events-none absolute top-3 right-3 size-11', state !== 'bereit' && 'hidden')}
+      >
+        <circle cx="24" cy="24" r="23" fill="rgb(20 21 22 / 0.7)" />
+        <path ref={needle} d="m24 3 5 9H19l5-9Z" fill="#ff6b57" />
+        <text x="24" y="30" textAnchor="middle" fontSize="17" fontWeight="600" fill="#fff">
+          N
+        </text>
+      </svg>
       {state !== 'bereit' && (
-        <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-muted">
-          {state === 'laedt' ? 'Lade 3D-Ansicht …' : 'Die 3D-Ansicht braucht WebGL – das stellt dieser Browser gerade nicht bereit.'}
+        <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm">
+          <span className="rounded-lg bg-black/70 px-4 py-2.5 text-white">
+            {state === 'laedt' ? 'Lade 3D-Ansicht' : 'Die 3D-Ansicht braucht WebGL – das stellt dieser Browser gerade nicht bereit.'}
+          </span>
         </p>
       )}
     </div>

@@ -19,10 +19,11 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 
 export const EDITION_LABELS: Record<Edition, string> = { java: 'Java', bedrock: 'Bedrock' };
 
+/** Dein eigenes Urteil – unabhängig von der Messung auf dem Server (`test`). */
 export const STATUS_LABELS: Record<Farm['status'], string> = {
-  ungeprueft: 'ungeprüft',
-  'kreativ-getestet': 'im Kreativ getestet',
-  'survival-gebaut': 'im Survival gebaut',
+  ungeprueft: 'noch nicht',
+  'kreativ-getestet': 'ja, im Kreativmodus',
+  'survival-gebaut': 'ja, in der Survival-Welt',
 };
 
 export const DIMENSION_LABELS: Record<Farm['requirements']['dimension'][number], string> = {
@@ -122,6 +123,8 @@ export interface CatalogFilter {
   sizeClasses: SizeClass[];
   afk: 'egal' | 'noetig' | 'nicht-noetig';
   blueprintOnly: boolean;
+  /** Nur Farmen, deren Ertrag auf dem offiziellen Server gemessen ist. */
+  testedOnly: boolean;
   favoritesOnly: boolean;
 }
 
@@ -133,6 +136,7 @@ export const DEFAULT_FILTER: Omit<CatalogFilter, 'edition' | 'myVersions'> = {
   sizeClasses: [],
   afk: 'egal',
   blueprintOnly: false,
+  testedOnly: false,
   favoritesOnly: false,
 };
 
@@ -163,8 +167,60 @@ export function matchesFilter(s: FarmSummary, f: CatalogFilter, favorites: Reado
   if (f.afk === 'noetig' && !farm.requirements.afk.required) return false;
   if (f.afk === 'nicht-noetig' && farm.requirements.afk.required) return false;
   if (f.blueprintOnly && !s.hasBlueprint) return false;
+  if (f.testedOnly && !farm.test) return false;
   if (f.favoritesOnly && !favorites.has(farm.id)) return false;
   return true;
+}
+
+/** „Bambusfarm (Beobachter + Kolben)“ → Name und Bauart getrennt, damit Listen ruhig bleiben. */
+/** „26.40“ oder „26.10 bis 26.62“. */
+export function formatVersions({ from, to }: { from: string; to: string }): string {
+  return from === to ? from : `${from} bis ${to}`;
+}
+
+export function splitName(name: string): { title: string; detail: string | null } {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(name);
+  return m ? { title: m[1]!, detail: m[2]! } : { title: name, detail: null };
+}
+
+export interface Yield {
+  item: string;
+  /** null = keine Zahl bekannt. */
+  perHour: number | null;
+}
+
+/** Erträge, wichtigster zuerst: auf dem Server gemessen, sonst laut Quelle. */
+export function yieldsOf(farm: Farm): { measured: boolean; items: Yield[] } {
+  const numbers = farm.test?.measured ?? farm.rate?.entries ?? [];
+  const ids = [...new Set([...farm.outputs, ...numbers.map((n) => n.item)])];
+  return {
+    measured: farm.test !== undefined,
+    items: ids.map((item) => ({ item, perHour: numbers.find((n) => n.item === item)?.perHour ?? null })),
+  };
+}
+
+export type GroupKey = 'im-bau' | 'bauplan' | 'anleitung' | 'andere-version';
+
+/**
+ * Teilt die Übersicht so auf, wie man sucht: Angefangenes zuerst, dann was sich hier
+ * nachbauen lässt, dann reine Anleitungen und zuletzt, was für die eigene Version nicht
+ * bestätigt ist. Die Reihenfolge innerhalb der Gruppen bleibt.
+ */
+export function groupFarms(
+  list: readonly FarmSummary[],
+  filter: Pick<CatalogFilter, 'edition' | 'myVersions'>,
+  doneLayers: (farmId: string) => number,
+): Array<{ key: GroupKey; farms: FarmSummary[] }> {
+  const groups: Record<GroupKey, FarmSummary[]> = { 'im-bau': [], bauplan: [], anleitung: [], 'andere-version': [] };
+  for (const s of list) {
+    const done = doneLayers(s.farm.id);
+    const fits =
+      filter.edition === 'alle' || s.local?.kind === 'eigen' || versionFit(s.farm, filter.edition, filter.myVersions[filter.edition]) === 'passt';
+    if (s.hasBlueprint && done > 0 && done < (s.size?.height ?? 0)) groups['im-bau'].push(s);
+    else if (!fits) groups['andere-version'].push(s);
+    else groups[s.hasBlueprint ? 'bauplan' : 'anleitung'].push(s);
+  }
+  return (Object.keys(groups) as GroupKey[]).map((key) => ({ key, farms: groups[key] })).filter((g) => g.farms.length > 0);
 }
 
 function volume(s: FarmSummary): number {
@@ -196,6 +252,7 @@ export function countActiveFilters(f: CatalogFilter): number {
     (f.sizeClasses.length > 0 ? 1 : 0) +
     (f.afk !== 'egal' ? 1 : 0) +
     (f.blueprintOnly ? 1 : 0) +
+    (f.testedOnly ? 1 : 0) +
     (f.favoritesOnly ? 1 : 0)
   );
 }

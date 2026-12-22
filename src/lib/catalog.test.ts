@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_FILTER,
+  groupFarms,
   matchesFilter,
   normalize,
   sizeClassOf,
   sortFarms,
+  splitName,
   summarize,
   versionFit,
+  yieldsOf,
   type CatalogFilter,
 } from './catalog';
 import type { Farm } from './schema';
@@ -103,6 +106,39 @@ describe('summarize', () => {
     expect(sizeClassOf({ width: 10, height: 1, depth: 3 })).toBe('mittel');
     expect(sizeClassOf({ width: 3, height: 1, depth: 25 })).toBe('gross');
     expect(sizeClassOf(null)).toBeNull();
+  });
+});
+
+describe('Gliederung der Übersicht', () => {
+  it('trennt Name und Bauart', () => {
+    expect(splitName('Bambusfarm (Beobachter + Kolben)')).toEqual({ title: 'Bambusfarm', detail: 'Beobachter + Kolben' });
+    expect(splitName('Kaktusfarm')).toEqual({ title: 'Kaktusfarm', detail: null });
+  });
+
+  it('nimmt gemessene Erträge vor Angaben aus der Quelle', () => {
+    const rate = { source: 0, note: null, entries: [{ item: 'minecraft:sugar_cane', perHour: 500 }] };
+    expect(yieldsOf(farm({ outputs: ['minecraft:sugar_cane', 'minecraft:kelp'], rate }))).toEqual({
+      measured: false,
+      items: [{ item: 'minecraft:sugar_cane', perHour: 500 }, { item: 'minecraft:kelp', perHour: null }],
+    });
+    const test = {
+      edition: 'bedrock' as const, versions: ['26.71'], date: '2026-12-22', hours: 1, conditions: 'x',
+      measured: [{ item: 'minecraft:sugar_cane', perHour: 8 }],
+    };
+    expect(yieldsOf({ ...cane.farm, rate, test }).items[0]).toEqual({ item: 'minecraft:sugar_cane', perHour: 8 });
+  });
+
+  it('stellt Angefangenes voran und Unbestätigtes ans Ende', () => {
+    const tall = summarize({ ...cane.farm, id: 'hoch', blueprint: { ...cane.farm.blueprint!, layers: [['SSS'], ['SSS']] } as Farm['blueprint'] });
+    const groups = groupFarms([xp, cane, tall], filter(), (id) => (id === 'hoch' ? 1 : 0));
+    expect(groups.map((g) => [g.key, g.farms.map((f) => f.farm.id)])).toEqual([
+      ['im-bau', ['hoch']],
+      ['bauplan', ['zuckerrohr']],
+      ['andere-version', ['xp']],
+    ]);
+    // Fertig gebaute Farmen stehen wieder bei den anderen; ohne Editionsfilter zählt die Version nicht.
+    const all = groupFarms([xp, tall], filter({ edition: 'alle' }), () => 2);
+    expect(all.map((g) => g.key)).toEqual(['bauplan', 'anleitung']);
   });
 });
 

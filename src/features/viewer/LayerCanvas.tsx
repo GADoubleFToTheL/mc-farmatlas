@@ -9,6 +9,7 @@ import type { TileSet } from './three/tiles';
 import type { BlockVisual } from './visuals';
 
 const RULER_LEFT = 30;
+export const START_COLOR = '#ffd83d';
 const RULER_TOP = 26;
 const MAX_FIT_CELL = 56;
 const MAX_CELL = 110;
@@ -118,7 +119,6 @@ export function LayerCanvas({
       surface: cssVar('--surface'),
       line: cssVar('--line'),
       muted: cssVar('--muted'),
-      accent: cssVar('--accent'),
       ink: cssVar('--ink'),
     };
 
@@ -185,7 +185,6 @@ export function LayerCanvas({
     // Rasterlinien
     if (c >= 8) {
       ctx.strokeStyle = colors.line;
-      ctx.globalAlpha = 0.55;
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = x0; x <= x1; x++) {
@@ -199,17 +198,16 @@ export function LayerCanvas({
         ctx.lineTo(gx + x1 * c, py);
       }
       ctx.stroke();
-      ctx.globalAlpha = 1;
     }
 
-    // Startblock: Rahmen mit Ecke
+    // Startblock: gelber Rahmen mit Ecke, wie in der 3D-Ansicht
     if (p.start.y === p.layer) {
       const px = gx + p.start.x * c;
       const py = gy + p.start.z * c;
-      ctx.strokeStyle = colors.accent;
+      ctx.strokeStyle = START_COLOR;
       ctx.lineWidth = Math.max(2, c * 0.1);
       ctx.strokeRect(px + 1, py + 1, c - 2, c - 2);
-      ctx.fillStyle = colors.accent;
+      ctx.fillStyle = START_COLOR;
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(px + c * 0.42, py);
@@ -230,7 +228,7 @@ export function LayerCanvas({
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, w, RULER_TOP);
     ctx.fillRect(0, 0, RULER_LEFT, h);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+    ctx.font = '12px system-ui, sans-serif';
     ctx.textBaseline = 'middle';
     const step = rulerStep(c);
     ctx.textAlign = 'center';
@@ -239,7 +237,7 @@ export function LayerCanvas({
       if (rel % step !== 0) continue;
       const px = gx + (x + 0.5) * c;
       if (px < RULER_LEFT + 6) continue;
-      ctx.fillStyle = rel === 0 ? colors.accent : colors.muted;
+      ctx.fillStyle = rel === 0 ? colors.ink : colors.muted;
       ctx.fillText(String(rel), px, RULER_TOP / 2);
     }
     ctx.textAlign = 'right';
@@ -248,20 +246,20 @@ export function LayerCanvas({
       if (rel % step !== 0) continue;
       const py = gy + (z + 0.5) * c;
       if (py < RULER_TOP + 6) continue;
-      ctx.fillStyle = rel === 0 ? colors.accent : colors.muted;
+      ctx.fillStyle = rel === 0 ? colors.ink : colors.muted;
       ctx.fillText(String(rel), RULER_LEFT - 5, py);
     }
     // Ecke: Kompass – Norden ist immer oben
     ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, RULER_LEFT, RULER_TOP);
-    ctx.fillStyle = colors.accent;
+    ctx.fillStyle = colors.ink;
     ctx.beginPath();
     ctx.moveTo(RULER_LEFT / 2, 2);
     ctx.lineTo(RULER_LEFT / 2 + 5, 9);
     ctx.lineTo(RULER_LEFT / 2 - 5, 9);
     ctx.closePath();
     ctx.fill();
-    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.font = '600 12px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('N', RULER_LEFT / 2, 18);
   }, []);

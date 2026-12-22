@@ -186,6 +186,7 @@ export function transformStructure(s: Structure, op: TransformOp): Structure {
     blocks,
     paletteNotes: notes.some((n) => n !== undefined) ? notes : undefined,
     containers: s.containers?.map((c) => ({ ...c, ...transformPoint(s.size, c, op) })),
+    ground: s.ground,
   };
 }
 

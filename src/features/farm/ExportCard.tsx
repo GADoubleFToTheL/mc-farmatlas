@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Structure } from '../../lib/structure';
 import { slugify } from '../../lib/localfarm';
-import { Button } from '../../ui/controls';
+import { Button, Fold } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 
 function download(bytes: Uint8Array, fileName: string): void {
@@ -53,9 +53,8 @@ export function ExportCard({
   };
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-4">
-      <h3 className="text-sm font-semibold text-muted">Bauplan exportieren{rotated ? ' (in der gewählten Ausrichtung)' : ''}</h3>
-      <div className="mt-2.5 flex flex-wrap gap-2">
+    <Fold title="Als Datei für Minecraft speichern">
+      <div className="flex flex-wrap gap-2">
         <Button disabled={busy} onClick={() => void run('mcstructure')}>
           <Icon name="download" />
           .mcstructure (Bedrock)
@@ -65,10 +64,11 @@ export function ExportCard({
           .litematic (Java)
         </Button>
       </div>
-      <p className="mt-2.5 text-xs leading-relaxed text-muted">
-        <strong className="font-semibold text-ink">Bedrock:</strong> Laden mit einem Konstruktionsblock – den Import-Knopf gibt es nur unter
-        Windows. Dieser Export ist noch nicht im Spiel getestet; prüfe das Ergebnis zuerst in einer Kreativwelt.{' '}
-        <strong className="font-semibold text-ink">Java:</strong> Mit der Mod Litematica als Hologramm einblenden.
+      <p className="mt-3 max-w-prose text-sm leading-5 text-muted">
+        {rotated && 'Gespeichert wird die gedrehte Fassung. '}
+        <strong className="font-medium text-ink">Bedrock:</strong> Die Datei lädst du mit einem Konstruktionsblock in einer Kreativwelt; den
+        Import-Knopf gibt es nur unter Windows. <strong className="font-medium text-ink">Java:</strong> Mit der Mod Litematica als Hologramm
+        einblenden.
       </p>
       {message && (
         <div role="status" className={`mt-2 text-sm leading-relaxed ${message.tone === 'ok' ? 'text-accent' : message.tone === 'warn' ? 'text-warn' : 'text-danger'}`}>
@@ -77,6 +77,6 @@ export function ExportCard({
           ))}
         </div>
       )}
-    </section>
+    </Fold>
   );
 }

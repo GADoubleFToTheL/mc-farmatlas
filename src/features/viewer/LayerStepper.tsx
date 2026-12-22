@@ -17,18 +17,18 @@ export function LayerStepper({
   className?: string;
 }) {
   const button =
-    'grid h-14 w-16 shrink-0 place-items-center rounded-xl border border-line bg-surface-2 text-ink active:bg-line disabled:opacity-30';
+    'grid h-13 w-16 shrink-0 place-items-center rounded-lg bg-surface-2 text-ink transition-colors hover:brightness-110 disabled:opacity-30';
   return (
     <div className={cx('flex items-center gap-2', className)}>
       <button type="button" className={button} disabled={layer <= 0} onClick={() => onChange(layer - 1)} aria-label="Ebene tiefer">
-        <Icon name="minus" className="size-7" />
+        <Icon name="minus" className="size-6" />
       </button>
       <div className="min-w-0 flex-1 text-center" aria-live="polite">
-        <p className="text-lg leading-tight font-semibold">
+        <p className="text-lg leading-6 font-medium">
           Ebene {layer + 1} <span className="font-normal text-muted">von {total}</span>
         </p>
-        <p className="text-xs text-muted">
-          {done ? 'erledigt ✓' : layer === 0 ? 'unterste Ebene' : layer === total - 1 ? 'oberste Ebene' : `${layer} über dem Boden`}
+        <p className={cx('text-sm leading-5', done ? 'text-accent' : 'text-muted')}>
+          {done ? 'fertig gebaut' : layer === 0 ? 'unterste Ebene' : layer === total - 1 ? 'oberste Ebene' : `${layer} über dem Boden`}
         </p>
       </div>
       <button
@@ -38,7 +38,7 @@ export function LayerStepper({
         onClick={() => onChange(layer + 1)}
         aria-label="Ebene höher"
       >
-        <Icon name="plus" className="size-7" />
+        <Icon name="plus" className="size-6" />
       </button>
     </div>
   );

@@ -109,36 +109,40 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-bg pt-[env(safe-area-inset-top)]">
-      <header className="flex items-center gap-1 px-2">
+      <header className="flex items-center gap-1 px-1 py-1">
         <button type="button" className={iconButton} onClick={() => navigate(`/farm/${farm.id}/bauplan?ebene=${layer + 1}`)} aria-label="Bau-Modus beenden">
           <Icon name="close" className="size-6" />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-sm font-semibold">{farm.name}</h1>
-          <p className={cx('flex items-center gap-1 text-xs', wake === 'aus' ? 'text-warn' : 'text-muted')}>
-            <Icon name="sun" className="size-3.5" />
-            {WAKE_TEXT[wake]}
+          <h1 className="truncate text-[15px] leading-5 font-medium">{farm.name}</h1>
+          <p className={cx('text-xs leading-4', wake === 'aus' ? 'text-warn' : 'text-muted')}>
+            {doneCount} von {total} Ebenen fertig · {WAKE_TEXT[wake]}
           </p>
         </div>
-        <span className="px-1 font-mono text-sm tabular-nums" aria-label={`${doneCount} von ${total} Ebenen fertig`}>
-          {doneCount}/{total}
-        </span>
         {canFullscreen && (
           <button type="button" className={iconButton} onClick={toggleFullscreen} aria-pressed={fullscreen} aria-label="Vollbild umschalten">
-            <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-              <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Icon name="fullscreen" />
           </button>
         )}
       </header>
-      <div className="h-1 bg-surface-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount} aria-label="Baufortschritt">
-        <div className="h-full bg-accent transition-[width]" style={{ width: `${(doneCount / total) * 100}%` }} />
+      {/* Ein Strich je Ebene: grün = fertig, hell = aktuelle Ebene */}
+      <div
+        className={cx('flex h-1.5', total <= 60 && 'gap-0.5')}
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={doneCount}
+        aria-label="Baufortschritt"
+      >
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cx('flex-1', i === layer ? 'bg-ink' : farmState.doneLayers.includes(i + 1) ? 'bg-accent' : 'bg-surface-2')} />
+        ))}
       </div>
 
       <div className="relative min-h-0 flex-1">
         <Segmented
           label="Ansicht"
-          className="absolute top-2 left-2 z-10 bg-bg/90"
+          className="absolute top-3 left-3 z-10 shadow-md"
           value={mode}
           onChange={(m) => {
             setMode(m);
@@ -146,15 +150,16 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
           }}
           options={[
             { value: '3d', label: '3D' },
-            { value: '2d', label: 'Ebene' },
+            { value: '2d', label: 'Raster' },
           ]}
         />
         {mode === '3d' ? (
-          <Suspense fallback={<p className="absolute inset-0 grid place-items-center text-sm text-muted">Lade 3D-Ansicht …</p>}>
+          <Suspense fallback={<div className="sky absolute inset-0" data-dimension={farm.requirements.dimension[0]} />}>
             <div className="absolute inset-0">
               <Preview3D
                 structure={structure}
                 visuals={visuals}
+                dimension={farm.requirements.dimension[0]!}
                 pack={pack.index}
                 maxLayer={layer}
                 start={start}
@@ -190,7 +195,7 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
           <button
             type="button"
             onClick={() => setHighlightKey(null)}
-            className="absolute top-2 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-accent bg-bg/95 px-4 text-sm"
+            className="absolute top-17 left-3 z-10 inline-flex min-h-11 items-center gap-2 rounded-lg bg-surface-2 px-4 text-sm font-medium shadow-md"
           >
             Hervorhebung aus
             <Icon name="close" className="size-4" />
@@ -198,7 +203,7 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
         )}
       </div>
 
-      <div className="flex flex-col gap-2 border-t border-line px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
+      <div className="flex flex-col gap-3 px-3 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] sm:mx-auto sm:w-full sm:max-w-2xl">
         {selected ? (
           <BlockInfo
             visual={visuals[selectedPalette] ?? null}
@@ -211,10 +216,10 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
             onClose={() => setSelected(null)}
           />
         ) : allDone ? (
-          <p className="rounded-lg bg-accent/15 px-3 py-2 text-sm font-medium text-accent">Alle Ebenen sind abgehakt – die Farm ist fertig gebaut.</p>
+          <p className="text-[15px] leading-6 text-accent">Alle Ebenen sind abgehakt – die Farm ist fertig gebaut.</p>
         ) : (
           steps.length > 0 && (
-            <p className="max-h-20 overflow-y-auto text-sm leading-snug text-muted">
+            <p className="max-h-24 overflow-y-auto text-[15px] leading-6">
               {steps.join(' ')}
               {!isIdentity(farmState.orientation) && ' (Himmelsrichtungen im Text gelten für den ungedrehten Bauplan.)'}
             </p>
@@ -230,7 +235,7 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
               aria-label="Fertige Ebenen abdunkeln"
               title="Fertige Ebenen abdunkeln, damit die aktuelle hervorsticht"
               onClick={() => setDimDone(!dimDone)}
-              className={cx('h-13 px-3.5', dimDone && 'border-accent text-accent')}
+              className="h-13 px-3.5"
             >
               <Icon name="layers" className="size-6" />
             </Button>
@@ -239,7 +244,7 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
               aria-pressed={showBelow}
               aria-label={`Ebene darunter ${showBelow ? 'ausblenden' : 'einblenden'}`}
               onClick={() => setShowBelow(!showBelow)}
-              className={cx('h-13 px-3.5', showBelow && 'border-accent text-accent')}
+              className="h-13 px-3.5"
             >
               <Icon name="layers" className="size-6" />
             </Button>
@@ -249,14 +254,14 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
             Blöcke
           </Button>
           <Button variant={done ? 'secondary' : 'primary'} onClick={toggleDone} className="h-13 flex-1 text-base">
-            <Icon name="check" />
-            {done ? 'Erledigt – zurücknehmen' : 'Ebene fertig'}
+            <Icon name={done ? 'reset' : 'check'} />
+            {done ? 'Doch nicht fertig' : 'Ebene fertig'}
           </Button>
         </div>
       </div>
 
-      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title={`Ebene ${layer + 1}: Blöcke und Material`}>
-        <h3 className="mb-2 text-sm font-semibold text-muted">Was wird gesetzt? (Antippen hebt hervor)</h3>
+      <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title={`Ebene ${layer + 1}`}>
+        <h3 className="mb-3 text-[15px] font-medium">Das setzt du hier <span className="font-normal text-muted">(antippen hebt hervor)</span></h3>
         <Legend
           entries={legend}
           activeKey={highlightKey}
@@ -266,7 +271,7 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
             setSheetOpen(false);
           }}
         />
-        <h3 className="mt-5 mb-2 text-sm font-semibold text-muted">Material für diese Ebene</h3>
+        <h3 className="mt-8 mb-3 text-[15px] font-medium">Das brauchst du dafür</h3>
         <MaterialsPanel farm={farm} structure={structure} farmState={farmState} layer={layer} fixedScope="ebene" />
       </Sheet>
     </div>

@@ -31,11 +31,11 @@ export function Sheet({
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-0 mt-auto max-h-[88dvh] w-full max-w-none rounded-t-2xl border border-line bg-surface p-0 text-ink backdrop:bg-black/60 sm:m-auto sm:max-w-lg sm:rounded-2xl"
+      className="m-0 mt-auto max-h-[88dvh] w-full max-w-none rounded-t-2xl bg-surface p-0 text-ink backdrop:bg-black/60 sm:m-auto sm:max-w-lg sm:rounded-2xl"
     >
       <div className="flex max-h-[88dvh] flex-col">
         <header className="flex items-center gap-2 border-b border-line py-2 pr-2 pl-4">
-          <h2 className="flex-1 text-base font-semibold">{title}</h2>
+          <h2 className="flex-1 text-lg leading-6 font-medium">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Schließen" className="grid size-11 place-items-center rounded-lg hover:bg-surface-2">
             <Icon name="close" />
           </button>

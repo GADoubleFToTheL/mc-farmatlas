@@ -6,7 +6,7 @@
  * Litematica-Regionen mit negativer Größe). Bedrock-Dateien lesen wir selbst,
  * weil ihre Blockzustände vollständig übersetzt werden müssen (siehe bedrock.ts).
  */
-import { bedrockToJava, type BedrockValue } from '../bedrock';
+import { BED_COLORS, bedrockToJava, type BedrockValue } from '../bedrock';
 import { formatBlockState, isAir, type BlockState } from '../blockstate';
 import { bedrockVersionFromBlockVersion, javaVersionFromDataVersion } from '../dataversion';
 import type { ContainerContent, Edition } from '../schema';
@@ -245,8 +245,8 @@ function readBedrock(root: Nbt): ImportedSchematic {
   const isWater = (i: number): boolean => /(^|:)(flowing_)?water$/.test(name(i));
   const WATER_SOURCE: BlockState = { id: 'minecraft:water', props: { level: '0' } };
 
-  const resolve = (paletteIndex: number, waterlogged: boolean): number => {
-    const key = `${paletteIndex}|${waterlogged ? 1 : 0}`;
+  const resolve = (paletteIndex: number, waterlogged: boolean, color: number | null): number => {
+    const key = `${paletteIndex}|${waterlogged ? 1 : 0}|${color}`;
     const hit = cache.get(key);
     if (hit !== undefined) return hit;
     const entry = entries[paletteIndex];
@@ -255,6 +255,7 @@ function readBedrock(root: Nbt): ImportedSchematic {
       version ??= int(entry.version);
       const states = isRecord(entry.states) ? (entry.states as Record<string, BedrockValue>) : {};
       const converted = bedrockToJava(str(entry.name)!, states);
+      if (color !== null && converted.state.id === 'minecraft:white_bed') converted.state.id = `minecraft:${BED_COLORS[color] ?? 'white'}_bed`;
       if (isAir(converted.state)) {
         result = waterlogged ? builder.add(WATER_SOURCE) : 0;
       } else {
@@ -282,13 +283,14 @@ function readBedrock(root: Nbt): ImportedSchematic {
         const p0 = Number(layer0[i]);
         const p1 = layer1.length > i ? Number(layer1[i]) : -1;
         const waterlogged = p1 >= 0 && isWater(p1);
+        const data = positionData[String(i)];
+        const entity = isRecord(data) && isRecord(data.block_entity_data) ? data.block_entity_data : null;
         let index = 0;
-        if (p0 >= 0) index = resolve(p0, waterlogged);
+        if (p0 >= 0) index = resolve(p0, waterlogged, int(entity?.color));
         else if (waterlogged) index = builder.add(WATER_SOURCE);
         if (index === 0) continue;
         blocks[blockIndex(size, x, y, z)] = index;
-        const data = positionData[String(i)];
-        const items = isRecord(data) ? readItems(data.block_entity_data) : null;
+        const items = entity ? readItems(entity) : null;
         if (items) containers.push({ x, y, z, items });
       }
     }

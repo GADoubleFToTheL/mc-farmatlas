@@ -55,7 +55,7 @@ function applyTheme(theme: Settings['theme']): void {
   document.documentElement.dataset.theme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#12161a' : '#f1f3f1');
+    ?.setAttribute('content', theme === 'dark' ? '#141516' : '#f6f6f4');
 }
 
 /** Behält nur Datensätze, die dem aktuellen Schema entsprechen. */

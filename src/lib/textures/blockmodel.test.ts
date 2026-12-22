@@ -17,6 +17,8 @@ const index = new PackIndex(
     glass: { textures: 'glass' },
     rail: { textures: { down: 'rail', side: 'rail', up: 'rail_turned' } },
     reeds: { textures: 'reeds' },
+    bed: { textures: 'stone' },
+    crafter: { textures: 'stone' },
   },
   {
     texture_data: Object.fromEntries(
@@ -53,6 +55,37 @@ describe('rotatedFace', () => {
     expect(rotatedFace('up', 2, 0)).toBe('down');
     expect(rotatedFace('up', 3, 0)).toBe('south');
     expect(rotatedFace('up', 1, 1)).toBe('east');
+  });
+});
+
+describe('buildModel – mehrteilige Blöcke', () => {
+  /** Weltseite einer Modellseite des ersten Quaders. */
+  const outer = (built: BlockModel): Face[] => {
+    const el = built.elements[0]!;
+    if (el.type !== 'box') return [];
+    return (Object.keys(el.faces) as Face[]).map((f) => rotatedFace(f, built.rotX, built.rotY)).sort();
+  };
+
+  it('Bett: Das Kopfende liegt in Blickrichtung, zur anderen Hälfte hin ist es offen', () => {
+    expect(outer(m('minecraft:red_bed[facing=east,part=head]'))).toEqual(['down', 'east', 'north', 'south', 'up']);
+    expect(outer(m('minecraft:red_bed[facing=east,part=foot]'))).toEqual(['down', 'north', 'south', 'up', 'west']);
+    const [mattress] = m('minecraft:light_gray_bed[facing=north,part=head]').elements;
+    expect(mattress?.type === 'box' && mattress.faces.up?.path).toBe('textures/entity/bed/silver');
+  });
+
+  it('Doppeltruhe: `left` hat die andere Hälfte rechts herum von der Vorderseite', () => {
+    // Vorderseite Süden → die zweite Hälfte liegt im Westen, dort fehlt die Wand.
+    expect(outer(m('minecraft:chest[facing=south,type=left]'))).toEqual(['down', 'east', 'north', 'south', 'up']);
+    expect(outer(m('minecraft:chest[facing=south,type=right]'))).toEqual(['down', 'north', 'south', 'up', 'west']);
+    expect(outer(m('minecraft:chest[facing=north,type=left]'))).toEqual(['down', 'north', 'south', 'up', 'west']);
+  });
+
+  it('Werkbank-Automat: Vorderseite und Oberseite laut `orientation`', () => {
+    for (const [orientation, front, top] of [['east_up', 'east', 'up'], ['up_south', 'up', 'south'], ['down_west', 'down', 'west']] as const) {
+      const built = m(`minecraft:crafter[orientation=${orientation}]`);
+      expect(rotatedFace('north', built.rotX, built.rotY), orientation).toBe(front);
+      expect(rotatedFace('up', built.rotX, built.rotY), orientation).toBe(top);
+    }
   });
 });
 

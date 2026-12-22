@@ -1,26 +1,31 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../data/farms';
-import { useFavorites, useSettings } from '../../db/store';
+import { useAllFarmStates, useFavorites, useSettings } from '../../db/store';
 import {
+  CATEGORY_LABELS,
   countActiveFilters,
   EDITION_LABELS,
+  groupFarms,
   matchesFilter,
-  SORT_LABELS,
   sortFarms,
   type CatalogFilter,
-  type SortKey,
+  type GroupKey,
 } from '../../lib/catalog';
-import { Button, Chip, Segmented } from '../../ui/controls';
+import { CATEGORIES } from '../../lib/schema';
+import { toggleInList } from '../../db/store';
+import { Button, Chip } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
+import { TexturePrompt } from '../textures/TexturePrompt';
 import { resetCatalogFilters, setCatalogState, useCatalogState } from './catalogState';
-import { FarmCard } from './FarmCard';
+import { FarmCard, FarmRow } from './FarmCard';
 import { FilterSheet } from './FilterSheet';
 
 export function CatalogPage() {
   const state = useCatalogState();
   const settings = useSettings();
   const favorites = useFavorites();
+  const farmStates = useAllFarmStates();
   const catalog = useCatalog();
   const [filterOpen, setFilterOpen] = useState(false);
 
@@ -33,82 +38,96 @@ export function CatalogPage() {
     () => sortFarms(catalog.summaries.filter((s) => matchesFilter(s, filter, favorites)), state.sort),
     [catalog, filter, favorites, state.sort],
   );
-  const activeFilters = countActiveFilters(filter);
+  const doneLayers = (id: string) => farmStates.get(id)?.doneLayers.length ?? 0;
+  const groups = groupFarms(results, filter, doneLayers);
+  // Kategorien und Favoriten stehen sichtbar in der Leiste und zählen am Filter-Knopf nicht mit.
+  const hiddenFilters = countActiveFilters({ ...filter, categories: [], favoritesOnly: false }) + (state.edition && state.edition !== settings.edition ? 1 : 0);
+  const version = edition === 'alle' ? '' : `${EDITION_LABELS[edition]} ${settings.versions[edition]}`;
+
+  const heading: Record<GroupKey, { title: string; text: string }> = {
+    'im-bau': { title: 'Im Bau', text: 'Hier hast du schon angefangen' },
+    bauplan: { title: 'Zum Nachbauen', text: 'Mit Bauplan und Materialliste. Ein Haken heißt: auf dem offiziellen Server gemessen.' },
+    anleitung: { title: 'Nur mit Anleitung', text: 'Kein freier Bauplan, aber ein Video oder Artikel zum Nachbauen' },
+    'andere-version': { title: `Für ${version} nicht bestätigt`, text: 'Kann mit einem Update kaputtgegangen sein' },
+  };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <h1 className="sr-only">Farm-Übersicht</h1>
 
-      <label className="relative block">
-        <span className="sr-only">Farmen durchsuchen</span>
-        <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" />
-        <input
-          type="search"
-          value={state.query}
-          onChange={(e) => setCatalogState({ query: e.target.value })}
-          placeholder="Name oder Item, z. B. Eisen, XP"
-          autoComplete="off"
-          enterKeyHint="search"
-          className="h-13 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-base placeholder:text-muted"
-        />
-      </label>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Segmented
-          label="Edition"
-          value={edition}
-          onChange={(e) => setCatalogState({ edition: e })}
-          options={[
-            { value: 'bedrock', label: 'Bedrock' },
-            { value: 'java', label: 'Java' },
-            { value: 'alle', label: 'Alle' },
-          ]}
-        />
-        <Chip
-          active={state.favoritesOnly}
-          onClick={() => setCatalogState({ favoritesOnly: !state.favoritesOnly })}
-          aria-label="Nur Favoriten anzeigen"
-          title="Nur Favoriten"
-          className="px-3.5"
-        >
-          <Icon name="star" className="size-5" filled={state.favoritesOnly} />
-          <span className="max-sm:sr-only">Favoriten</span>
-        </Chip>
-        <Button onClick={() => setFilterOpen(true)} className="ml-auto">
+      <div className="flex gap-2">
+        <label className="relative block min-w-0 flex-1">
+          <span className="sr-only">Farmen durchsuchen</span>
+          <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={state.query}
+            onChange={(e) => setCatalogState({ query: e.target.value })}
+            placeholder="Eisen, XP, Weizen"
+            autoComplete="off"
+            enterKeyHint="search"
+            className="h-12 w-full rounded-lg bg-surface pr-3 pl-11 text-base placeholder:text-muted"
+          />
+        </label>
+        <Button onClick={() => setFilterOpen(true)} className="h-12 px-3.5">
           <Icon name="filter" />
           Filter
-          {activeFilters > 0 && (
-            <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-xs text-accent-ink">
-              {activeFilters}
-            </span>
-          )}
+          {hiddenFilters > 0 && <span className="grid min-w-5 place-items-center rounded bg-accent px-1 text-xs leading-5 text-accent-ink">{hiddenFilters}</span>}
         </Button>
       </div>
 
-      <div className="flex items-center justify-between gap-3 text-sm text-muted">
-        <p aria-live="polite">
-          {results.length} {results.length === 1 ? 'Farm' : 'Farmen'}
-          {edition !== 'alle' && ` für ${EDITION_LABELS[edition]}`}
-        </p>
-        <label className="flex items-center gap-2">
-          Sortierung
-          <select
-            value={state.sort}
-            onChange={(e) => setCatalogState({ sort: e.target.value as SortKey })}
-            className="h-11 rounded-lg border border-line bg-surface px-2 text-ink"
-          >
-            {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-              <option key={k} value={k}>
-                {SORT_LABELS[k]}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div role="group" aria-label="Kategorie" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:flex-wrap">
+        <Chip
+          active={state.categories.length === 0 && !state.favoritesOnly}
+          onClick={() => setCatalogState({ categories: [], favoritesOnly: false })}
+        >
+          Alle
+        </Chip>
+        <Chip active={state.favoritesOnly} onClick={() => setCatalogState({ favoritesOnly: !state.favoritesOnly })}>
+          <Icon name="star" className="size-4.5" filled={state.favoritesOnly} />
+          Favoriten
+        </Chip>
+        {CATEGORIES.map((c) => (
+          <Chip key={c} active={state.categories.includes(c)} onClick={() => setCatalogState({ categories: toggleInList(state.categories, c) })}>
+            {CATEGORY_LABELS[c]}
+          </Chip>
+        ))}
       </div>
 
-      {results.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line p-6 text-center">
-          <p className="font-medium">Keine Farm passt zu Suche und Filtern.</p>
+      <TexturePrompt dismissible />
+
+      <p className="sr-only" aria-live="polite">
+        {results.length} {results.length === 1 ? 'Farm' : 'Farmen'} gefunden
+      </p>
+
+      {groups.map(({ key, farms }) => (
+        <section key={key} className="mt-3 mb-5">
+          <div className="mb-4">
+            <h2 className="flex items-baseline gap-2 text-xl leading-7 font-medium">
+              {heading[key].title}
+              <span className="text-base font-normal text-muted">{farms.length}</span>
+            </h2>
+            <p className="mt-0.5 text-sm leading-5 text-muted">{heading[key].text}</p>
+          </div>
+          {key === 'im-bau' || key === 'bauplan' ? (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+              {farms.map((s) => (
+                <FarmCard key={s.farm.id} summary={s} favorite={favorites.has(s.farm.id)} doneLayers={doneLayers(s.farm.id)} />
+              ))}
+            </div>
+          ) : (
+            <div className="border-t border-line md:grid md:grid-cols-2 md:gap-x-10">
+              {farms.map((s) => (
+                <FarmRow key={s.farm.id} summary={s} favorite={favorites.has(s.farm.id)} />
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+
+      {results.length === 0 && (
+        <div className="py-12 text-center">
+          <p className="text-lg font-medium">Keine Farm gefunden</p>
           <p className="mt-1 text-sm text-muted">Probier einen anderen Begriff oder setz die Filter zurück.</p>
           <Button
             className="mt-4"
@@ -120,38 +139,24 @@ export function CatalogPage() {
             Alles zurücksetzen
           </Button>
         </div>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((s) => (
-            <FarmCard
-              key={s.farm.id}
-              summary={s}
-              favorite={favorites.has(s.farm.id)}
-              myEdition={settings.edition}
-              myVersion={settings.versions[settings.edition]}
-            />
-          ))}
-        </div>
       )}
 
-      <Link
-        to="/import"
-        className="flex min-h-16 items-center gap-3 rounded-xl border border-dashed border-line px-4 py-3 text-sm hover:bg-surface"
-      >
-        <Icon name="upload" className="size-6 shrink-0 text-accent" />
-        <span>
-          <span className="block font-semibold">Eigene Schematic importieren</span>
-          <span className="text-muted">.litematic, .schem, .nbt oder .mcstructure – bleibt auf diesem Gerät</span>
+      <Link to="/import" className="flex min-h-16 items-center gap-4 rounded-xl bg-surface px-4 py-3 hover:bg-surface-2">
+        <Icon name="upload" className="size-5 shrink-0 text-muted" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-medium">Eigene Datei importieren</span>
+          <span className="block text-sm text-muted">.litematic, .schem, .nbt oder .mcstructure – bleibt auf diesem Gerät</span>
         </span>
+        <Icon name="next" className="size-5 shrink-0 text-muted" />
       </Link>
 
       <FilterSheet
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
         state={state}
+        edition={edition}
         resultCount={results.length}
-        editionChosen={edition !== 'alle'}
-        versionLabel={edition !== 'alle' ? `${EDITION_LABELS[edition]} ${settings.versions[edition]}` : ''}
+        versionLabel={version}
       />
     </div>
   );

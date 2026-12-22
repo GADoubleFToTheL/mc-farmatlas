@@ -71,12 +71,19 @@ describe('javaToBedrock', () => {
       'minecraft:sugar_cane[age=0]', 'minecraft:redstone_lamp[lit=true]', 'minecraft:oak_log[axis=x]',
       'minecraft:stone', 'minecraft:glass', 'minecraft:dirt', 'minecraft:mud', 'minecraft:blue_ice', 'minecraft:soul_soil',
       'minecraft:slime_block', 'minecraft:bricks', 'minecraft:magma_block',
+      'minecraft:white_bed[facing=east,part=head]', 'minecraft:white_bed[facing=south,part=foot]',
+      'minecraft:oak_wall_sign[facing=west]', 'minecraft:dark_oak_wall_sign[facing=north]', 'minecraft:spruce_sign[rotation=4]',
+      'minecraft:oak_fence_gate[facing=north,open=true]', 'minecraft:beehive[facing=west]', 'minecraft:campfire[facing=north,lit=true]',
+      'minecraft:cocoa[age=2,facing=south]', 'minecraft:tripwire_hook[facing=east,powered=false]', 'minecraft:composter[level=3]',
+      'minecraft:copper_chest[facing=north]', 'minecraft:nether_portal[axis=z]', 'minecraft:snow[layers=3]', 'minecraft:sweet_berry_bush[age=2]',
+      'minecraft:melon_stem[age=7]', 'minecraft:attached_pumpkin_stem[facing=west]', 'minecraft:beetroots[age=2]', 'minecraft:carrots[age=7]',
+      'minecraft:end_rod[facing=west]', 'minecraft:item_frame[facing=up]', 'minecraft:iron_chain[axis=x]', 'minecraft:sea_pickle[pickles=2]',
     ];
     for (const state of states) expect(roundTrip(state), state).toBe(formatBlockState(parseBlockState(state)));
   });
 
   it('meldet nicht übertragene Eigenschaften', () => {
-    expect(javaToBedrock(parseBlockState('minecraft:white_bed[facing=north,part=foot]')).dropped).toEqual(['facing=north', 'part=foot']);
+    expect(javaToBedrock(parseBlockState('minecraft:grindstone[face=wall,facing=north]')).dropped).toEqual(['face=wall', 'facing=north']);
     expect(javaToBedrock(parseBlockState('minecraft:stone')).dropped).toEqual([]);
   });
 });
@@ -110,7 +117,11 @@ describe('exportMcstructure', () => {
             const expected = blockAt(structure, x, y, z);
             const actual = blockAt(back.structure, x, y, z);
             expect(actual.id, `${file} (${x},${y},${z})`).toBe(expected.id);
-            for (const [k, v] of Object.entries(expected.props)) expect(actual.props[k], `${file} ${expected.id}.${k}`).toBe(v);
+            for (const [k, v] of Object.entries(expected.props)) {
+              // Doppeltruhen fügt Bedrock beim Laden selbst zusammen.
+              if (k === 'type' && expected.id.endsWith('chest')) continue;
+              expect(actual.props[k], `${file} ${expected.id}.${k}`).toBe(v);
+            }
           }
         }
       }

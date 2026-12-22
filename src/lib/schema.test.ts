@@ -51,6 +51,15 @@ describe('farmSchema', () => {
     expect(problems(baseFarm())).toEqual([]);
   });
 
+  it('nimmt eine Servermessung nur zusammen mit einem Bauplan an', () => {
+    const test = {
+      edition: 'bedrock', versions: ['26.62', '26.71'], date: '2026-12-22', hours: 2,
+      measured: [{ item: 'minecraft:sugar_cane', perHour: 9 }], conditions: 'Leere Welt',
+    };
+    expect(problems({ ...baseFarm(), test })).toEqual([]);
+    expect(problems({ ...baseFarm(), test, blueprint: null, blueprintOrigin: null, steps: [] }).join()).toContain('ohne Bauplan');
+  });
+
   it('akzeptiert eine Farm ohne Bauplan mit Maßen laut Quelle', () => {
     const farm = {
       ...baseFarm(),

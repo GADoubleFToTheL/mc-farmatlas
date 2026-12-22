@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "id": "eisenfarm-grube",
+  "name": "Eisenfarm in der Grube",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:iron_ingot",
+    "minecraft:poppy"
+  ],
+  "tags": [
+    "Eisengolem",
+    "Dorf",
+    "Dorfbewohner",
+    "iron farm",
+    "unterirdisch"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Mindestens 100 Blöcke Abstand zu jedem anderen Dorf, damit beide nicht zu einem Dorf verschmelzen.",
+    "afk": {
+      "required": true,
+      "distance": "höchstens etwa 60 Blöcke entfernt",
+      "note": "Du musst nichts tun, aber in der Nähe bleiben: Golems erscheinen nur, solange das Dorf geladen ist."
+    },
+    "mobs": [
+      "20 Dorfbewohner (Erwachsene, keine Nichtsnutze in Grün)"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Unter der Erde leben 20 Dorfbewohner mit 20 Betten und je einem Bognertisch. Das Spiel hält sie für ein Dorf und lässt zu ihrem Schutz Eisengolems erscheinen. Die landen in der offenen Grube darüber, das Wasser schiebt sie in die Ecke, und dort steckt ihr Kopf in der Lava. Das Eisen fällt nach unten, schwimmt zum Trichter und landet in der Doppeltruhe.",
+  "steps": [
+    {
+      "text": "Hebe eine Grube von 7 × 7 Blöcken aus, neun Blöcke tief. Der Trampelpfad ganz oben liegt später auf Höhe des Bodens. Die Erde im Plan steht für jeden festen Block – was schon da ist, lässt du einfach stehen.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Unten kommen zwei Bettenlagen direkt übereinander. Lege zuerst eine Lage Hilfsblöcke, stelle darauf die zehn oberen Betten, brich die Hilfsblöcke darunter weg und schiebe die zehn unteren Betten hinein. Fülle dann den Gang in der Mitte auf.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Decke die Betten mit einer vollen Schicht Blöcke ab. Das ist der Boden der Kammer.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Stelle die 20 Bognertische rundherum als Wand auf und setze eine Fackel in die Mitte. Darüber bleibt ein Block Luft, damit die Dorfbewohner stehen können.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Setze die Doppeltruhe und den Trichter, der zur Truhe zeigt (schleichen und auf die Truhe klicken). Bringe jetzt die 20 Dorfbewohner in die Kammer und schließe die Decke.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Baue die Wände der oberen Grube. Über den Truhen sitzt Glas, damit sie aufgehen. Der eine Block in der Ecke gegenüber vom Trichter trägt gleich das Wasser.",
+      "layers": [
+        7
+      ]
+    },
+    {
+      "text": "Hänge das erste Schild an die Ostwand über dem Trichter. Es muss an der Wand hängen, nicht stehen. Gieße dann das Wasser auf den Block in der Ecke – es fließt schräg durch die Grube zum Trichter.",
+      "layers": [
+        8
+      ]
+    },
+    {
+      "text": "Hänge die beiden oberen Schilder neben das Feld über dem Trichter und gieße erst danach die Lava hinein. Alle drei Schilder zusammen halten sie an ihrem Platz.",
+      "layers": [
+        9
+      ]
+    },
+    {
+      "text": "Mache mit der Schaufel die Grasblöcke rund um die Grube zu Trampelpfad. Darauf können keine Golems und keine Monster erscheinen – sonst laufen dir Golems davon.",
+      "layers": [
+        9
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Die Schilder müssen wirklich an der Wand hängen und in die gezeigte Richtung schauen. Mit einem falsch gedrehten Schild fließt die Lava nach unten und verbrennt das Eisen – genau das ist im Test passiert.",
+    "Mindestens 75 % der Dorfbewohner müssen am Tag gearbeitet haben. Mit nur zehn Dorfbewohnern blieb die Farm im Test nach den ersten Golems stehen, mit 20 lief sie durch.",
+    "Alle 20 Betten müssen frei erreichbar sein, bevor du die Kammer schließt. Ein Bett, das ein anderes Dorf beansprucht, fehlt der Farm.",
+    "Nichtsnutze (grünes Gewand) arbeiten nie und zählen trotzdem mit. Tausche sie aus.",
+    "Katzen gehören dazu: Auch sie erscheinen im Dorf und sterben manchmal in der Lava."
+  ],
+  "editionNotes": {
+    "bedrock": "Gilt nur für die Bedrock Edition. In Java erscheinen Golems nach ganz anderen Regeln, dort liefert dieser Aufbau nichts."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 4,
+      "y": 0,
+      "z": 4
+    },
+  "ground": 9,
+    "palette": {
+      "d": "minecraft:dirt",
+      "b": "minecraft:red_bed[facing=south,part=foot]",
+      "B": "minecraft:red_bed[facing=south,part=head]",
+      "e": "minecraft:red_bed[facing=north,part=foot]",
+      "E": "minecraft:red_bed[facing=north,part=head]",
+      "f": "minecraft:fletching_table",
+      "t": "minecraft:torch",
+      "h": "minecraft:hopper[facing=east]",
+      "c": "minecraft:chest[facing=east,type=left]",
+      "C": "minecraft:chest[facing=east,type=right]",
+      "g": "minecraft:glass",
+      "w": "minecraft:water[level=0]",
+      "s": "minecraft:oak_wall_sign[facing=west]",
+      "n": "minecraft:oak_wall_sign[facing=north]",
+      "l": "minecraft:lava[level=0]",
+      "p": "minecraft:dirt_path"
+    },
+    "layers": [
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...dbbbbbd...",
+        "...dBBBBBd...",
+        "...ddddddd...",
+        "...dEEEEEd...",
+        "...deeeeed...",
+        "...ddddddd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...dbbbbbd...",
+        "...dBBBBBd...",
+        "...ddddddd...",
+        "...dEEEEEd...",
+        "...deeeeed...",
+        "...ddddddd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...dfffffd...",
+        "...f.....f...",
+        "...f.....f...",
+        "...f..t..f...",
+        "...f.....f...",
+        "...f.....f...",
+        "...dfffffd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...ddddddd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...ddddddd...",
+        "...dddddhc...",
+        "...ddddddC...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...dd....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....g...",
+        "...ddddddg...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        ".............",
+        ".............",
+        ".............",
+        "...ddddddd...",
+        "...dw....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d.....d...",
+        "...d....sd...",
+        "...ddddddd...",
+        ".............",
+        ".............",
+        "............."
+      ],
+      [
+        "ppppppppppppp",
+        "ppppppppppppp",
+        "ppppppppppppp",
+        "ppppppppppppp",
+        "pppp.....pppp",
+        "pppp.....pppp",
+        "pppp.....pppp",
+        "pppp....spppp",
+        "pppp...nlpppp",
+        "ppppppppppppp",
+        "ppppppppppppp",
+        "ppppppppppppp",
+        "ppppppppppppp"
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Schichtplan aus dem Minecraft Wiki, Ebene für Ebene übernommen. Das Wiki sagt nicht, wie herum Betten und Schilder zeigen; das ergibt sich aus der Funktion und ist im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lava_bucket",
+      "count": 1
+    },
+    {
+      "item": "Schaufel",
+      "count": 1,
+      "note": "macht aus Gras Trampelpfad"
+    },
+    {
+      "item": "Dorfbewohner",
+      "count": 20,
+      "note": "z. B. aus einer Dorfbewohner-Zucht"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Iron golem farming – Most basic iron farm for Bedrock edition",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Iron_golem_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 4,
+    "measured": [
+      {
+        "item": "minecraft:iron_ingot",
+        "perHour": 90
+      },
+      {
+        "item": "minecraft:poppy",
+        "perHour": 22
+      }
+    ],
+    "conditions": "Je zwei Spielstunden auf beiden Versionen (79 und 101 Barren pro Stunde), Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Mit Wiese rundherum waren es 87 pro Stunde."
+  }
+}

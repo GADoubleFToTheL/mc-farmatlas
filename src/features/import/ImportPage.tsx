@@ -7,7 +7,7 @@ import type { ImportedSchematic } from '../../lib/importers/schematic';
 import { draftFarm, entityName, importInfo, nameFromFile, slugify } from '../../lib/localfarm';
 import { CATEGORIES, type Category } from '../../lib/schema';
 import { compareVersions, isValidVersion } from '../../lib/version';
-import { Button } from '../../ui/controls';
+import { Button, Section } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 
 type Stage =
@@ -94,20 +94,20 @@ export function ImportPage() {
 
   const header = (
     <div className="flex items-center gap-1">
-      <Link to={attachTo ? `/farm/${attachTo}` : '/'} aria-label="Zurück" className="-ml-2 grid size-11 place-items-center rounded-lg hover:bg-surface-2">
+      <Link to={attachTo ? `/farm/${attachTo}` : '/'} aria-label="Zurück" className="-ml-3 grid size-11 place-items-center rounded-lg hover:bg-surface-2">
         <Icon name="back" className="size-6" />
       </Link>
-      <h1 className="text-xl font-semibold">Schematic importieren</h1>
+      <h1 className="text-2xl leading-8 font-medium">Bauplan-Datei importieren</h1>
     </div>
   );
 
   if (stage.step !== 'bereit') {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="mx-auto flex max-w-2xl flex-col gap-4">
         {header}
         {target && (
-          <p className="rounded-xl border border-line bg-surface p-3 text-sm">
-            Der Bauplan wird zur Farm <strong>{target.name}</strong> hinzugefügt.
+          <p className="text-[15px] leading-6">
+            Der Bauplan kommt zur Farm <span className="font-medium">{target.name}</span>.
           </p>
         )}
         <button
@@ -124,16 +124,16 @@ export function ImportPage() {
             setDragging(false);
             void load(e.dataTransfer.files[0]);
           }}
-          className={`flex min-h-48 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center ${
+          className={`flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-6 text-center ${
             dragging ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:bg-surface-2'
           }`}
         >
-          <Icon name="upload" className="size-10 text-accent" />
+          <Icon name="upload" className="size-8 text-muted" />
           {stage.step === 'lesen' ? (
-            <span className="font-semibold">Lese {stage.fileName} …</span>
+            <span className="font-medium">Lese {stage.fileName}</span>
           ) : (
             <>
-              <span className="text-base font-semibold">Datei auswählen</span>
+              <span className="text-base font-medium">Datei auswählen</span>
               <span className="text-sm text-muted">.litematic, .schem, .nbt (Java) oder .mcstructure (Bedrock)</span>
             </>
           )}
@@ -142,13 +142,13 @@ export function ImportPage() {
         <input ref={fileInput} type="file" className="sr-only" aria-label="Schematic-Datei auswählen" onChange={(e) => void load(e.target.files?.[0])} />
 
         {stage.step === 'waehlen' && stage.error && (
-          <p role="alert" className="flex gap-2.5 rounded-xl border border-danger/50 bg-danger/10 p-3 text-sm leading-relaxed">
-            <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-danger" />
+          <p role="alert" className="flex gap-3 rounded-xl bg-surface p-4 text-sm leading-5">
+            <Icon name="warn" className="size-5 shrink-0 text-danger" />
             {stage.error}
           </p>
         )}
 
-        <div className="rounded-xl border border-line bg-surface p-4 text-sm leading-relaxed text-muted">
+        <div className="max-w-prose text-sm leading-5 text-muted">
           <p>
             Die Datei wird nur auf diesem Gerät gelesen und gespeichert – sie wird nirgends hochgeladen. Bauplan und
             Materialliste entstehen automatisch.
@@ -172,14 +172,13 @@ export function ImportPage() {
   const containers = imported.structure.containers?.length ?? 0;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="mx-auto flex max-w-2xl flex-col gap-8">
       {header}
 
-      <section className="rounded-xl border border-line bg-surface p-4">
-        <h2 className="mb-2.5 text-sm font-semibold tracking-wide text-muted uppercase">Gelesen</h2>
+      <Section title="Das steht in der Datei">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
           <Fact label="Datei">
-            <span className="font-mono text-xs break-all">{fileName}</span>
+            <span className="break-all">{fileName}</span>
           </Fact>
           <Fact label="Format">{FORMAT_NAMES[imported.format]}</Fact>
           <Fact label="Edition">
@@ -187,9 +186,7 @@ export function ImportPage() {
             {imported.mcVersion ? ` ${imported.mcVersionExact ? '' : 'ca. '}${imported.mcVersion}` : ' (Version unbekannt)'}
           </Fact>
           <Fact label="Maße (B × H × T)">
-            <span className="font-mono">
-              {size.x} × {size.y} × {size.z}
-            </span>
+            {size.x} × {size.y} × {size.z}
           </Fact>
           <Fact label="Blöcke">
             {imported.blockCount.toLocaleString('de-DE')} in {imported.structure.palette.length - 1} Arten
@@ -200,47 +197,47 @@ export function ImportPage() {
             <Fact label="Entitäten">{imported.entities.map((e) => `${e.count}× ${entityName(e.id)}`).join(', ')}</Fact>
           )}
         </dl>
-      </section>
+      </Section>
 
       {(otherEdition || newer || older || imported.warnings.length > 0) && (
-        <section className="flex flex-col gap-2 rounded-xl border border-warn/40 bg-warn/10 p-4 text-sm leading-relaxed">
+        <section className="flex flex-col gap-3 rounded-xl bg-surface p-4 text-sm leading-5">
           {otherEdition && (
-            <p className="flex gap-2.5">
-              <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-warn" />
+            <p className="flex gap-3">
+              <Icon name="warn" className="size-5 shrink-0 text-warn" />
               Die Datei stammt aus {EDITION_LABELS[imported.edition]}, du spielst {EDITION_LABELS[settings.edition]}.
               Redstone verhält sich in den Editionen unterschiedlich – viele Farmen funktionieren nicht in der anderen.
             </p>
           )}
           {!otherEdition && newer && (
-            <p className="flex gap-2.5">
-              <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-warn" />
+            <p className="flex gap-3">
+              <Icon name="warn" className="size-5 shrink-0 text-warn" />
               Die Datei ist neuer ({imported.mcVersion}) als deine Version ({myVersion}). Einzelne Blöcke gibt es bei dir
               vielleicht noch nicht.
             </p>
           )}
           {!otherEdition && older && (
-            <p className="flex gap-2.5">
-              <Icon name="info" className="mt-0.5 size-4 shrink-0 text-warn" />
+            <p className="flex gap-3">
+              <Icon name="info" className="size-5 shrink-0 text-warn" />
               Die Datei wurde mit {imported.mcVersion} gespeichert, du spielst {myVersion}. Prüfe im Original-Tutorial,
               ob die Farm noch funktioniert.
             </p>
           )}
           {imported.warnings.map((w) => (
-            <p key={w} className="flex gap-2.5">
-              <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-warn" />
+            <p key={w} className="flex gap-3">
+              <Icon name="warn" className="size-5 shrink-0 text-warn" />
               {w}
             </p>
           ))}
         </section>
       )}
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+      <section className="flex flex-col gap-4">
         <label className="block">
           <span className="text-sm text-muted">Zu einer Farm aus dem Katalog hinzufügen (optional)</span>
           <select
             value={attachTo}
             onChange={(e) => setAttachTo(e.target.value)}
-            className="mt-1 h-12 w-full rounded-lg border border-line bg-bg px-3"
+            className="mt-1 h-11 w-full rounded-lg bg-surface px-3"
           >
             <option value="">Nein – als eigene Farm speichern</option>
             {stubs.map((f) => (
@@ -262,7 +259,7 @@ export function ImportPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={80}
-                className="mt-1 h-12 w-full rounded-lg border border-line bg-bg px-3"
+                className="mt-1 h-11 w-full rounded-lg bg-surface px-3"
               />
             </label>
             <label className="block">
@@ -270,7 +267,7 @@ export function ImportPage() {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Category)}
-                className="mt-1 h-12 w-full rounded-lg border border-line bg-bg px-3"
+                className="mt-1 h-11 w-full rounded-lg bg-surface px-3"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -283,7 +280,7 @@ export function ImportPage() {
         )}
       </section>
 
-      <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-line bg-bg/95 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] backdrop-blur">
+      <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-line bg-bg px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
         <Button variant="ghost" className="h-13" onClick={() => setStage({ step: 'waehlen' })}>
           Andere Datei
         </Button>

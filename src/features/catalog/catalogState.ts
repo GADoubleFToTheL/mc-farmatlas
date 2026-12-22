@@ -31,5 +31,5 @@ export function setCatalogState(patch: Partial<CatalogState>): void {
 }
 
 export function resetCatalogFilters(): void {
-  setCatalogState({ ...DEFAULT_FILTER, query: state.query });
+  setCatalogState({ ...DEFAULT_FILTER, query: state.query, edition: null });
 }

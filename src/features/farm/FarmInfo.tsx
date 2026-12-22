@@ -1,32 +1,27 @@
 import type { ReactNode } from 'react';
 import {
-  CATEGORY_LABELS,
   DIFFICULTY_LABELS,
   DIMENSION_LABELS,
   EDITION_LABELS,
   STATUS_LABELS,
+  formatVersions,
+  yieldsOf,
   type FarmSummary,
 } from '../../lib/catalog';
 import { displayName } from '../../lib/names';
 import { EDITIONS, type Edition, type Farm } from '../../lib/schema';
-import { Badge, Difficulty } from '../../ui/controls';
+import { Difficulty, Section } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
-import { formatSize } from '../catalog/FarmCard';
+import { formatPerHour, formatSize } from '../catalog/FarmCard';
+import { FarmPicture } from '../viewer/FarmPicture';
+import { ItemSlot } from '../viewer/ItemSlot';
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="rounded-xl border border-line bg-surface p-4">
-      <h2 className="mb-2.5 text-sm font-semibold tracking-wide text-muted uppercase">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
+/** Zeile aus Bezeichnung und Wert. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="contents">
-      <dt className="text-sm text-muted">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+    <div className="flex gap-4 border-t border-line py-2.5 text-sm leading-5">
+      <dt className="w-32 shrink-0 text-muted">{label}</dt>
+      <dd className="min-w-0 flex-1">{children}</dd>
     </div>
   );
 }
@@ -34,7 +29,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 const ORIGIN_LABELS: Record<NonNullable<Farm['blueprintOrigin']>['kind'], string> = {
   quelle: 'aus der Quelle übernommen',
   standarddesign: 'eigene Umsetzung eines Standarddesigns',
-  import: 'aus Schematic importiert',
+  import: 'aus einer Schematic-Datei importiert',
 };
 
 const ACCESS_LABELS = {
@@ -45,203 +40,217 @@ const ACCESS_LABELS = {
   unklar: 'Zugang unklar',
 } as const;
 
-function formatRate(n: number): string {
-  return n.toLocaleString('de-DE');
+function ExternalLink({ href, title, text }: { href: string; title: ReactNode; text?: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer noopener" className="group flex min-h-12 items-center gap-3 border-t border-line py-2.5">
+      <span className="min-w-0 flex-1 text-sm leading-5">
+        <span className="block font-medium group-hover:underline group-hover:underline-offset-4">{title}</span>
+        {text && <span className="block text-muted">{text}</span>}
+      </span>
+      <Icon name="external" className="size-4 shrink-0 text-muted" />
+    </a>
+  );
+}
+
+/** Was die Farm liefert – gemessene Zahlen, sonst die Angabe der Quelle. */
+function Yields({ farm }: { farm: Farm }) {
+  const { measured, items } = yieldsOf(farm);
+  if (items.length === 0) return null;
+  const rateSource = farm.rate ? farm.sources[farm.rate.source] : undefined;
+  const { test, rate } = farm;
+  return (
+    <Section title="Das liefert sie" aside={measured ? 'im Spiel gemessen' : rate ? 'laut Quelle' : undefined}>
+      <ul>
+        {items.map(({ item, perHour }) => (
+          <li key={item} className="flex min-h-14 items-center gap-3 border-t border-line py-2">
+            <ItemSlot id={item} className="size-10" />
+            <span className="min-w-0 flex-1 text-[15px]">{displayName(item)}</span>
+            {perHour !== null && <span className="text-[15px] font-medium">{formatPerHour(perHour)}</span>}
+          </li>
+        ))}
+      </ul>
+      {test && (
+        <p className="border-t border-line pt-3 text-sm leading-5 text-muted">
+          Gemessen am {new Date(test.date).toLocaleDateString('de-DE')} auf dem offiziellen {EDITION_LABELS[test.edition]}-Server (Version {test.versions.join(' und ')}
+          ), {test.hours === 1 ? 'eine Stunde' : `${test.hours.toLocaleString('de-DE')} Stunden`} Spielzeit. {test.conditions}
+        </p>
+      )}
+      {rate && (rate.note || measured) && (
+        <p className="pt-2 text-sm leading-5 text-muted">
+          {measured && `Laut Quelle${rateSource ? ` (${rateSource.author})` : ''}: ${rate.entries.map((e) => `${displayName(e.item)} ${formatPerHour(e.perHour)}`).join(', ')}. `}
+          {rate.note}
+        </p>
+      )}
+      {!measured && !rate && <p className="border-t border-line pt-3 text-sm leading-5 text-muted">Zur Menge macht die Quelle keine Angabe.</p>}
+    </Section>
+  );
 }
 
 export function FarmInfo({
   summary,
   myEdition,
   onOpenLayer,
+  onOpenPlan,
+  notice,
+  notes: ownNotes,
 }: {
   summary: FarmSummary;
   myEdition: Edition;
   onOpenLayer: (layer: number) => void;
+  onOpenPlan: () => void;
+  /** Hinweise direkt unter dem Bild (fehlender Bauplan, Import, Version). */
+  notice?: ReactNode;
+  /** Eigene Notizen. */
+  notes?: ReactNode;
 }) {
   const { farm, size } = summary;
   const req = farm.requirements;
-  const notes = EDITIONS.filter((e) => farm.editions[e] && farm.editionNotes?.[e]);
-  const rateSource = farm.rate ? farm.sources[farm.rate.source] : undefined;
+  const editions = EDITIONS.filter((e) => farm.editions[e]).sort((a) => (a === myEdition ? -1 : 1));
+  const editionNotes = editions.filter((e) => farm.editionNotes?.[e]);
 
   return (
-    <div className="flex flex-col gap-3">
-      <Card title="Steckbrief">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <Fact label="Kategorie">{CATEGORY_LABELS[farm.category]}</Fact>
-          {farm.outputs.length > 0 && <Fact label="Ertrag">{farm.outputs.map(displayName).join(', ')}</Fact>}
-          <Fact label="Schwierigkeit">
-            <span className="inline-flex items-center gap-2">
-              <Difficulty value={farm.difficulty} /> {DIFFICULTY_LABELS[farm.difficulty]}
+    <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]">
+      <div className="flex flex-col gap-4">
+        {summary.hasBlueprint && (
+          <button type="button" onClick={onOpenPlan} className="group relative -mx-4 block sm:mx-0">
+            <FarmPicture farm={farm} size="gross" alt={`${farm.name}, fertig gebaut`} className="aspect-4/3 sm:rounded-xl" />
+            <span className="absolute right-4 bottom-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-black/70 px-4 text-sm font-medium text-white group-hover:bg-black/85">
+              <Icon name="cube" />
+              In 3D ansehen
             </span>
-          </Fact>
-          <Fact label="Maße (B × H × T)">
-            {size ? (
-              <>
-                <span className="font-mono">{formatSize(size)}</span>
-                {!summary.sizeFromBlueprint && <span className="text-muted"> · laut Quelle</span>}
-              </>
-            ) : (
-              <span className="text-muted">nicht bekannt</span>
-            )}
-          </Fact>
-          <Fact label="Rate pro Stunde">
-            {farm.rate ? (
-              <>
-                {farm.rate.entries.map((e) => `${formatRate(e.perHour)} ${displayName(e.item)}`).join(', ')}
-                <span className="text-muted"> · laut Quelle{rateSource ? ` (${rateSource.author})` : ''}</span>
-                {farm.rate.note && <span className="block text-muted">{farm.rate.note}</span>}
-              </>
-            ) : (
-              <span className="text-muted">keine Angabe in der Quelle</span>
-            )}
-          </Fact>
-          <Fact label="Edition">
-            <span className="flex flex-col gap-1">
-              {EDITIONS.filter((e) => farm.editions[e]).map((e) => (
-                <span key={e}>
-                  <Badge tone={e === myEdition ? 'accent' : 'neutral'}>{EDITION_LABELS[e]}</Badge>{' '}
-                  <span className="font-mono text-xs">
-                    {farm.editions[e]!.from} – {farm.editions[e]!.to}
-                  </span>
+          </button>
+        )}
+        {notice}
+      </div>
+
+      <div className="flex flex-col gap-10 lg:row-span-2">
+        <Yields farm={farm} />
+        <Section title="Das solltest du vorher wissen">
+          <dl>
+            <Fact label="Schwierigkeit">
+              <span className="inline-flex items-center gap-2.5">
+                {DIFFICULTY_LABELS[farm.difficulty]} <Difficulty value={farm.difficulty} />
+              </span>
+            </Fact>
+            <Fact label="Platz">
+              {size ? (
+                <>
+                  {formatSize(size)} <span className="text-muted">Blöcke breit, hoch, tief{!summary.sizeFromBlueprint && ' (laut Quelle)'}</span>
+                  {farm.blueprint?.ground && <span className="block text-muted">Die unteren {farm.blueprint.ground} Ebenen liegen im Boden</span>}
+                </>
+              ) : (
+                <span className="text-muted">nicht bekannt</span>
+              )}
+            </Fact>
+            <Fact label="Ort">
+              {req.dimension.map((d) => DIMENSION_LABELS[d]).join(', ')}
+              {req.biome && <span className="block text-muted">Biom: {req.biome}</span>}
+              {req.yLevel && <span className="block text-muted">Höhe: {req.yLevel}</span>}
+              {req.specialLocation && <span className="block text-muted">{req.specialLocation}</span>}
+              {(req.chunkAligned || req.chunkNote) && (
+                <span className="block text-muted">
+                  {req.chunkAligned && 'Chunk-Grenzen beachten. '}
+                  {req.chunkNote}
+                </span>
+              )}
+            </Fact>
+            <Fact label="Danebenstehen">
+              {req.afk.required ? 'nötig (AFK)' : 'nicht nötig'}
+              {[req.afk.distance, req.afk.note, req.simulationDistance].filter(Boolean).map((note) => (
+                <span key={note} className="block text-muted">
+                  {note}
                 </span>
               ))}
-            </span>
-          </Fact>
-          <Fact label="Status">{STATUS_LABELS[farm.status]}</Fact>
-        </dl>
-      </Card>
-
-      <Card title="Voraussetzungen">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-          <Fact label="Dimension">{req.dimension.map((d) => DIMENSION_LABELS[d]).join(', ')}</Fact>
-          {req.biome && <Fact label="Biom">{req.biome}</Fact>}
-          {req.yLevel && <Fact label="Y-Höhe">{req.yLevel}</Fact>}
-          {req.specialLocation && <Fact label="Sonderort">{req.specialLocation}</Fact>}
-          <Fact label="AFK">
-            {req.afk.required ? 'nötig' : 'nicht nötig'}
-            {req.afk.distance && ` · ${req.afk.distance}`}
-            {req.afk.note && <span className="block text-muted">{req.afk.note}</span>}
-          </Fact>
-          {req.mobs.length > 0 && <Fact label="Mobs">{req.mobs.join(', ')}</Fact>}
-          {req.simulationDistance && <Fact label="Simulationsdistanz">{req.simulationDistance}</Fact>}
-          <Fact label="Chunk-Grenzen">
-            {req.chunkAligned ? 'wichtig' : 'egal'}
-            {req.chunkNote && <span className="block text-muted">{req.chunkNote}</span>}
-          </Fact>
-        </dl>
-      </Card>
-
-      {notes.length > 0 && (
-        <Card title="Unterschiede zwischen den Editionen">
-          {notes.map((e) => (
-            <p key={e} className="mb-1.5 text-sm leading-relaxed last:mb-0">
-              <Badge tone={e === myEdition ? 'accent' : 'neutral'}>{EDITION_LABELS[e]}</Badge> {farm.editionNotes![e]}
-            </p>
-          ))}
-        </Card>
-      )}
-
-      <Card title="Funktionsprinzip">
-        <p className="text-sm leading-relaxed">{farm.principle}</p>
-      </Card>
-
-      {farm.steps.length > 0 && (
-        <Card title="Bauschritte">
-          <ol className="flex flex-col gap-3">
-            {farm.steps.map((step, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-2 font-mono text-sm font-semibold">
-                  {i + 1}
+            </Fact>
+            {req.mobs.length > 0 && <Fact label="Mobs">{req.mobs.join(', ')}</Fact>}
+            <Fact label="Version">
+              {editions.map((e) => (
+                <span key={e} className="block">
+                  {EDITION_LABELS[e]} {formatVersions(farm.editions[e]!)}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm leading-relaxed">{step.text}</p>
-                  {step.layers && step.layers.length > 0 && (
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {step.layers.map((l) => (
-                        <button
-                          key={l}
-                          type="button"
-                          onClick={() => onOpenLayer(l - 1)}
-                          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-line px-2.5 text-xs font-medium text-accent hover:bg-surface-2"
-                        >
-                          <Icon name="layers" className="size-4" />
-                          Ebene {l}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
+              ))}
+            </Fact>
+            <Fact label="Selbst gebaut">{STATUS_LABELS[farm.status]}</Fact>
+          </dl>
+        </Section>
+      </div>
 
-      {farm.pitfalls.length > 0 && (
-        <Card title="Häufige Fehler">
-          <ul className="flex flex-col gap-2">
-            {farm.pitfalls.map((p) => (
-              <li key={p} className="flex gap-2.5 text-sm leading-relaxed">
-                <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-warn" />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
+      <div className="flex flex-col gap-10">
+        <Section title="So funktioniert sie">
+          <p className="max-w-prose text-[15px] leading-6">{farm.principle}</p>
+        </Section>
 
-      <Card title="Quellen und Herkunft">
-        <ul className="flex flex-col gap-2">
-          {farm.sources.map((s) => (
-            <li key={s.url}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline-offset-2 hover:underline"
-              >
-                <Icon name="external" className="size-4 shrink-0" />
-                <span>
-                  {s.title}
-                  <span className="block text-xs font-normal text-muted">
-                    {s.author}
-                    {s.license && ` · ${s.license}`}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {farm.blueprintOrigin && (
-          <p className="mt-2 border-t border-line pt-2 text-sm leading-relaxed">
-            <span className="font-medium">Bauplan: {ORIGIN_LABELS[farm.blueprintOrigin.kind]}.</span>{' '}
-            <span className="text-muted">{farm.blueprintOrigin.note}</span>
-          </p>
+        {farm.steps.length > 0 && (
+          <Section title="Bauschritte">
+            <ol>
+              {farm.steps.map((step, i) => (
+                <li key={i} className="flex gap-4 border-t border-line py-3.5">
+                  <span className="w-5 shrink-0 text-[15px] leading-6 text-muted">{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="max-w-prose text-[15px] leading-6">{step.text}</p>
+                    {summary.hasBlueprint && step.layers && step.layers.length > 0 && (
+                      <div className="mt-1 -ml-2 flex flex-wrap">
+                        {/* Lange Abschnitte bekommen einen Knopf statt zwanzig. */}
+                        {(step.layers.length > 3 ? [step.layers[0]!] : step.layers).map((l) => (
+                          <button
+                            key={l}
+                            type="button"
+                            onClick={() => onOpenLayer(l - 1)}
+                            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-accent hover:bg-surface-2"
+                          >
+                            {step.layers!.length > 3 ? `Ebenen ${l} bis ${step.layers!.at(-1)}` : `Ebene ${l}`}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Section>
         )}
-        {farm.schematics && farm.schematics.length > 0 && (
-          <div className="mt-2 border-t border-line pt-2">
-            <p className="text-sm font-medium">Bekannte Schematic-Dateien</p>
-            <ul className="mt-1 flex flex-col gap-1">
-              {farm.schematics.map((s) => (
-                <li key={s.url}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm text-accent underline-offset-2 hover:underline"
-                  >
-                    <Icon name="download" className="size-4 shrink-0" />
-                    <span>
-                      .{s.format} · {ACCESS_LABELS[s.access]}
-                      {s.note && <span className="block text-xs text-muted">{s.note}</span>}
-                    </span>
-                  </a>
+
+        {farm.pitfalls.length > 0 && (
+          <Section title="Häufige Fehler">
+            <ul>
+              {farm.pitfalls.map((p) => (
+                <li key={p} className="flex gap-4 border-t border-line py-3 text-[15px] leading-6">
+                  <Icon name="warn" className="mt-0.5 size-5 shrink-0 text-warn" />
+                  <span className="max-w-prose">{p}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Section>
         )}
-      </Card>
+
+        {editionNotes.length > 0 && (
+          <Section title="Bedrock und Java">
+            {editionNotes.map((e) => (
+              <p key={e} className="border-t border-line py-2.5 text-sm leading-5">
+                <span className="font-medium">{EDITION_LABELS[e]}:</span> {farm.editionNotes![e]}
+              </p>
+            ))}
+          </Section>
+        )}
+      </div>
+
+      <div className="grid gap-x-12 gap-y-10 lg:col-span-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        {ownNotes}
+
+        <Section title="Quellen">
+          {farm.sources.map((s) => (
+            <ExternalLink key={s.url} href={s.url} title={s.title} text={[s.author, s.license].filter(Boolean).join(' · ')} />
+          ))}
+          {farm.schematics?.map((s) => (
+            <ExternalLink key={s.url} href={s.url} title={`Bauplan-Datei .${s.format}, ${ACCESS_LABELS[s.access]}`} text={s.note} />
+          ))}
+          {farm.blueprintOrigin && (
+            <p className="border-t border-line pt-3 text-sm leading-5 text-muted">
+              Bauplan {ORIGIN_LABELS[farm.blueprintOrigin.kind]}. {farm.blueprintOrigin.note}
+            </p>
+          )}
+        </Section>
+      </div>
     </div>
   );
 }

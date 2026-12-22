@@ -103,6 +103,8 @@ const blueprintCommon = {
   stateSyntax: z.enum(['java', 'bedrock']),
   /** Startblock, nullbasiert: x = Spalte (West→Ost), y = Ebene, z = Zeile (Nord→Süd). */
   start: startBlock,
+  /** So viele Ebenen liegen unter der Erdoberfläche (0 = steht obendrauf). Nur für die Darstellung. */
+  ground: z.number().int().min(0).optional(),
   /** Was in Behältern liegen muss (z. B. Filter-Items eines Sortierers). */
   containers: z.array(container).optional(),
 };
@@ -288,6 +290,23 @@ const schematicLink = z.strictObject({
   note: nullableText.optional(),
 });
 
+/**
+ * Messung auf dem offiziellen Minecraft-Server. Ersetzt nicht den Status:
+ * Den setzt nur der Nutzer, wenn er die Farm selbst gebaut hat.
+ */
+const serverTest = z.strictObject({
+  edition: z.enum(EDITIONS),
+  /** Spielversionen, auf denen genau dieser Bauplan gelaufen ist. */
+  versions: z.array(version).min(1),
+  date: z.iso.date(),
+  /** Gemessene Spielstunden. */
+  hours: z.number().positive(),
+  /** Was pro Spielstunde ankam. Leer, wenn nur die Funktion geprüft wurde (z. B. Sortierer). */
+  measured: z.array(z.strictObject({ item: itemId, perHour: z.number().nonnegative() })),
+  /** Bedingungen der Messung, damit die Zahl einzuordnen ist. */
+  conditions: text,
+});
+
 function farmObject(minSources: 0 | 1) {
   return z
     .strictObject({
@@ -320,6 +339,7 @@ function farmObject(minSources: 0 | 1) {
     blueprint: blueprint.nullable(),
     /** Pflicht, sobald ein Bauplan vorhanden ist. */
     blueprintOrigin: z.strictObject({ kind: z.enum(BLUEPRINT_ORIGINS), note: text }).nullable().optional(),
+    test: serverTest.optional(),
     /** Was nicht im Bauplan steht: Wassereimer, Lava, Mobs, Werkzeug. `item` ist eine ID oder freier Text. */
     extras: z.array(
       z.strictObject({ item: text, count: z.number().int().positive(), note: nullableText.optional() }),
@@ -359,6 +379,9 @@ function farmObject(minSources: 0 | 1) {
         message: 'Bei vorhandenem Bauplan muss die Herkunft angegeben werden',
       });
     }
+    if (farm.test && !farm.blueprint) {
+      ctx.addIssue({ code: 'custom', path: ['test'], message: 'Messung ohne Bauplan angegeben' });
+    }
     if (!farm.blueprint && farm.blueprintOrigin) {
       ctx.addIssue({ code: 'custom', path: ['blueprintOrigin'], message: 'Herkunft ohne Bauplan angegeben' });
     }
@@ -384,6 +407,7 @@ export type GridBlueprint = Extract<Blueprint, { format: 'grid' }>;
 export type IndexedBlueprint = Extract<Blueprint, { format: 'indexed' }>;
 export type ContainerContent = NonNullable<Blueprint['containers']>[number];
 export type FarmSource = Farm['sources'][number];
+export type ServerTest = NonNullable<Farm['test']>;
 
 /** Größe eines Bauplans: x = Breite, y = Höhe (Ebenen), z = Tiefe. */
 export function blueprintSize(bp: {

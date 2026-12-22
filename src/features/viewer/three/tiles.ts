@@ -44,31 +44,23 @@ export async function renderTiles(resolver: ModelResolver): Promise<TileSet> {
     isoCamera.position.set(0.5 + 4, 0.5 + 3.3, 0.5 + 4);
     isoCamera.lookAt(0.5, 0.5, 0.5);
 
-    const models = resolver.allModels();
-    for (const resolved of models) {
+    for (const resolved of resolver.allModels()) {
       const built = await materials.build(resolved.model);
       const mesh = new Mesh(built.geometry, built.materials);
       scene.add(mesh);
       renderer.setSize(TILE, TILE, false);
       renderer.render(scene, topCamera);
       tops.set(resolved.key, snapshot(renderer, TILE));
-      if (resolved.key.endsWith('|') && !icons.has(resolved.paletteIndex)) {
-        renderer.setSize(ICON, ICON, false);
-        renderer.render(scene, isoCamera);
-        icons.set(resolved.paletteIndex, snapshot(renderer, ICON));
-      }
       scene.remove(mesh);
       built.geometry.dispose();
     }
-    // Paletteneinträge, die nur mit Verbindungen vorkommen, brauchen trotzdem ein Legendenbild.
+    renderer.setSize(ICON, ICON, false);
     for (let i = 1; i < resolver.structure.palette.length; i++) {
-      if (icons.has(i)) continue;
       const resolved = resolver.forPalette(i);
       if (!resolved) continue;
       const built = await materials.build(resolved.model);
       const mesh = new Mesh(built.geometry, built.materials);
       scene.add(mesh);
-      renderer.setSize(ICON, ICON, false);
       renderer.render(scene, isoCamera);
       icons.set(i, snapshot(renderer, ICON));
       scene.remove(mesh);

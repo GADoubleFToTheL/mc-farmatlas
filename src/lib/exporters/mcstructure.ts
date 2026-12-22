@@ -58,6 +58,7 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
   let waterIndex = -1;
   const primary = new Int32Array(palette.length);
   const logged = new Uint8Array(palette.length);
+  const bedColors: (number | undefined)[] = [];
   palette.forEach((state, i) => {
     if (i === 0) {
       primary[i] = airIndex;
@@ -65,6 +66,7 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
     }
     const converted = javaToBedrock(state);
     primary[i] = addEntry(converted.name, converted.states);
+    bedColors[i] = converted.bedColor;
     if (converted.waterlogged) {
       logged[i] = 1;
       if (waterIndex < 0) waterIndex = addEntry('minecraft:water', { liquid_depth: { type: 'int', value: 0 } });
@@ -77,6 +79,7 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
   const layer0: NbtTag[] = new Array(volume);
   const layer1: NbtTag[] = new Array(volume);
   const none = nbt.int(-1);
+  const blockEntities: Record<string, NbtTag> = {};
   const tags = new Map<number, NbtTag>();
   const intTag = (n: number): NbtTag => {
     let t = tags.get(n);
@@ -90,6 +93,10 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
         const i = (x * size.y + y) * size.z + z;
         layer0[i] = intTag(primary[paletteIndex]!);
         layer1[i] = logged[paletteIndex] ? intTag(waterIndex) : none;
+        const color = bedColors[paletteIndex];
+        if (color !== undefined) {
+          blockEntities[i] = nbt.compound({ block_entity_data: nbt.compound({ id: nbt.string('Bed'), color: nbt.byte(color) }) });
+        }
       }
     }
   }
@@ -103,7 +110,7 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
       palette: nbt.compound({
         default: nbt.compound({
           block_palette: nbt.list('compound', entries),
-          block_position_data: nbt.compound({}),
+          block_position_data: nbt.compound(blockEntities),
         }),
       }),
     }),

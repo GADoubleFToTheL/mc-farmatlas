@@ -30,6 +30,8 @@ export interface Structure {
   paletteNotes?: Array<string | undefined>;
   /** Inhalt von Behältern. */
   containers?: ContainerContent[];
+  /** So viele Ebenen liegen im Boden. */
+  ground?: number;
 }
 
 export const AIR: BlockState = { id: 'minecraft:air', props: {} };
@@ -80,7 +82,7 @@ function fromGrid(bp: GridBlueprint): Structure {
       });
     });
   });
-  return { size, syntax: bp.stateSyntax, palette, blocks, containers: bp.containers };
+  return { size, syntax: bp.stateSyntax, palette, blocks, containers: bp.containers, ground: bp.ground };
 }
 
 function fromIndexed(bp: IndexedBlueprint): Structure {
@@ -99,7 +101,7 @@ function fromIndexed(bp: IndexedBlueprint): Structure {
   const paletteNotes = bp.paletteNotes
     ? palette.map((_, i) => bp.paletteNotes![String(i)])
     : undefined;
-  return { size, syntax: bp.stateSyntax, palette, blocks, paletteNotes, containers: bp.containers };
+  return { size, syntax: bp.stateSyntax, palette, blocks, paletteNotes, containers: bp.containers, ground: bp.ground };
 }
 
 export function structureFromBlueprint(bp: Blueprint): Structure {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { toggleInList, updateFarmState } from '../../db/store';
 import {
   breakdown,
@@ -13,14 +13,18 @@ import type { Farm } from '../../lib/schema';
 import type { Structure } from '../../lib/structure';
 import type { FarmState } from '../../lib/userdata';
 import { Button, Segmented, cx } from '../../ui/controls';
+import { ItemSlot } from '../viewer/ItemSlot';
 
 function Row({
+  item,
   checked,
   onToggle,
   name,
   count,
   detail,
 }: {
+  /** Item-ID für das Symbol. */
+  item: string;
   checked: boolean;
   onToggle: () => void;
   name: string;
@@ -28,21 +32,27 @@ function Row({
   detail?: string;
 }) {
   return (
-    <li>
-      <label
-        className={cx(
-          'flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border px-3 py-2',
-          checked ? 'border-line/50 bg-transparent text-muted' : 'border-line bg-surface',
-        )}
-      >
-        <input type="checkbox" checked={checked} onChange={onToggle} className="size-6 shrink-0 accent-(--accent)" />
-        <span className={cx('min-w-0 flex-1 leading-snug', checked && 'line-through')}>
+    <li className="border-t border-line">
+      <label className="-mx-2 flex min-h-14 cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface has-checked:text-muted">
+        <ItemSlot id={item} className={cx('size-10', checked && 'opacity-40')} />
+        <span className={cx('min-w-0 flex-1 text-[15px] leading-5', checked && 'line-through')}>
           {name}
-          {detail && <span className="block text-xs text-muted no-underline">{detail}</span>}
+          {detail && <span className="block text-sm text-muted">{detail}</span>}
         </span>
-        <span className="font-mono text-base font-semibold tabular-nums">{count}</span>
+        <span className="text-[15px] font-medium">{count}</span>
+        <input type="checkbox" checked={checked} onChange={onToggle} className="size-5 shrink-0 accent-(--accent)" />
       </label>
     </li>
+  );
+}
+
+function List({ title, note, children }: { title?: string; note?: string; children: ReactNode }) {
+  return (
+    <section>
+      {title && <h2 className="mb-3 text-lg leading-6 font-medium">{title}</h2>}
+      <ul className="sm:grid sm:grid-cols-2 sm:gap-x-10">{children}</ul>
+      {note && <p className="border-t border-line pt-3 text-sm leading-5 text-muted">{note}</p>}
+    </section>
   );
 }
 
@@ -93,26 +103,22 @@ export function MaterialsPanel({
   const showExtras = scope === 'gesamt' && farm.extras.length > 0;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-8">
       {!fixedScope && structure && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="-mb-4 flex flex-wrap items-center justify-between gap-2">
           <Segmented
             label="Umfang"
             value={scope}
             onChange={setScope}
             options={[
-              { value: 'gesamt', label: 'Gesamt' },
+              { value: 'gesamt', label: 'Ganze Farm' },
               { value: 'ebene', label: 'Pro Ebene' },
             ]}
           />
           {scope === 'ebene' && (
             <label className="flex items-center gap-2 text-sm text-muted">
               Ebene
-              <select
-                value={layer}
-                onChange={(e) => onLayerChange?.(Number(e.target.value))}
-                className="h-11 rounded-lg border border-line bg-surface px-2 text-ink"
-              >
+              <select value={layer} onChange={(e) => onLayerChange?.(Number(e.target.value))} className="h-11 rounded-lg bg-surface-2 px-3 text-ink">
                 {Array.from({ length: structure.size.y }, (_, i) => (
                   <option key={i} value={i}>
                     {i + 1} von {structure.size.y}
@@ -121,26 +127,31 @@ export function MaterialsPanel({
               </select>
             </label>
           )}
+          {list && items.length > 0 && (
+            <p className="w-full text-sm leading-5 text-muted">
+              {items.reduce((sum, [, n]) => sum + n, 0).toLocaleString('de-DE')} Blöcke und Items, zusammen {totalSlots(list)}{' '}
+              {totalSlots(list) === 1 ? 'Inventarplatz' : 'Inventarplätze'}
+            </p>
+          )}
         </div>
       )}
 
       {!structure && (
-        <p className="rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm">
-          Ohne Bauplan lässt sich die Materialliste nicht berechnen. Unten stehen nur die Angaben aus der Quelle.
-        </p>
+        <p className="text-sm leading-5 text-muted">Ohne Bauplan lässt sich die Materialliste nicht berechnen. Hier stehen nur die Angaben aus der Quelle.</p>
       )}
 
       {list && items.length === 0 && inContainers.length === 0 && list.fluids.water + list.fluids.lava === 0 && (
-        <p className="rounded-lg border border-dashed border-line p-3 text-sm text-muted">Für diese Ebene wird nichts gebraucht.</p>
+        <p className="text-sm text-muted">Für diese Ebene wird nichts gebraucht.</p>
       )}
 
       {items.length > 0 && (
-        <ul className="grid gap-1.5 sm:grid-cols-2">
+        <List>
           {items.map(([item, count]) => {
             const key = `${prefix}${item}`;
             return (
               <Row
                 key={key}
+                item={item}
                 checked={checked.has(key)}
                 onToggle={() => toggle(key)}
                 name={displayName(item)}
@@ -149,98 +160,84 @@ export function MaterialsPanel({
               />
             );
           })}
-        </ul>
+        </List>
       )}
 
       {list && list.fluids.water + list.fluids.lava > 0 && (
-        <section>
-          <h3 className="mb-1.5 text-sm font-semibold text-muted">Flüssigkeiten (Quellblöcke)</h3>
-          <ul className="grid gap-1.5 sm:grid-cols-2">
-            {list.fluids.water > 0 && (
-              <Row
-                checked={checked.has(`${prefix}fluid:water`)}
-                onToggle={() => toggle(`${prefix}fluid:water`)}
-                name="Wasserquellen"
-                detail="mit Wassereimer setzen – ein Eimer und eine unendliche Quelle genügen"
-                count={`${list.fluids.water}×`}
-              />
-            )}
-            {list.fluids.lava > 0 && (
-              <Row
-                checked={checked.has(`${prefix}fluid:lava`)}
-                onToggle={() => toggle(`${prefix}fluid:lava`)}
-                name="Lavaquellen"
-                detail="je Quelle ein Lavaeimer"
-                count={`${list.fluids.lava}×`}
-              />
-            )}
-          </ul>
-        </section>
+        <List title="Wasser und Lava">
+          {list.fluids.water > 0 && (
+            <Row
+              item="minecraft:water_bucket"
+              checked={checked.has(`${prefix}fluid:water`)}
+              onToggle={() => toggle(`${prefix}fluid:water`)}
+              name="Wasserquellen"
+              detail="Ein Eimer und eine unendliche Quelle genügen"
+              count={String(list.fluids.water)}
+            />
+          )}
+          {list.fluids.lava > 0 && (
+            <Row
+              item="minecraft:lava_bucket"
+              checked={checked.has(`${prefix}fluid:lava`)}
+              onToggle={() => toggle(`${prefix}fluid:lava`)}
+              name="Lavaquellen"
+              detail="Je Quelle ein Lavaeimer"
+              count={String(list.fluids.lava)}
+            />
+          )}
+        </List>
       )}
 
       {inContainers.length > 0 && (
-        <section>
-          <h3 className="mb-1.5 text-sm font-semibold text-muted">In Behältern (laut Schematic)</h3>
-          <ul className="grid gap-1.5 sm:grid-cols-2">
-            {inContainers.map(([item, count]) => {
-              const key = `${prefix}inhalt:${item}`;
-              return (
-                <Row
-                  key={key}
-                  checked={checked.has(key)}
-                  onToggle={() => toggle(key)}
-                  name={displayName(item)}
-                  count={String(count)}
-                  detail={formatBreakdown(breakdown(item, count)) || undefined}
-                />
-              );
-            })}
-          </ul>
-          <p className="mt-1.5 text-xs text-muted">
-            Welche Items in welchen Behälter gehören, zeigt der Bauplan beim Antippen des Behälters.
-          </p>
-        </section>
+        <List title="Kommt in die Behälter" note="Was in welchen Behälter gehört, zeigt der Bauplan beim Antippen des Behälters.">
+          {inContainers.map(([item, count]) => {
+            const key = `${prefix}inhalt:${item}`;
+            return (
+              <Row
+                key={key}
+                item={item}
+                checked={checked.has(key)}
+                onToggle={() => toggle(key)}
+                name={displayName(item)}
+                count={String(count)}
+                detail={formatBreakdown(breakdown(item, count)) || undefined}
+              />
+            );
+          })}
+        </List>
       )}
 
       {showExtras && (
-        <section>
-          <h3 className="mb-1.5 text-sm font-semibold text-muted">Zusätzlich (nicht im Bauplan)</h3>
-          <ul className="grid gap-1.5 sm:grid-cols-2">
-            {farm.extras.map((extra, i) => {
-              const key = `${prefix}extra:${i}`;
-              return (
-                <Row
-                  key={key}
-                  checked={checked.has(key)}
-                  onToggle={() => toggle(key)}
-                  name={displayName(extra.item)}
-                  detail={extra.note ?? undefined}
-                  count={String(extra.count)}
-                />
-              );
-            })}
-          </ul>
-        </section>
+        <List title="Brauchst du außerdem">
+          {farm.extras.map((extra, i) => {
+            const key = `${prefix}extra:${i}`;
+            return (
+              <Row
+                key={key}
+                item={extra.item}
+                checked={checked.has(key)}
+                onToggle={() => toggle(key)}
+                name={displayName(extra.item)}
+                detail={extra.note ?? undefined}
+                count={String(extra.count)}
+              />
+            );
+          })}
+        </List>
       )}
 
-      {list && items.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
-          <p>
-            {items.reduce((sum, [, n]) => sum + n, 0)} Blöcke und Items · {totalSlots(list)} Inventarplätze
-          </p>
-          {checkedHere > 0 && (
-            <Button
-              variant="ghost"
-              onClick={() =>
-                updateFarmState(farm.id, {
-                  checkedMaterials: farmState.checkedMaterials.filter((k) => !k.startsWith(prefix)),
-                })
-              }
-            >
-              Haken entfernen
-            </Button>
-          )}
-        </div>
+      {checkedHere > 0 && (
+        <Button
+          variant="ghost"
+          className="-mx-4 self-start"
+          onClick={() =>
+            updateFarmState(farm.id, {
+              checkedMaterials: farmState.checkedMaterials.filter((k) => !k.startsWith(prefix)),
+            })
+          }
+        >
+          Haken entfernen
+        </Button>
       )}
     </div>
   );

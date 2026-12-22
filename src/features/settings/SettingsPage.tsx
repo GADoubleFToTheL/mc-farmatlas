@@ -17,17 +17,8 @@ import { PACK_VERSION } from '../../lib/textures/pack';
 import { isPackInstalled, removePack } from '../textures/textureStore';
 import { installTextures } from '../textures/install';
 import { resetPack } from '../textures/usePack';
-import { Button, Segmented } from '../../ui/controls';
+import { Button, Section, Segmented } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
-
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="rounded-xl border border-line bg-surface p-4">
-      <h2 className="mb-3 text-base font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 function VersionField({ edition }: { edition: Edition }) {
   const settings = useSettings();
@@ -47,7 +38,7 @@ function VersionField({ edition }: { edition: Edition }) {
             updateSettings({ versions: { ...settings.versions, [edition]: e.target.value.trim() } });
           }
         }}
-        className="mt-1 h-12 w-full rounded-lg border border-line bg-bg px-3 font-mono aria-invalid:border-danger"
+        className="mt-1 h-11 w-full rounded-lg bg-surface px-3 aria-invalid:outline-2 aria-invalid:outline-danger"
       />
       {!valid && <span className="mt-1 block text-sm text-danger">Bitte eine Version wie 26.62 oder 1.21.11 eingeben.</span>}
     </label>
@@ -103,7 +94,7 @@ function TextureCard() {
   const active = settings.textures === 'original';
 
   return (
-    <Card title="Aussehen der Blöcke">
+    <Section title="Aussehen der Blöcke">
       <Segmented
         label="Aussehen der Blöcke"
         className="mb-3 w-full"
@@ -118,13 +109,13 @@ function TextureCard() {
           { value: 'original', label: 'Wie im Spiel' },
         ]}
       />
-      <p className="text-sm leading-relaxed text-muted">
+      <p className="text-sm leading-5 text-muted">
         „Wie im Spiel“ zeigt Blöcke mit den Original-Texturen – in der Ebenenansicht, der Legende und in 3D. Die Texturen gehören
         Mojang und liegen deshalb nicht in dieser App. Sie werden einmalig aus Mojangs offiziellem Beispielpaket für Bedrock (
         {PACK_VERSION.replace('v1.', '')}) auf dein Gerät geladen und nur dort gespeichert. Es gelten die Bedingungen der
         Minecraft-EULA.
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="mt-2 text-sm leading-5 text-muted">
         Volle Blöcke und die wichtigen Redstone-Bauteile sind originalgetreu. Seltene Sonderformen werden vereinfacht dargestellt,
         Blöcke ohne passende Textur als farbiger Würfel.
       </p>
@@ -132,14 +123,14 @@ function TextureCard() {
         {!installed && (
           <Button variant="primary" disabled={busy || installed === null} onClick={() => void install()}>
             <Icon name="download" />
-            {busy ? 'Lade …' : 'Original-Texturen laden'}
+            {busy ? 'Lade' : 'Texturen laden'}
           </Button>
         )}
         {installed && (
           <>
             <Button disabled={busy} onClick={() => void install()}>
               <Icon name="download" />
-              {busy ? 'Lade …' : 'Für alle Baupläne nachladen'}
+              {busy ? 'Lade' : 'Für alle Baupläne nachladen'}
             </Button>
             <Button variant="ghost" disabled={busy} onClick={() => void remove()}>
               Texturen löschen
@@ -162,7 +153,7 @@ function TextureCard() {
           {message.text}
         </p>
       )}
-    </Card>
+    </Section>
   );
 }
 
@@ -219,15 +210,15 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-1">
-        <Link to="/" aria-label="Zurück zur Übersicht" className="-ml-2 grid size-11 place-items-center rounded-lg hover:bg-surface-2">
+    <div className="mx-auto flex max-w-2xl flex-col gap-10">
+      <div className="-mb-4 flex items-center gap-1">
+        <Link to="/" aria-label="Zurück zur Übersicht" className="-ml-3 grid size-11 place-items-center rounded-lg hover:bg-surface-2">
           <Icon name="back" className="size-6" />
         </Link>
-        <h1 className="text-xl font-semibold">Einstellungen</h1>
+        <h1 className="text-2xl leading-8 font-medium">Einstellungen</h1>
       </div>
 
-      <Card title="Mein Spiel">
+      <Section title="Mein Spiel">
         <p className="mb-3 text-sm text-muted">
           Damit zeigt die Übersicht zuerst die passenden Farmen und warnt, wenn eine Farm für deine Version nicht bestätigt ist.
         </p>
@@ -242,9 +233,9 @@ export function SettingsPage() {
           <VersionField edition="bedrock" />
           <VersionField edition="java" />
         </div>
-      </Card>
+      </Section>
 
-      <Card title="Darstellung">
+      <Section title="Darstellung">
         <Segmented
           label="Farbschema"
           className="w-full"
@@ -255,12 +246,12 @@ export function SettingsPage() {
             { value: 'light', label: 'Hell' },
           ]}
         />
-      </Card>
+      </Section>
 
       <TextureCard />
 
-      <Card title="Backup: Daten zwischen Handy und PC übertragen">
-        <p className="text-sm leading-relaxed text-muted">
+      <Section title="Backup für Handy und PC">
+        <p className="text-sm leading-5 text-muted">
           Favoriten, Baufortschritt, Notizen und importierte Farmen liegen nur auf diesem Gerät. Speichere ein Backup
           als Datei, schick sie dir selbst (z. B. per E-Mail oder Cloud) und lade sie auf dem anderen Gerät hier wieder ein.
         </p>
@@ -268,8 +259,8 @@ export function SettingsPage() {
           Auf diesem Gerät: <strong>{entries}</strong> {entries === 1 ? 'Farm' : 'Farmen'} mit eigenen Daten.
         </p>
         {!persistent && (
-          <p className="mt-2 flex gap-2 rounded-lg border border-warn/40 bg-warn/10 p-3 text-sm">
-            <Icon name="warn" className="mt-0.5 size-4 shrink-0 text-warn" />
+          <p className="mt-2 flex gap-3 rounded-xl bg-surface p-4 text-sm leading-5">
+            <Icon name="warn" className="size-5 shrink-0 text-warn" />
             Dieser Browser erlaubt gerade keinen dauerhaften Speicher (z. B. privater Modus). Deine Daten gehen beim Schließen verloren.
           </p>
         )}
@@ -293,7 +284,7 @@ export function SettingsPage() {
         </div>
 
         {pending && (
-          <div className="mt-3 rounded-lg border border-line bg-bg p-3">
+          <div className="mt-4 rounded-xl bg-surface p-4">
             <p className="text-sm">
               Backup vom <strong>{new Date(pending.exportedAt).toLocaleString('de-DE')}</strong> mit{' '}
               {pending.farmStates.length} Farm-Einträgen und {pending.userFarms.length} importierten Farmen. Wie soll es
@@ -320,11 +311,10 @@ export function SettingsPage() {
             {message.text}
           </p>
         )}
-      </Card>
+      </Section>
 
-      <p className="px-1 text-xs leading-relaxed text-muted">
-        Farmatlas ist ein privates Fanprojekt ohne Verbindung zu Mojang oder Microsoft. Blöcke werden mit eigenen Farben
-        und Symbolen dargestellt, nicht mit Texturen aus dem Spiel.
+      <p className="border-t border-line pt-4 text-sm leading-5 text-muted">
+        Farmatlas ist ein privates Fanprojekt ohne Verbindung zu Mojang oder Microsoft. Minecraft ist eine Marke von Mojang.
       </p>
     </div>
   );

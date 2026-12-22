@@ -1,10 +1,11 @@
 import {
-  CATEGORY_LABELS,
   DIFFICULTY_LABELS,
   SIZE_CLASS_LABELS,
+  SORT_LABELS,
+  type CatalogFilter,
   type SizeClass,
+  type SortKey,
 } from '../../lib/catalog';
-import { CATEGORIES } from '../../lib/schema';
 import { toggleInList } from '../../db/store';
 import { Button, Chip, Segmented } from '../../ui/controls';
 import { Sheet } from '../../ui/Sheet';
@@ -12,41 +13,45 @@ import { resetCatalogFilters, setCatalogState, type CatalogState } from './catal
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-5">
-      <h3 className="mb-2 text-sm font-semibold text-muted">{title}</h3>
+    <section className="mb-6 last:mb-0">
+      <h3 className="mb-2 text-sm font-medium">{title}</h3>
       {children}
     </section>
   );
 }
 
-function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
-    <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-1">
+    <label className="flex min-h-12 cursor-pointer items-center gap-3 border-t border-line first:border-t-0 has-disabled:opacity-50">
+      <span className="flex-1 text-sm">{label}</span>
       <input
         type="checkbox"
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-6 shrink-0 accent-(--accent)"
+        className="size-5 shrink-0 accent-(--accent)"
       />
-      <span className="text-sm">{label}</span>
     </label>
   );
 }
+
+const CHIP = 'bg-surface-2 hover:brightness-110';
 
 export function FilterSheet({
   open,
   onClose,
   state,
+  edition,
   resultCount,
   versionLabel,
-  editionChosen,
 }: {
   open: boolean;
   onClose: () => void;
   state: CatalogState;
+  edition: CatalogFilter['edition'];
   resultCount: number;
+  /** Leer, wenn alle Editionen gezeigt werden. */
   versionLabel: string;
-  editionChosen: boolean;
 }) {
   return (
     <Sheet
@@ -64,42 +69,50 @@ export function FilterSheet({
         </div>
       }
     >
-      <Group title="Kategorie">
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
-            <Chip
-              key={c}
-              active={state.categories.includes(c)}
-              onClick={() => setCatalogState({ categories: toggleInList(state.categories, c) })}
-            >
-              {CATEGORY_LABELS[c]}
-            </Chip>
-          ))}
+      <Group title="Edition">
+        <Segmented
+          label="Edition"
+          className="w-full"
+          value={edition}
+          onChange={(e) => setCatalogState({ edition: e })}
+          options={[
+            { value: 'bedrock', label: 'Bedrock' },
+            { value: 'java', label: 'Java' },
+            { value: 'alle', label: 'Beide' },
+          ]}
+        />
+      </Group>
+
+      <Group title="Nur zeigen">
+        <div>
+          <Toggle checked={state.blueprintOnly} onChange={(blueprintOnly) => setCatalogState({ blueprintOnly })} label="Farmen mit Bauplan" />
+          <Toggle checked={state.testedOnly} onChange={(testedOnly) => setCatalogState({ testedOnly })} label="Farmen, die im Spiel gemessen sind" />
+          <Toggle
+            checked={state.versionOnly}
+            disabled={!versionLabel}
+            onChange={(versionOnly) => setCatalogState({ versionOnly })}
+            label={versionLabel ? `Für ${versionLabel} bestätigte Farmen` : 'Für meine Version bestätigte Farmen'}
+          />
         </div>
       </Group>
 
       <Group title={`Schwierigkeit: höchstens ${DIFFICULTY_LABELS[state.maxDifficulty]}`}>
-        <div className="flex gap-2">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <Chip
-              key={n}
-              active={state.maxDifficulty === n}
-              className="flex-1 justify-center px-0"
-              aria-label={`Höchstens Schwierigkeit ${n}`}
-              onClick={() => setCatalogState({ maxDifficulty: n })}
-            >
-              {n}
-            </Chip>
-          ))}
-        </div>
+        <Segmented
+          label="Höchste Schwierigkeit"
+          className="w-full"
+          value={String(state.maxDifficulty)}
+          onChange={(n) => setCatalogState({ maxDifficulty: Number(n) })}
+          options={['1', '2', '3', '4', '5'].map((n) => ({ value: n, label: n }))}
+        />
       </Group>
 
-      <Group title="Größe (Grundfläche)">
+      <Group title="Grundfläche">
         <div className="flex flex-wrap gap-2">
           {(Object.keys(SIZE_CLASS_LABELS) as SizeClass[]).map((s) => (
             <Chip
               key={s}
               active={state.sizeClasses.includes(s)}
+              className={state.sizeClasses.includes(s) ? '' : CHIP}
               onClick={() => setCatalogState({ sizeClasses: toggleInList(state.sizeClasses, s) })}
             >
               {SIZE_CLASS_LABELS[s]}
@@ -108,7 +121,7 @@ export function FilterSheet({
         </div>
       </Group>
 
-      <Group title="AFK nötig">
+      <Group title="Musst du danebenstehen (AFK)?">
         <Segmented
           label="AFK nötig"
           className="w-full"
@@ -116,31 +129,19 @@ export function FilterSheet({
           onChange={(afk) => setCatalogState({ afk })}
           options={[
             { value: 'egal', label: 'Egal' },
-            { value: 'nicht-noetig', label: 'Ohne AFK' },
-            { value: 'noetig', label: 'Mit AFK' },
+            { value: 'nicht-noetig', label: 'Nein' },
+            { value: 'noetig', label: 'Ja' },
           ]}
         />
       </Group>
 
-      <Group title="Weitere">
-        <Toggle
-          checked={state.versionOnly}
-          onChange={(versionOnly) => setCatalogState({ versionOnly })}
-          label={
-            editionChosen
-              ? `Nur für meine Version bestätigt (${versionLabel})`
-              : 'Nur für meine Version bestätigt (Edition oben wählen)'
-          }
-        />
-        <Toggle
-          checked={state.blueprintOnly}
-          onChange={(blueprintOnly) => setCatalogState({ blueprintOnly })}
-          label="Nur Farmen mit Bauplan"
-        />
-        <Toggle
-          checked={state.favoritesOnly}
-          onChange={(favoritesOnly) => setCatalogState({ favoritesOnly })}
-          label="Nur Favoriten"
+      <Group title="Sortieren nach">
+        <Segmented
+          label="Sortierung"
+          className="w-full"
+          value={state.sort}
+          onChange={(sort) => setCatalogState({ sort })}
+          options={(Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ value: k, label: SORT_LABELS[k] }))}
         />
       </Group>
     </Sheet>

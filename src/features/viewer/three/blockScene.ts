@@ -2,7 +2,7 @@
  * Baut aus einem Bauplan eine three.js-Szene: je Blockmodell ein InstancedMesh.
  * Wird von der 3D-Vorschau, dem Bau-Modus und den kleinen Vorschaubildern genutzt.
  */
-import { Color, InstancedMesh, Matrix4, type Material, type Object3D, type Raycaster, type Scene } from 'three';
+import { Color, InstancedMesh, Matrix4, type Material, type Object3D, type Raycaster } from 'three';
 import { blockIndex, type Structure } from '../../../lib/structure';
 import { MaterialCache, type BuiltModel } from './materials';
 import type { ModelResolver, ResolvedModel } from './models';
@@ -64,7 +64,7 @@ export class BlockScene {
   }
 
   /** Setzt die Instanzen neu (z. B. nach einem Ebenenwechsel). Vorher `prepare()` aufrufen. */
-  update(scene: Scene, options: SceneOptions): void {
+  update(scene: Object3D, options: SceneOptions): void {
     this.clear(scene);
     const { size } = this.structure;
     const top = Math.min(options.maxLayer, size.y - 1);
@@ -143,7 +143,7 @@ export class BlockScene {
     return blockIndex(this.structure.size, p.x, p.y, p.z);
   }
 
-  private clear(scene: Scene): void {
+  private clear(scene: Object3D): void {
     for (const m of [...this.meshes, ...this.ghosts]) {
       scene.remove(m);
       m.dispose();
@@ -153,7 +153,7 @@ export class BlockScene {
     this.positions.clear();
   }
 
-  async dispose(scene?: Scene): Promise<void> {
+  async dispose(scene?: Object3D): Promise<void> {
     if (scene) this.clear(scene);
     for (const b of this.built.values()) b.geometry.dispose();
     this.built.clear();

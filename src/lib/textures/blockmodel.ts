@@ -179,6 +179,78 @@ function torchBox(x: number, y: number, z: number, height: number, file: string)
   return box([x, y, z], [x + 2, y + height, z + 2], { ...sidesAnd(side, T(file, { uv: [7, 6, 9, 8] })), down: undefined });
 }
 
+/** Ausschnitt eines Bildes mit w × h Pixeln in den Sechzehnteln, mit denen `uv` rechnet. */
+function region(path: string, [w, h]: [number, number], uv: [number, number, number, number], rot: FaceTex['rot'] = 0): FaceTex {
+  return { path, uv: [(uv[0] * 16) / w, (uv[1] * 16) / h, (uv[2] * 16) / w, (uv[3] * 16) / h], rot };
+}
+
+/** Eine Hälfte eines Betts, Kopfende nach Norden. Das Bild zeigt die abgewickelte Matratze (16 × 32 × 6). */
+function bedModel(color: string, head: boolean, legs: Record<Face, FaceTex>, facing: string | undefined): BlockModel {
+  const tex = (uv: [number, number, number, number], rot?: FaceTex['rot']): FaceTex =>
+    region(`textures/entity/bed/${color === 'light_gray' ? 'silver' : color}`, [64, 64], uv, rot);
+  const [v0, v1] = head ? [6, 22] : [22, 38];
+  const faces: Partial<Record<Face, FaceTex>> = {
+    up: tex([6, v0, 22, v1]),
+    down: tex([28, v0, 44, v1]),
+    west: tex([0, v0, 6, v1], 270),
+    east: tex([22, v0, 28, v1], 90),
+    [head ? 'north' : 'south']: tex(head ? [6, 0, 22, 6] : [22, 0, 38, 6], 180),
+  };
+  const z = head ? 0 : 13;
+  return model([box([0, 3, 0], [16, 9, 16], faces), box([0, 0, z], [3, 3, z + 3], legs), box([13, 0, z], [16, 3, z + 3], legs)], { rotY: fromNorth(facing) });
+}
+
+/** Eine Hälfte einer Doppeltruhe, Vorderseite nach Süden. `left` hat ihre andere Hälfte im Westen. */
+function doubleChestModel(path: string, left: boolean, facing: string | undefined): BlockModel {
+  const [x0, x1] = left ? [0, 15] : [1, 16];
+  const front = left ? 29 : 14;
+  const back = left ? 58 : 73;
+  // Deckel und Kasten: Höhe von/bis und die Zeile, in der die Seiten im Bild beginnen
+  const part = (y0: number, y1: number, top: number, sides: number): Element =>
+    box([x0, y0, 1], [x1, y1, 15], {
+      up: region(path, [128, 64], [front, top, front + 15, top + 14]),
+      down: region(path, [128, 64], [front + 30, top, front + 45, top + 14]),
+      south: region(path, [128, 64], [front, sides, front + 15, sides + y1 - y0]),
+      north: region(path, [128, 64], [back, sides, back + 15, sides + y1 - y0]),
+      [left ? 'east' : 'west']: region(path, [128, 64], [left ? 44 : 0, sides, left ? 58 : 14, sides + y1 - y0]),
+    });
+  const lock = all(region(path, [128, 64], [1, 1, 3, 5]));
+  return model([part(0, 9, 19, 34), part(9, 14, 0, 14), box([left ? 0 : 15, 7, 15], [left ? 1 : 16, 11, 16], lock)], { rotY: fromSouth(facing) });
+}
+
+type Cuboid = readonly [number, number, number, number, number, number];
+
+/**
+ * Formen aus wenigen Quadern mit den Texturen laut Paket: [x0, y0, z0, x1, y1, z1].
+ * Blöcke mit Blickrichtung sind so angegeben, wie sie nach Süden schauen.
+ */
+const SHAPES: ReadonlyArray<readonly [RegExp, ...Cuboid[]]> = [
+  [/^daylight_detector$/, [0, 0, 0, 16, 6, 16]],
+  [/^(cake|.*_cake)$/, [1, 0, 1, 15, 8, 15]],
+  [/^enchanting_table$/, [0, 0, 0, 16, 12, 16]],
+  [/^end_portal_frame$/, [0, 0, 0, 16, 13, 16]],
+  [/^stonecutter$/, [0, 0, 0, 16, 9, 16]],
+  [/^honey_block$/, [1, 0, 1, 15, 15, 15]],
+  [/^decorated_pot$/, [1, 0, 1, 15, 16, 15]],
+  [/^heavy_core$/, [4, 0, 4, 12, 8, 12]],
+  [/^conduit$/, [5, 5, 5, 11, 11, 11]],
+  [/^sea_pickle$/, [6, 0, 6, 10, 6, 10]],
+  [/^turtle_egg$/, [5, 0, 5, 9, 7, 9]],
+  [/^flower_pot$|^potted_/, [5, 0, 5, 11, 6, 11]],
+  [/(^|_)chain$/, [6.5, 0, 6.5, 9.5, 16, 9.5]],
+  [/^nether_portal$/, [0, 0, 6, 16, 16, 10]],
+  [/(^|_)(item_frame)$/, [2, 2, 0, 14, 14, 1]],
+  [/_wall_sign$/, [0, 4.5, 0, 16, 12.5, 1.5]],
+  [/_hanging_sign$/, [1, 0, 7, 15, 10, 9]],
+  [/_sign$/, [0, 8, 7.25, 16, 16, 8.75], [7.25, 0, 7.25, 8.75, 8, 8.75]],
+  [/^tripwire_hook$/, [6, 1, 0, 10, 9, 2], [7.25, 5, 2, 8.75, 6.5, 6]],
+  [/^cocoa$/, [5, 5, 1, 11, 12, 7]],
+  [/^bell$/, [5, 4, 5, 11, 12, 11], [0, 13, 7, 16, 15, 9]],
+  [/^lectern$/, [0, 0, 0, 16, 2, 16], [4, 2, 4, 12, 13, 12], [0, 13, 1, 16, 16, 15]],
+  [/^grindstone$/, [4, 4, 2, 12, 16, 14], [2, 0, 6, 4, 13, 10], [12, 0, 6, 14, 13, 10]],
+  [/^brewing_stand$/, [7, 0, 7, 9, 14, 9], [9, 0, 5, 15, 2, 11], [1, 0, 1, 7, 2, 7], [1, 0, 9, 7, 2, 15]],
+];
+
 /** Mittelpfosten plus Arme zu verbundenen Nachbarn (Zaun, Mauer, Scheibe, Gitter). */
 function connected(
   ctx: ModelContext,
@@ -308,7 +380,10 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
     return model(elements, { layer: 'cutout', rotY: fromNorth(facing) });
   }
 
-  if (id === 'chest' || id === 'trapped_chest' || id === 'ender_chest') {
+  if ((id === 'chest' || id === 'trapped_chest') && (p.type === 'left' || p.type === 'right')) {
+    return doubleChestModel(`textures/entity/chest/${id === 'chest' ? 'double_normal' : 'trapped_double'}`, p.type === 'left', facing);
+  }
+  if (id.endsWith('chest')) {
     const faces = indexFaces(ctx, name);
     if (!faces) return null;
     return model([box([1, 0, 1], [15, 14, 15], faces)], { rotY: fromSouth(facing) });
@@ -488,6 +563,87 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
   // --- Würfel mit Textur laut Paket ---
   const faces = indexFaces(ctx, name);
   if (!faces) return null;
+
+  if (id.endsWith('_bed')) return bedModel(id.slice(0, -4), p.part === 'head', faces, facing);
+
+  if (id.endsWith('_fence_gate')) {
+    const posts = [box([0, 5, 7], [2, 16, 9], faces), box([14, 5, 7], [16, 16, 9], faces)];
+    const gate =
+      p.open === 'true'
+        ? [box([0, 6, 9], [2, 15, 15], faces), box([14, 6, 9], [16, 15, 15], faces)]
+        : [box([2, 6, 7], [14, 9, 9], faces), box([2, 12, 7], [14, 15, 9], faces), box([6, 9, 7], [10, 12, 9], faces)];
+    return model([...posts, ...gate], { rotY: fromSouth(facing) });
+  }
+
+  if (id.endsWith('campfire')) {
+    const bark = T('campfire_log', { uv: [0, 0, 16, 4] });
+    const log: Record<Face, FaceTex> = { ...all(bark), north: T('campfire_log', { uv: [0, 4, 4, 8] }), south: T('campfire_log', { uv: [0, 4, 4, 8] }) };
+    const across: Record<Face, FaceTex> = { ...all(bark), east: log.north, west: log.north };
+    const turned = { ...log, up: { ...bark, rot: 90 as const }, down: { ...bark, rot: 90 as const } };
+    const elements: Element[] = [
+      box([1, 0, 0], [5, 4, 16], turned),
+      box([11, 0, 0], [15, 4, 16], turned),
+      box([0, 3, 1], [16, 7, 5], across),
+      box([0, 3, 11], [16, 7, 15], across),
+    ];
+    if (p.lit !== 'false') elements.push({ type: 'cross', from: [1, 1, 1], to: [15, 16, 15], tex: T(id) });
+    return model(elements, { layer: 'cutout' });
+  }
+
+  if (id === 'lily_pad') return model([box([0, 0.25, 0], [16, 0.25, 16], { up: faces.up, down: faces.up })], { layer: 'cutout' });
+  if (id === 'tripwire') return model([box([0, 1, 7.5], [16, 1.5, 8.5], faces)], { layer: 'cutout' });
+
+  if (id === 'vine' || id === 'glow_lichen') {
+    const plane: Record<Side | 'up' | 'down', [Vec3, Vec3]> = {
+      north: [[0, 0, 0.5], [16, 16, 0.5]],
+      south: [[0, 0, 15.5], [16, 16, 15.5]],
+      west: [[0.5, 0, 0], [0.5, 16, 16]],
+      east: [[15.5, 0, 0], [15.5, 16, 16]],
+      up: [[0, 15.5, 0], [16, 15.5, 16]],
+      down: [[0, 0.5, 0], [16, 0.5, 16]],
+    };
+    const sides = (Object.keys(plane) as Array<keyof typeof plane>).filter((s) => p[s] === 'true');
+    return model((sides.length ? sides : (['north'] as const)).map((s) => box(plane[s][0], plane[s][1], all(faces.north))), { layer: 'cutout' });
+  }
+
+  if (id === 'composter') {
+    const level = Math.min(8, Number(p.level ?? 0));
+    const inside = level > 0 ? T(level === 8 ? 'compost_ready' : 'compost') : faces.down;
+    const y = level > 0 ? Math.min(15, 1 + level * 2) : 2;
+    return model([box([0, 0, 0], [16, 16, 16], faces), box([2, y, 2], [14, y, 14], { up: inside })], { layer: 'cutout' });
+  }
+
+  if (id === 'end_rod' || id.endsWith('lightning_rod')) {
+    const m = model([box([7, 0, 7], [9, 16, 9], all({ ...faces.up, uv: [0, 0, 2, 16] }))]);
+    return !facing || facing === 'up' || facing === 'down' ? m : { ...m, rotX: 1, rotY: fromNorth(facing) };
+  }
+
+  if (id === 'crafter') {
+    // `orientation` nennt erst die Vorderseite, dann die Oberseite.
+    const [front, top] = (p.orientation ?? 'north_up').split('_');
+    const cube = model([box([0, 0, 0], [16, 16, 16], faces)], { solid: true });
+    if (front === 'up') return { ...cube, rotX: 3, rotY: fromSouth(top) };
+    if (front === 'down') return { ...cube, rotX: 1, rotY: fromNorth(top) };
+    return { ...cube, rotY: fromNorth(front) };
+  }
+
+  const shape = SHAPES.find(([pattern]) => pattern.test(id));
+  if (shape) {
+    const [, ...cuboids] = shape as [RegExp, ...Cuboid[]];
+    const elements = cuboids.map(([x0, y0, z0, x1, y1, z1]) => box([x0, y0, z0], [x1, y1, z1], faces));
+    if (id === 'stonecutter') elements.push(box([1, 9, 8], [15, 16, 8], { north: faces.north, south: faces.north }));
+    const layer = id === 'nether_portal' || id === 'honey_block' ? 'blend' : /chain|brewing|hook|pickle/.test(id) ? 'cutout' : 'opaque';
+    const m = model(elements, { layer });
+    if (id === 'nether_portal') return { ...m, rotY: p.axis === 'z' ? 1 : 0 };
+    // Rahmen am Boden oder an der Decke, liegende Ketten
+    if (facing === 'up') return { ...m, rotX: 1 };
+    if (facing === 'down') return { ...m, rotX: 3 };
+    if (p.axis === 'x') return { ...m, rotX: 1, rotY: 1 };
+    if (p.axis === 'z') return { ...m, rotX: 1 };
+    if (p.rotation) return { ...m, rotY: (Math.round(Number(p.rotation) / 4) % 4) as Quarter };
+    return { ...m, rotY: fromSouth(facing) };
+  }
+
   const layer = TRANSLUCENT.test(id) ? 'blend' : CUTOUT.test(id) ? 'cutout' : 'opaque';
   const cube = model([box([0, 0, 0], [16, 16, 16], faces)], { layer, solid: layer === 'opaque' });
 

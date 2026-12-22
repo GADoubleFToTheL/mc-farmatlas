@@ -111,13 +111,22 @@ export class ModelResolver {
     return this.resolve(paletteIndex, connKey, connections);
   }
 
-  /** Modell ohne Nachbarn – für die Legende. */
+  /** Modell ohne Nachbarn – für die Legende. Redstone leuchtet dort, dunkelrot ginge es auf dem dunklen Platz unter. */
   forPalette(paletteIndex: number): ResolvedModel | null {
-    return paletteIndex === 0 ? null : this.resolve(paletteIndex, '');
+    if (paletteIndex === 0) return null;
+    const state = this.structure.palette[paletteIndex]!;
+    if (state.id !== 'minecraft:redstone_wire' || !this.index) return this.resolve(paletteIndex, '');
+    const lit = buildModel({ ...state, props: { ...state.props, power: '15' } }, { index: this.index });
+    return lit && { key: `${paletteIndex}|legende`, paletteIndex, model: lit };
   }
 
   isSolid(x: number, y: number, z: number): boolean {
-    return this.solidByPalette[paletteIndexAt(this.structure, x, y, z)] ?? false;
+    return this.solidPalette(paletteIndexAt(this.structure, x, y, z));
+  }
+
+  /** Ist dieser Paletteneintrag ein voller, deckender Würfel? */
+  solidPalette(paletteIndex: number): boolean {
+    return this.solidByPalette[paletteIndex] ?? false;
   }
 
   /** Alle Modelle, die im Bauplan vorkommen. */
