@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "huehnerfarm-eggfur",
+  "name": "Hühnerfarm (Eggfur)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:chicken",
+    "minecraft:feather"
+  ],
+  "tags": [
+    "Huhn",
+    "Hähnchen",
+    "Federn",
+    "Eier",
+    "Essen",
+    "Eggfur"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.20",
+      "to": "26.20"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "Hühner oder Eier"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Hühner legen alle fünf bis zehn Minuten ein Ei. Ein Werfer wirft die Eier, aus jedem achten schlüpft ein Küken. Ausgewachsene Hühner werden getötet; Fleisch und Federn werden gesammelt. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Ältere Hühnerfarmen verloren in 26.20 Küken an die Lava. Der Fehler ist seit 26.40 behoben (MCPE-238865); das Video zeigt auch, wie du alte Farmen reparierst."
+  ],
+  "editionNotes": {
+    "bedrock": "Für 26.20 gebaut. Eine Bestätigung für 26.50 und neuer fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Chicken Farm 26.20+ Bedrock",
+      "author": "Eggfur",
+      "url": "https://www.youtube.com/watch?v=1bY-IQS-I1A"
+    },
+    {
+      "title": "Tutorial: Chicken farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Chicken_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

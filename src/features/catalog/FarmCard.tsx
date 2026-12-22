@@ -78,17 +78,19 @@ export function FarmCard({ summary, favorite, doneLayers }: { summary: FarmSumma
 }
 
 /** Farm ohne Bauplan: schmale Zeile mit dem wichtigsten Ertrag als Symbol. */
-export function FarmRow({ summary, favorite }: { summary: FarmSummary; favorite: boolean }) {
+export function FarmRow({ summary, favorite, note }: { summary: FarmSummary; favorite: boolean; note: string | null }) {
   const { farm } = summary;
   const { title, detail } = splitName(farm.name);
+  const names = farm.outputs.map(displayName);
+  const outputs = names.length > 3 ? `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere` : names.join(', ');
   return (
     <article className="flex items-center border-b border-line">
       <Link to={`/farm/${farm.id}`} className="group flex min-h-18 min-w-0 flex-1 items-center gap-3 py-3">
-        <ItemSlot id={farm.outputs[0] ?? '?'} />
+        <ItemSlot id={farm.icon ?? farm.outputs[0] ?? '?'} />
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] leading-5 font-medium group-hover:underline group-hover:decoration-muted group-hover:underline-offset-4">{title}</span>
           <span className="mt-0.5 block text-sm leading-5 text-muted">
-            {[detail, farm.outputs.map(displayName).join(', ')].filter(Boolean).join(' · ')}
+            {[detail, note, outputs].filter(Boolean).join(' · ')}
           </span>
         </span>
       </Link>

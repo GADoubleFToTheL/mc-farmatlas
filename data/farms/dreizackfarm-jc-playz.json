@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "dreizackfarm-jc-playz",
+  "name": "Dreizackfarm mit Ertrunkenen (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:trident",
+    "minecraft:copper_ingot",
+    "minecraft:rotten_flesh",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "Dreizack",
+    "Ertrunkener",
+    "Drowned",
+    "Trident",
+    "Kupfer",
+    "XP",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.60"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Fluss oder Ozean – welches Biom, zeigt das Tutorial.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Ertrunkene erscheinen im Dunkeln unter Wasser. Manche tragen einen Dreizack und lassen ihn beim Tod mit 8,5 % Chance fallen. Die Farm sammelt viele Ertrunkene an einer Stelle; dazu gibt es Kupferbarren, Fleisch und Erfahrung. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Zombies, die sich erst im Wasser verwandeln, lassen in Bedrock keinen Dreizack fallen. Es müssen echte Ertrunkene sein.",
+    "Zahlen aus alten Videos sind zu hoch: Früher fiel der Dreizack in 25 % der Fälle, seit 1.21.120 nur noch in 8,5 %."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Oktober 2026. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "YOU NEED TO MAKE THIS EASIEST TRIDENT FARM in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=Ei9h39k0k0g"
+    },
+    {
+      "title": "Tutorial: Drowned farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Drowned_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

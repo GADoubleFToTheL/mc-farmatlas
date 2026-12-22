@@ -4,8 +4,8 @@
  */
 import type { ImportInfo } from './localfarm';
 import { displayName } from './names';
-import { blueprintSize, type Category, type Edition, type Farm } from './schema';
-import { isInRange } from './version';
+import { blueprintSize, EDITIONS, type Category, type Edition, type Farm } from './schema';
+import { compareVersions, isInRange } from './version';
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   pflanzen: 'Pflanzen',
@@ -177,6 +177,14 @@ export function formatVersions({ from, to }: { from: string; to: string }): stri
   return from === to ? from : `${from} bis ${to}`;
 }
 
+/** Zusatz in der Liste: die Edition, wenn beide gemischt sind, sonst die nächstgelegene Version, für die die Farm belegt ist. */
+export function versionNote(farm: Farm, { edition, myVersions }: Pick<CatalogFilter, 'edition' | 'myVersions'>): string | null {
+  if (edition === 'alle') return EDITIONS.filter((e) => farm.editions[e]).map((e) => EDITION_LABELS[e]).join(' und ');
+  const range = farm.editions[edition];
+  if (!range || versionFit(farm, edition, myVersions[edition]) === 'passt') return null;
+  return `für ${compareVersions(myVersions[edition], range.from) < 0 ? range.from : range.to}`;
+}
+
 /** „Bambusfarm (Beobachter + Kolben)“ → Name und Bauart getrennt, damit Listen ruhig bleiben. */
 export function splitName(name: string): { title: string; detail: string | null } {
   const m = /^(.+?)\s*\(([^()]+)\)$/.exec(name);
@@ -204,7 +212,7 @@ export type GroupKey = 'im-bau' | 'bauplan' | 'anleitung' | 'andere-version';
 /**
  * Teilt die Übersicht so auf, wie man sucht: Angefangenes zuerst, dann was sich hier
  * nachbauen lässt, dann reine Anleitungen und zuletzt, was für die eigene Version nicht
- * bestätigt ist. Die Reihenfolge innerhalb der Gruppen bleibt.
+ * bestätigt ist – dort steht die neueste belegte Version vorn. Sonst bleibt die Reihenfolge.
  */
 export function groupFarms(
   list: readonly FarmSummary[],
@@ -220,6 +228,8 @@ export function groupFarms(
     else if (!fits) groups['andere-version'].push(s);
     else groups[s.hasBlueprint ? 'bauplan' : 'anleitung'].push(s);
   }
+  const { edition } = filter;
+  if (edition !== 'alle') groups['andere-version'].sort((a, b) => compareVersions(b.farm.editions[edition]!.to, a.farm.editions[edition]!.to));
   return (Object.keys(groups) as GroupKey[]).map((key) => ({ key, farms: groups[key] })).filter((g) => g.farms.length > 0);
 }
 

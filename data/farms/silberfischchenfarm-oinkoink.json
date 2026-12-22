@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "silberfischchenfarm-oinkoink",
+  "name": "XP-Farm mit Silberfischchen (OinkOink)",
+  "category": "mobs-xp",
+  "outputs": [
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "XP",
+    "Erfahrung",
+    "Silverfish",
+    "Dreizack",
+    "Verseuchung",
+    "OinkOink"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.40",
+      "to": "26.40"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Mobs mit dem Effekt „Befallen“ setzen bei jedem Treffer mit 10 % Chance ein bis zwei Silberfischchen frei. Dreizacke treffen die Mobs immer wieder. Weil du sie geworfen hast, zählen die Kills für dich und geben Erfahrung. Laut Beschreibung reicht das in etwa 15 Sekunden für Level 30; ein Nachbauer hat rund 40 Sekunden gestoppt. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Laut einem Nachbauer brauchst du drei Dreizacke, einen Trank der Verseuchung und Rüstungsständer.",
+    "Ältere XP-Farmen mit Pfeilen des Schadens laufen seit Bedrock 26.40 nicht mehr (MCPE-240473). Halte dich an dieses neuere Video."
+  ],
+  "editionNotes": {
+    "bedrock": "Kurz nach 26.40 erschienen; ein Zuschauer bestätigt den Nachbau. Seit Bedrock 26.40 treffen geschobene Dreizacke nicht mehr jedes Mal (MCPE-241350). Rechne mit weniger Ertrag als im Video."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "BEST NEW XP FARM Minecraft Bedrock 26.40!",
+      "author": "OinkOink",
+      "url": "https://www.youtube.com/watch?v=zyOzq4fc0no"
+    },
+    {
+      "title": "Tutorial: Silverfish farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Silverfish_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

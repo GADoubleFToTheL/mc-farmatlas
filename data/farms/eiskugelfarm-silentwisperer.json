@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "eiskugelfarm-silentwisperer",
+  "name": "Eiskugel-Farm mit Erfrorenen (silentwisperer)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:ice_ball",
+    "minecraft:rotten_flesh",
+    "minecraft:bone",
+    "minecraft:arrow"
+  ],
+  "tags": [
+    "Eiskugel",
+    "Erfrorener",
+    "Frostbite",
+    "Ice Ball",
+    "Deep Freeze",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.70",
+      "to": "26.70"
+    },
+    "java": {
+      "from": "26.4",
+      "to": "26.4"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Kaltes Biom – welches, zeigt das Tutorial.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Erfrorene sind eine Zombie-Art. Sie erscheinen nachts in kalten Biomen und in Eishöhlen; auch ein Zombie, der 22 Sekunden in Pulverschnee steckt, wird zu einem Erfrorenen. Die Farm lässt sie erscheinen, tötet sie und sammelt Eiskugeln, Fleisch, Knochen und Pfeile. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Vor Bedrock 26.70 und Java 26.4 gibt es diesen Mob nicht.",
+    "Umgebung sichern: Können Monster woanders erscheinen, bleibt die Farm leer."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video stammt aus den Tagen nach 26.70. Berichte von Nachbauern gibt es noch nicht."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecraft: Easy FROSTBITE & ICE BALL FARM Tutorial! Bedrock & Java!",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=xuHom4z2XGM"
+    },
+    {
+      "title": "Frostbite (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Frostbite",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

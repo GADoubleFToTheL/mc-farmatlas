@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "wollfarm-silentwisperer",
+  "name": "Wollfarm, sehr schnell (silentwisperer)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:white_wool"
+  ],
+  "tags": [
+    "Wolle",
+    "Schaf",
+    "Betten",
+    "Wool",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.50",
+      "to": "26.62"
+    }
+  },
+  "difficulty": 4,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:white_wool",
+        "perHour": 432000
+      }
+    ],
+    "source": 0,
+    "note": "Der Titel nennt 7.200 pro Minute."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "Schafe"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Werfer mit Schere schert Schafe automatisch. Normalerweise wächst die Wolle erst nach, wenn das Schaf Gras frisst. Diese Farm kommt laut Titel ohne Wartezeit aus und schafft 7.200 Items pro Minute; ein Spieler auf Reddit bestätigt die hohe Menge. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Diese Menge füllt Truhen in Minuten. Schalte die Farm aus, wenn du genug hast.",
+    "So viele Items auf einmal bringen schwächere Geräte zum Ruckeln."
+  ],
+  "editionNotes": {
+    "bedrock": "Ein Kommentar vom 11. November 2026 bestätigt, dass die Farm läuft. Für 26.70 und neuer fehlt eine Bestätigung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "INSTANT WOOL FARM Tutorial! 7,200 Items/MINUTE! Minecraft Bedrock (MCPE Xbox PS5 PC)",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=KxQqc8IOfzE"
+    },
+    {
+      "title": "Tutorial: Wool farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Wool_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

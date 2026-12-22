@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "endermanfarm-reytgood",
-  "name": "Endermanfarm (ReytGood, Bedrock & Java)",
+  "name": "Endermanfarm (ReytGood)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:ender_pearl",

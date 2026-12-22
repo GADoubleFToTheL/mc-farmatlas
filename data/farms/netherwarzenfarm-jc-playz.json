@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "netherwarzenfarm-jc-playz",
+  "name": "Netherwarzenfarm, halbautomatisch (JC Playz)",
+  "category": "pflanzen",
+  "outputs": [
+    "minecraft:nether_wart"
+  ],
+  "tags": [
+    "Netherwarze",
+    "Tränke",
+    "Brauen",
+    "Nether Wart",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.0",
+      "to": "26.0"
+    },
+    "java": {
+      "from": "1.21.11",
+      "to": "1.21.11"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Netherwarzen wachsen nur auf Seelensand, dafür bei jedem Licht und in jeder Dimension. Das Ernten und Einsammeln nimmt dir die Farm ab, neu pflanzen musst du von Hand. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Zu früh geerntet, gibt es nur eine Warze je Pflanze. Warte, bis alle ausgewachsen sind.",
+    "Knochenmehl wirkt bei Netherwarzen nicht."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Februar 2026. In den Änderungslisten bis 26.71 steht nichts, was die Farm stört; eine Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEVER RUN OUT OF NETHER WART AGAIN! (Nether wart farm tutorial for Minecraft Bedrock and Java 26.1+)",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=CRWxAIUp5ko"
+    },
+    {
+      "title": "Tutorial: Nether wart farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Nether_wart_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

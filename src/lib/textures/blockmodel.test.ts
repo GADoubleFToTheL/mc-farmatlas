@@ -191,6 +191,12 @@ describe('buildModel – Formen', () => {
     expect(sideOf(m('minecraft:rail[shape=north_east]'), 'rail_turned')).toContain('up');
   });
 
+  it('Köpfe zeigen ihr Gesicht in Blickrichtung', () => {
+    const head = m('minecraft:wither_skeleton_wall_skull[facing=west]');
+    expect(head.elements[0]).toMatchObject({ from: [4, 4, 0], to: [12, 12, 8], faces: { south: { path: 'textures/entity/skulls/wither_skeleton', uv: [2, 4, 4, 8] } } });
+    expect(rotatedFace('south', head.rotX, head.rotY)).toBe('west');
+  });
+
   it('gibt null zurück, wenn das Paket den Block nicht kennt', () => {
     expect(buildModel(parseBlockState('minecraft:gibt_es_nicht'), { index })).toBeNull();
   });

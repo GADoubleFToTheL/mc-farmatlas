@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "goldfarm-bedrock-pixelated-purgatory",
-  "name": "Gold- und XP-Farm, kompakt (Pixelated Purgatory, Bedrock)",
+  "name": "Gold- und XP-Farm, kompakt (Pixelated Purgatory)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gold_nugget",

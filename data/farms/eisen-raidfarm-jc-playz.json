@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "eisen-raidfarm-jc-playz",
+  "name": "Eisen- und Raidfarm in einem (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:iron_ingot",
+    "minecraft:emerald",
+    "minecraft:totem_of_undying",
+    "minecraft:enchanted_book"
+  ],
+  "tags": [
+    "Eisen",
+    "Golem",
+    "Überfall",
+    "Raid",
+    "Smaragde",
+    "Totem",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.62"
+    }
+  },
+  "difficulty": 5,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Weit weg von anderen Dörfern, Betten und Glocken, damit ein eigenes Dorf entsteht.",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "Dorfbewohner – wie viele, zeigt das Tutorial"
+    ],
+    "simulationDistance": "Der Dorfmittelpunkt muss innerhalb der Simulationsdistanz liegen.",
+    "chunkAligned": false
+  },
+  "principle": "Ein Dorf auf engem Raum erledigt zwei Aufgaben: Es lässt Eisengolems erscheinen, und es löst Überfälle aus, wenn du es mit dem Effekt „Drohendes Unheil“ betrittst. Golems und Angreifer sterben in der Anlage, die Beute landet in Truhen. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Den Überfall löst du mit einer Ominösen Flasche aus; dafür brauchst du laufend Nachschub.",
+    "Stirbt der letzte Dorfbewohner, endet der Überfall.",
+    "Seit Bedrock 26.40 melden Spieler, dass Eisengolems unzuverlässig erscheinen (MCPE-241473)."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026, also aus der Zeit von 26.62. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "SIMPLE IRON AND RAID FARM TUTORIAL in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=4zTo26jx9Wc"
+    },
+    {
+      "title": "Tutorial: Iron golem farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Iron_golem_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Tutorial: Raid farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Raid_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "hexenfarm-jc-playz",
+  "name": "Hexenfarm, automatisch (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:redstone",
+    "minecraft:gunpowder",
+    "minecraft:glowstone_dust",
+    "minecraft:glass_bottle",
+    "minecraft:sugar",
+    "minecraft:spider_eye",
+    "minecraft:stick"
+  ],
+  "tags": [
+    "Hexe",
+    "Witch",
+    "Redstone",
+    "Schwarzpulver",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.62"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Sumpf mit Hexenhütte – ob das Tutorial eine braucht, zeigt das Video.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "An einer Hexenhütte erscheinen immer wieder neue Hexen. Die Farm bringt sie zu einer Tötungsstelle und sammelt Redstone-Staub, Schwarzpulver, Leuchtstein-Staub und weitere Beute. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Umgebung sichern: Können Monster woanders erscheinen, bleibt die Farm leer.",
+    "Hexen halten viel aus: Sie sterben erst nach 30 Blöcken Fall, andere Monster schon nach etwa 24."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026, also aus der Zeit von 26.62. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "YOU NEED TO MAKE THIS EASIEST AUTOMATIC WITCH FARM in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=pXCYnyQgwCs"
+    },
+    {
+      "title": "Tutorial: Witch farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Witch_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

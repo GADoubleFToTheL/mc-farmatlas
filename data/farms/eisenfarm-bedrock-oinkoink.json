@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "eisenfarm-bedrock-oinkoink",
-  "name": "Eisenfarm, einfach (OinkOink, Bedrock)",
+  "name": "Eisenfarm, einfach (OinkOink)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:iron_ingot",

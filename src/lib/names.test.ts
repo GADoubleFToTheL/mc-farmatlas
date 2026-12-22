@@ -11,15 +11,17 @@ describe('displayName', () => {
   });
 
   it('bildet Holznamen', () => {
-    expect(displayName('minecraft:spruce_stairs')).toBe('Fichtenholztreppe');
-    expect(displayName('minecraft:spruce_slab')).toBe('Fichtenholzstufe');
-    expect(displayName('minecraft:dark_oak_fence_gate')).toBe('Schwarzeichenholzzauntor');
+    expect(displayName('minecraft:spruce_stairs')).toBe('Fichtentreppe');
+    expect(displayName('minecraft:spruce_slab')).toBe('Fichtenstufe');
+    expect(displayName('minecraft:dark_oak_fence_gate')).toBe('Schwarzeichenzauntor');
     expect(displayName('minecraft:birch_log')).toBe('Birkenstamm');
     expect(displayName('minecraft:spruce_leaves')).toBe('Fichtennadeln');
     expect(displayName('minecraft:jungle_trapdoor')).toBe('Tropenholzfalltür');
     expect(displayName('minecraft:crimson_planks')).toBe('Karmesinbretter');
-    expect(displayName('minecraft:acacia_wall_sign')).toBe('Akazienholzschild');
+    expect(displayName('minecraft:acacia_wall_sign')).toBe('Akazienschild');
     expect(displayName('minecraft:birch_sapling')).toBe('Birkensetzling');
+    expect(displayName('minecraft:stripped_oak_log')).toBe('Abgezogener Eichenstamm');
+    expect(displayName('minecraft:stripped_oak_wood')).toBe('Abgezogenes Eichenholz');
   });
 
   it('bildet Farbnamen mit passender Endung', () => {
@@ -29,7 +31,7 @@ describe('displayName', () => {
     expect(displayName('minecraft:pink_concrete')).toBe('Rosa Beton');
     expect(displayName('minecraft:magenta_bed')).toBe('Magenta Bett');
     expect(displayName('minecraft:cyan_terracotta')).toBe('Türkise Keramik');
-    expect(displayName('minecraft:black_shulker_box')).toBe('Schwarze Shulkerkiste');
+    expect(displayName('minecraft:black_shulker_box')).toBe('Schwarze Shulker-Kiste');
   });
 
   it('bildet Steinnamen', () => {

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "id": "sproedes-eis-farm-silentwisperer",
+  "name": "Farm für Sprödes Eis (silentwisperer)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:brittle_ice"
+  ],
+  "tags": [
+    "Sprödes Eis",
+    "Brittle Ice",
+    "Eis",
+    "Deep Freeze",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.70",
+      "to": "26.70"
+    },
+    "java": {
+      "from": "26.4",
+      "to": "26.4"
+    }
+  },
+  "difficulty": 2,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:brittle_ice",
+        "perHour": 31700
+      }
+    ],
+    "source": 0,
+    "note": "Angabe aus der Videobeschreibung; der Titel rundet auf 32.000."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du baust das Eis selbst mit Behutsamkeit ab."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Berührt Wasser seitlich blaues Eis, wird es zu Sprödem Eis. Baust du es ab, fließt neues Wasser nach und gefriert wieder. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Vor Bedrock 26.70 und Java 26.4 gibt es diesen Block nicht.",
+    "Du brauchst ein Werkzeug mit Behutsamkeit, sonst bekommst du nichts.",
+    "Nicht auf das Eis stellen: Es bricht unter dir."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video stammt aus den Tagen nach 26.70. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecrafts EASIEST Brittle Ice Farm Tutorial! 32,000/Hour! (Minecraft Bedrock & Java)",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=qRs6AFDAVJE"
+    },
+    {
+      "title": "Brittle Ice (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Brittle_Ice",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -7,7 +7,8 @@ import { decodeTga } from '../../lib/textures/tga';
 import type { Tint } from '../../lib/textures/blockmodel';
 import { PACK_BASE, PACK_FILES, PACK_VERSION, PackIndex, parseLooseJson } from '../../lib/textures/pack';
 
-const CACHE_NAME = `farmatlas-texturen-${PACK_VERSION}`;
+const CACHE_PREFIX = 'farmatlas-texturen-';
+const CACHE_NAME = CACHE_PREFIX + PACK_VERSION;
 /** Fertige Farmbilder (siehe viewer/three/pictures.ts); enthalten die Texturen und werden mit ihnen gelöscht. */
 export const PICTURE_CACHE = 'farmatlas-bilder-1';
 /** Merkt sich, welche Texturen als .tga vorliegen oder fehlen – spart wiederholte Fehlversuche. */
@@ -66,7 +67,12 @@ export function loadPackIndex(): Promise<PackIndex | null> {
       return null;
     }
     try {
-      return new PackIndex(parseLooseJson(await blocks.text()), parseLooseJson(await terrain.text()));
+      const index = new PackIndex(parseLooseJson(await blocks.text()), parseLooseJson(await terrain.text()));
+      // Texturen einer früheren Paketversion liest niemand mehr.
+      for (const name of 'caches' in globalThis ? await caches.keys() : []) {
+        if (name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME) await caches.delete(name);
+      }
+      return index;
     } catch {
       indexPromise = null;
       return null;

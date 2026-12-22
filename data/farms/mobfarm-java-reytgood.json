@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "mobfarm-java-reytgood",
-  "name": "Mob- und XP-Farm (ReytGood, Java)",
+  "name": "Mob- und XP-Farm (ReytGood)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gunpowder",

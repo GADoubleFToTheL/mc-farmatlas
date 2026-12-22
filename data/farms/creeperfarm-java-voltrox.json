@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "creeperfarm-java-voltrox",
-  "name": "Creeperfarm (Voltrox, Java)",
+  "name": "Creeperfarm (Voltrox)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gunpowder"

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "knochenmehlfarm-jc-playz",
+  "name": "Knochenmehlfarm (JC Playz)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:bone_meal"
+  ],
+  "tags": [
+    "Knochenmehl",
+    "Dünger",
+    "Moos",
+    "Kompostierer",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.52"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Pflanzenreste wandern in einen Kompostierer; ist er voll, gibt er Knochenmehl aus. Kolben im Redstone-Takt liefern laufend Nachschub. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "In Bedrock 26.60 bis 26.70 bleibt der Kompostierer hängen und gibt kein Knochenmehl aus (MCPE-243912). Das betrifft auch 26.62. Behoben ist es erst in 26.71.",
+    "Tipp aus den Kommentaren: Steuere die unteren Kolben über einen Repeater mit zwei Ticks an."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Oktober 2026. Wegen des Kompostierer-Fehlers läuft die Farm in 26.60 bis 26.70 nicht zuverlässig, ab 26.71 sollte sie wieder gehen."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "YOU NEED TO MAKE THIS EASIEST BONE MEAL FARM in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=CFU0yHngzr0"
+    },
+    {
+      "title": "Tutorial: Bone meal farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Bone_meal_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

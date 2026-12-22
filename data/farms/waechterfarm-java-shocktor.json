@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "waechterfarm-java-shocktor",
-  "name": "Wächterfarm, einfach (Shocktor, Java)",
+  "name": "Wächterfarm, einfach (Shocktor)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:prismarine_shard",

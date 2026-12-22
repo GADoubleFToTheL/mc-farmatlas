@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "waechterfarm-bedrock-jc-playz",
-  "name": "Wächterfarm, automatisch (JC Playz, Bedrock)",
+  "name": "Wächterfarm, automatisch (JC Playz)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:prismarine_shard",

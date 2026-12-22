@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "item-sortierer-blazedmc",
+  "name": "Item-Sortierer, einfach (BlazedMC)",
+  "category": "lager-sortierung",
+  "outputs": [],
+  "icon": "minecraft:hopper",
+  "tags": [
+    "Sortieren",
+    "Lager",
+    "Truhen",
+    "Trichter",
+    "Sorter",
+    "BlazedMC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.63"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Trichter mit Filter-Items lässt nur eine Itemsorte durch. Ein Komparator misst seinen Füllstand und gibt den Weg in die richtige Truhe frei. Viele solche Module nebeneinander sortieren jede Sorte in ihre eigene Truhe. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Im Filtertrichter müssen genau die Mengen aus dem Tutorial liegen, sonst läuft er über oder leer.",
+    "Doppeltruhen werden in Bedrock nach einer Reise in den Nether manchmal halb unsichtbar (MCPE-242886). Die Items sind noch da.",
+    "Laut einer unbestätigten Meldung werden Doppeltruhen in 26.70 kurz falsch gelesen, was Filter leeren kann (MCPE-245033)."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026. Der Kanal hat die Versionsnummer im Titel später auf 26.7 erhöht."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "EASIEST AUTO SORTER Minecraft Java & Bedrock 26.7+",
+      "author": "BlazedMC",
+      "url": "https://www.youtube.com/watch?v=H1ePDPSLCug"
+    },
+    {
+      "title": "Tutorial: Hopper (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Hopper",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

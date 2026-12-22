@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "spawnerfarm-jc-playz",
+  "name": "Spawner-XP-Farm für Skelette und Zombies (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:bone",
+    "minecraft:arrow",
+    "minecraft:rotten_flesh",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "XP",
+    "Spawner",
+    "Skelett",
+    "Zombie",
+    "Knochen",
+    "Dungeon",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.21.0",
+      "to": "1.21.0"
+    },
+    "java": {
+      "from": "1.21",
+      "to": "1.21"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Monsterspawner mit Skeletten oder Zombies (Verlies)",
+    "afk": {
+      "required": true,
+      "distance": "Höchstens 16 Blöcke vom Spawner entfernt, sonst ruht er.",
+      "note": "Du erledigst die Monster für die Erfahrung selbst."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Monsterspawner bringt im Dunkeln laufend neue Monster hervor, solange du in der Nähe bist. Wasser treibt sie in einen Schacht. Nach dem Fall haben sie so wenig Leben, dass ein Schlag reicht. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Den Spawner nicht abbauen, er lässt sich nicht mitnehmen.",
+    "Halte dich genau an die Fallhöhe: Ist sie zu groß, sterben die Monster und du bekommst keine Erfahrung."
+  ],
+  "editionNotes": {
+    "bedrock": "Älteres Video; die Angabe 26.1+ im Titel wurde nachgetragen. An normalen Spawnern hat sich bis 26.71 laut Änderungslisten nichts geändert, das diese Farm stört."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "THE ONLY SKELETON/ZOMBIE XP FARM YOU WILL EVER NEED in Minecraft Bedrock and Java 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=LopebZpgnck"
+    },
+    {
+      "title": "Tutorial: Monster spawner traps (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Monster_spawner_traps",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

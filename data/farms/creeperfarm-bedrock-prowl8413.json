@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "creeperfarm-bedrock-prowl8413",
-  "name": "Creeperfarm (Prowl8413, Bedrock)",
+  "name": "Creeperfarm (Prowl8413)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gunpowder"

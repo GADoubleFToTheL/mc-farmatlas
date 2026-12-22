@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "phantomfarm-jc-playz",
+  "name": "Phantomfarm für Phantomhaut (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:phantom_membrane"
+  ],
+  "tags": [
+    "Phantom",
+    "Elytren",
+    "Reparieren",
+    "Phantom Membrane",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.30"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Freier Himmel über deinem Warteplatz",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Schläfst du drei Tage lang nicht, kreisen nachts Phantome über dir und greifen an. Die Farm lockt sie zu deinem Platz und tötet sie dort. Mit der Phantomhaut reparierst du Elytren. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Nicht schlafen: Jede Nacht im Bett setzt den Zähler zurück.",
+    "Phantome erscheinen nur nachts unter freiem Himmel."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Juni 2026. Für neuere Versionen gibt es weder Bestätigung noch Fehlermeldung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEVER BREAK YOUR ELYTRA AGAIN! (Easy phantom farm tutorial for Minecraft Bedrock 26.1+)",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=ecf7mGvQHH8"
+    },
+    {
+      "title": "Tutorial: Phantom farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Phantom_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -218,6 +218,15 @@ function doubleChestModel(path: string, left: boolean, facing: string | undefine
   return model([part(0, 9, 19, 34), part(9, 14, 0, 14), box([left ? 0 : 15, 7, 15], [left ? 1 : 16, 11, 16], lock)], { rotY: fromSouth(facing) });
 }
 
+/** Schädel und Köpfe: ein halber Würfel mit dem Gesicht nach Süden, Bild abgewickelt wie bei Mobs. */
+function skullModel(kind: string, state: BlockState): BlockModel {
+  const wall = state.id.includes('_wall_');
+  const tex = (u: number, v: number): FaceTex => region(`textures/entity/skulls/${kind}`, [64, 32], [u, v, u + 8, v + 8]);
+  const [y, z] = wall ? [4, 0] : [0, 4];
+  const faces = { up: tex(8, 0), down: tex(16, 0), south: tex(8, 8), north: tex(24, 8), west: tex(0, 8), east: tex(16, 8) };
+  return model([box([4, y, z], [12, y + 8, z + 8], faces)], { rotY: fromSouth(state.props.facing) });
+}
+
 type Cuboid = readonly [number, number, number, number, number, number];
 
 /**
@@ -383,6 +392,9 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
   if ((id === 'chest' || id === 'trapped_chest') && (p.type === 'left' || p.type === 'right')) {
     return doubleChestModel(`textures/entity/chest/${id === 'chest' ? 'double_normal' : 'trapped_double'}`, p.type === 'left', facing);
   }
+  const skull = /^(wither_skeleton|skeleton|zombie|creeper)_(?:wall_)?(?:skull|head)$/.exec(id);
+  if (skull) return skullModel(skull[1]!, state);
+
   if (id.endsWith('chest')) {
     const faces = indexFaces(ctx, name);
     if (!faces) return null;

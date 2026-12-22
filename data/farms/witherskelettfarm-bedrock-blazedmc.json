@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "witherskelettfarm-bedrock-blazedmc",
-  "name": "Witherskelett-Farm (BlazedMC, Bedrock)",
+  "name": "Witherskelett-Farm (BlazedMC)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:wither_skeleton_skull",

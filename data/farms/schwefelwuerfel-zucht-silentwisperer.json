@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "schwefelwuerfel-zucht-silentwisperer",
+  "name": "Schwefelwürfel-Zucht (silentwisperer)",
+  "category": "sonstiges",
+  "outputs": [
+    "minecraft:sulfur_cube_bucket"
+  ],
+  "tags": [
+    "Schwefelwürfel",
+    "Sulfur Cube",
+    "Zucht",
+    "Chaos Cubed",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.30",
+      "to": "26.30"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": null
+    },
+    "mobs": [
+      "1 großer Schwefelwürfel (aus einer Schwefelhöhle, im Eimer transportierbar)"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Stirbt ein großer Schwefelwürfel, bleiben zwei kleine übrig. Kleine wachsen wieder zu großen heran; mit Schleimbällen gefüttert geht das schneller. So werden es immer mehr. Große Würfel fängst du mit einem leeren Eimer ein. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Stirbt ein kleiner Würfel, teilt er sich nicht und lässt nichts fallen.",
+    "Kleine Würfel lassen sich nicht mit dem Eimer einfangen."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Juni 2026. In 26.40 hat sich das Verhalten der Würfel geändert; laut einer Meldung aus 26.52 vermehren sie sich weiterhin stark."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Easy SULFUR CUBE FARM Tutorial! Sulfur Cube Breeder! Minecraft Bedrock Edition",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=vZnTdz7LV0k"
+    },
+    {
+      "title": "Sulfur Cube (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Sulfur_Cube",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

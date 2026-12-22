@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "honigfarm-wingsofend",
+  "name": "Honigfarm, klein (WingsOfEnd)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:honey_bottle"
+  ],
+  "tags": [
+    "Honig",
+    "Bienen",
+    "Honigblock",
+    "Bienenstock",
+    "WingsOfEnd"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.62"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "Bienen für 5 Bienenstöcke"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Bienen sammeln Nektar und füllen damit den Bienenstock. Ist er voll, füllt ein Werfer den Honig in Glasflaschen. Die Farm hat fünf Bienenstöcke, fünf Werfer und fünf Blöcke Blühendes Azaleenlaub als Blüten; eine Trichterlore sammelt die Honigflaschen ein. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Die Glasflaschen gehen mit der Zeit aus: In jeden Werfer passen neun Stapel.",
+    "Bienen fliegen nur bei Tag und bei trockenem Wetter aus."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026 und nennt 26.62. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEW EASIEST HONEY FARM Minecraft Bedrock 26.62+",
+      "author": "WingsOfEnd",
+      "url": "https://www.youtube.com/watch?v=I3X1ltZfMAg"
+    },
+    {
+      "title": "Tutorial: Honey farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Honey_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

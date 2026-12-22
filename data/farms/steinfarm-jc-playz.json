@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "steinfarm-jc-playz",
+  "name": "Steinfarm, automatisch (JC Playz)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:stone",
+    "minecraft:cobblestone"
+  ],
+  "tags": [
+    "Stein",
+    "Bruchstein",
+    "Cobblestone",
+    "Generator",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.52"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Wo Lava und Wasser aufeinandertreffen, entsteht Stein oder Bruchstein. Die Farm schiebt jeden neuen Block sofort weg, sodass der nächste entstehen kann. Mit Behutsamkeit abgebaut bleibt es Stein, sonst wird es Bruchstein. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Setze zuerst das Wasser und dann die Lava, sonst entsteht an der falschen Stelle Obsidian."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Oktober 2026. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "YOU NEED TO MAKE THIS EASIEST AUTOMATIC STONE FARM in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=aa0SXlWIXM4"
+    },
+    {
+      "title": "Tutorial: Cobblestone farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Cobblestone_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -316,6 +316,8 @@ function farmObject(minSources: 0 | 1) {
     category: z.enum(CATEGORIES),
     /** Item-IDs; für Erfahrung "farmatlas:xp". Leer bei Lager/Sortierung erlaubt. */
     outputs: z.array(itemId),
+    /** Symbol in der Übersicht, wenn die Farm nichts herstellt (Lager, Zucht, Werkstatt). */
+    icon: itemId.optional(),
     /** Zusätzliche Suchbegriffe. */
     tags: z.array(text).optional(),
     editions,

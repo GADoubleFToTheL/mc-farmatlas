@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "goldfarm-java-kmond",
-  "name": "Gold- und XP-Farm (Kmond, Java)",
+  "name": "Gold- und XP-Farm (Kmond)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gold_nugget",

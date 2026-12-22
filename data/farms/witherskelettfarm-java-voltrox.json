@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "witherskelettfarm-java-voltrox",
-  "name": "Witherskelett-Farm (Voltrox, Java)",
+  "name": "Witherskelett-Farm (Voltrox)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:wither_skeleton_skull",

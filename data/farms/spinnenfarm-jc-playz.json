@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "spinnenfarm-jc-playz",
+  "name": "Spinnen- und Höhlenspinnen-Farm (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:string",
+    "minecraft:spider_eye",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "Spinne",
+    "Höhlenspinne",
+    "Faden",
+    "XP",
+    "Spawner",
+    "Mine",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.21.120",
+      "to": "1.21.120"
+    },
+    "java": {
+      "from": "1.21.10",
+      "to": "1.21.10"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Spinnen-Spawner im Verlies oder Höhlenspinnen-Spawner in einer Mine",
+    "afk": {
+      "required": true,
+      "distance": "Höchstens 16 Blöcke vom Spawner entfernt, sonst ruht er.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Spawner bringt laufend Spinnen hervor, solange du in der Nähe bist. Die Farm treibt sie zusammen, damit du sie an einer Stelle erledigst. Es gibt Fäden, Spinnenaugen und Erfahrung. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Höhlenspinnen vergiften dich. Halte Milch bereit.",
+    "Spinnen klettern an Wänden hoch und passen durch niedrige Gänge. Baue den Kanal genau wie im Video."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2025; die Angabe 26.1+ im Titel wurde nachgetragen. Eine Bestätigung für aktuelle Versionen fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "OP SIMPLE 26.1+ SPIDER/CAVE SPIDER XP FARM TUTORIAL for Minecraft Bedrock and Java",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=fb5wwuagJew"
+    },
+    {
+      "title": "Tutorial: Cave spider farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Cave_spider_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

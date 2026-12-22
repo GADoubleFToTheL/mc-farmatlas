@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "endermanfarm-hex-gaming",
+  "name": "Endermanfarm, vollautomatisch (Hex Gaming)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:ender_pearl",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "XP",
+    "Enderperle",
+    "Enderman",
+    "Dreizack",
+    "Hex Gaming"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.50",
+      "to": "26.50"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "end"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Im Ende, weit weg von der Hauptinsel über dem Nichts",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Seit Bedrock 26.50 treffen Dreizacke auch Endermen (MCPE-117298). Diese Farm nutzt das: Ein Dreizack-Killer erledigt die Endermen, du musst nicht selbst zuschlagen. Enderperlen und Erfahrung laufen nebenbei auf. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Vor Bedrock 26.50 funktioniert die Farm nicht.",
+    "Endermen teleportieren sich auf jede freie Fläche in der Nähe. Sichere Wege und Brücken.",
+    "Seit Bedrock 26.40 treffen geschobene Dreizacke nicht mehr jedes Mal (MCPE-241350). Rechne mit weniger Ertrag als im Video."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom September 2026. Der Kanal hat die Versionsnummer im Titel später auf 26.7 erhöht, ein neuer Test ist nicht belegt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "New BEST ENDERMEN XP Farm in Minecraft Bedrock 26.7+ !",
+      "author": "Hex Gaming",
+      "url": "https://www.youtube.com/watch?v=5fvY-J42drw"
+    },
+    {
+      "title": "Tutorial: Enderman farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Enderman_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

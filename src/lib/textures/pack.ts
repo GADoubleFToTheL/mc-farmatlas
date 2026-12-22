@@ -7,7 +7,7 @@
  */
 
 /** Fester Stand des Pakets, damit sich die App nicht unbemerkt verändert. */
-export const PACK_VERSION = 'v1.26.60.5';
+export const PACK_VERSION = 'v1.26.70.3';
 export const PACK_BASE = `https://raw.githubusercontent.com/Mojang/bedrock-samples/${PACK_VERSION}/resource_pack/`;
 export const PACK_FILES = { blocks: 'blocks.json', terrain: 'textures/terrain_texture.json' } as const;
 
@@ -48,6 +48,7 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 const BLOCK_KEY_ALIASES: Record<string, string> = {
   grass_block: 'grass',
   sea_lantern: 'seaLantern',
+  snow_block: 'snow',
   spawner: 'mob_spawner',
   trip_wire: 'tripWire',
   tripwire: 'tripWire',

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useCatalog } from '../../data/farms';
 import { useAllFarmStates, useFavorites, useSettings } from '../../db/store';
@@ -9,7 +9,9 @@ import {
   groupFarms,
   matchesFilter,
   sortFarms,
+  versionNote,
   type CatalogFilter,
+  type FarmSummary,
   type GroupKey,
 } from '../../lib/catalog';
 import { CATEGORIES } from '../../lib/schema';
@@ -20,6 +22,9 @@ import { TexturePrompt } from '../textures/TexturePrompt';
 import { resetCatalogFilters, setCatalogState, useCatalogState } from './catalogState';
 import { FarmCard, FarmRow } from './FarmCard';
 import { FilterSheet } from './FilterSheet';
+
+/** So viele Zeilen zeigt eine lange Gruppe, bevor man sie aufklappt. */
+const PREVIEW_ROWS = 8;
 
 export function CatalogPage() {
   const state = useCatalogState();
@@ -48,7 +53,7 @@ export function CatalogPage() {
     'im-bau': { title: 'Im Bau', text: 'Hier hast du schon angefangen' },
     bauplan: { title: 'Zum Nachbauen', text: 'Mit Bauplan und Materialliste. Ein Haken heißt: auf dem offiziellen Server gemessen.' },
     anleitung: { title: 'Nur mit Anleitung', text: 'Kein freier Bauplan, aber ein Video oder Artikel zum Nachbauen' },
-    'andere-version': { title: `Für ${version} nicht bestätigt`, text: 'Kann mit einem Update kaputtgegangen sein' },
+    'andere-version': { title: `Für ${version} nicht bestätigt`, text: 'Kann mit einem Update kaputtgegangen sein. Zuletzt bestätigte stehen oben.' },
   };
 
   return (
@@ -116,11 +121,9 @@ export function CatalogPage() {
               ))}
             </div>
           ) : (
-            <div className="border-t border-line md:grid md:grid-cols-2 md:gap-x-10">
-              {farms.map((s) => (
-                <FarmRow key={s.farm.id} summary={s} favorite={favorites.has(s.farm.id)} />
-              ))}
-            </div>
+            <RowGroup farms={farms} expanded={state.expanded.includes(key)} onExpand={() => setCatalogState({ expanded: [...state.expanded, key] })}>
+              {(s) => <FarmRow key={s.farm.id} summary={s} favorite={favorites.has(s.farm.id)} note={versionNote(s.farm, filter)} />}
+            </RowGroup>
           )}
         </section>
       ))}
@@ -159,5 +162,40 @@ export function CatalogPage() {
         versionLabel={version}
       />
     </div>
+  );
+}
+
+/** Schmale Zeilen; lange Gruppen zeigen erst den Anfang. */
+function RowGroup({
+  farms,
+  expanded,
+  onExpand,
+  children,
+}: {
+  farms: FarmSummary[];
+  expanded: boolean;
+  onExpand: () => void;
+  children: (s: FarmSummary) => ReactNode;
+}) {
+  const list = useRef<HTMLDivElement>(null);
+  const short = !expanded && farms.length > PREVIEW_ROWS + 2;
+  return (
+    <>
+      <div ref={list} className="border-t border-line md:grid md:grid-cols-2 md:gap-x-10">
+        {(short ? farms.slice(0, PREVIEW_ROWS) : farms).map(children)}
+      </div>
+      {short && (
+        <Button
+          className="mt-4 w-full sm:w-auto"
+          onClick={() => {
+            onExpand();
+            // Der Knopf verschwindet – der Fokus geht zur ersten neuen Zeile.
+            requestAnimationFrame(() => list.current?.children[PREVIEW_ROWS]?.querySelector('a')?.focus({ preventScroll: true }));
+          }}
+        >
+          Alle {farms.length} anzeigen
+        </Button>
+      )}
+    </>
   );
 }

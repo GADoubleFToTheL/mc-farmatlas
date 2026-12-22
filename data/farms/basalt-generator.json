@@ -20,7 +20,7 @@
       ]
     },
     {
-      "text": "Baue die Umrandung und setze das Blaueis östlich neben das freie Feld über der Seelenerde.",
+      "text": "Baue die Umrandung und setze das blaue Eis östlich neben das freie Feld über der Seelenerde.",
       "layers": [
         2
       ]
@@ -40,7 +40,7 @@
   ],
   "pitfalls": [
     "Seelensand statt Seelenerde: Es muss Seelenerde sein, mit Seelensand entsteht kein Basalt.",
-    "Packeis oder normales Eis statt Blaueis funktioniert nicht.",
+    "Packeis oder normales Eis statt blauem Eis funktioniert nicht.",
     "Ein Teil des Basalts kann in die Lava fallen und verbrennen."
   ],
   "blueprint": {
@@ -109,10 +109,10 @@
     "simulationDistance": null,
     "chunkAligned": false
   },
-  "principle": "Fließt Lava in ein Feld, das auf Seelenerde liegt und seitlich an Blaueis grenzt, wird sie zu Basalt. Baust du den Basalt ab, fließt aus der Lavaquelle daneben neue Lava nach und es entsteht der nächste Block. Wasser wird nicht gebraucht, deshalb funktioniert der Generator auch im Nether.",
+  "principle": "Fließt Lava in ein Feld, das auf Seelenerde liegt und seitlich an blaues Eis grenzt, wird sie zu Basalt. Baust du den Basalt ab, fließt aus der Lavaquelle daneben neue Lava nach und es entsteht der nächste Block. Wasser wird nicht gebraucht, deshalb funktioniert der Generator auch im Nether.",
   "blueprintOrigin": {
     "kind": "standarddesign",
-    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Seelenerde unten, Blaueis daneben, Lava fließt hinein), aufgebaut wie der Bruchstein-Graben. Das Wiki zeigt dafür kein Schema. Noch nicht im Spiel getestet."
+    "note": "Eigene Anordnung nach der im Wiki beschriebenen Mechanik (Seelenerde unten, blaues Eis daneben, Lava fließt hinein), aufgebaut wie der Bruchstein-Graben. Das Wiki zeigt dafür kein Schema. Noch nicht im Spiel getestet."
   },
   "sources": [
     {

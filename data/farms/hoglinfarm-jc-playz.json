@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "hoglinfarm-jc-playz",
+  "name": "Hoglinfarm für Fleisch und Leder (JC Playz)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:cooked_porkchop",
+    "minecraft:leather"
+  ],
+  "tags": [
+    "Hoglin",
+    "Fleisch",
+    "Leder",
+    "Nether",
+    "Essen",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.21.0",
+      "to": "1.21.0"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "nether"
+    ],
+    "biome": "Karmesinwald",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Hoglins erscheinen im Karmesinwald des Nethers. Die Farm lockt sie in eine Falle und tötet sie dort mit Feuer oder Lava, deshalb kommt das Fleisch schon gebraten an. Dazu gibt es Leder. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Hoglins meiden Wirrpilze, Netherportale und Seelenanker in der Nähe.",
+    "Laut einer unbestätigten Meldung erscheinen Hoglins unter Falltüren in zwei Blöcken Höhe nicht (MCPE-240076)."
+  ],
+  "editionNotes": {
+    "bedrock": "Älteres Video für 1.21; die Angabe 26.1+ im Titel wurde nachgetragen. Eine Bestätigung für aktuelle Versionen fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "EASY 26.1+ AUTOMATIC HOGLIN FARM TUTORIAL in Minecraft Bedrock (MCPE/Xbox/PS4/Switch/PC)",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=wrNZLkU_DCc"
+    },
+    {
+      "title": "Tutorial: Hoglin farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Hoglin_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

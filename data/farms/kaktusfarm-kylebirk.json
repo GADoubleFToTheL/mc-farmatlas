@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "kaktusfarm-kylebirk",
+  "name": "Kaktusfarm, sehr einfach (KYLEBIRK MC)",
+  "category": "pflanzen",
+  "outputs": [
+    "minecraft:cactus"
+  ],
+  "tags": [
+    "Kaktus",
+    "Grüner Farbstoff",
+    "Cactus",
+    "KYLEBIRK MC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.60",
+      "to": "26.60"
+    }
+  },
+  "difficulty": 1,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Kaktus duldet keinen Block direkt neben sich. Steht dort einer, wo er hinwachsen will, bricht das neue Stück sofort ab und fällt herunter. So erntet sich die Farm ganz ohne Redstone selbst. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Kaktus zerstört Items, die ihn berühren. Etwas Verlust ist normal.",
+    "Knochenmehl wirkt bei Kaktus nicht."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026 und zeigt die Farm in 26.60. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "How to Build an AUTOMATIC Cactus Farm in Minecraft Bedrock (Easy Tutorial)",
+      "author": "KYLEBIRK MC",
+      "url": "https://www.youtube.com/watch?v=m8zdb149Ix0"
+    },
+    {
+      "title": "Tutorial: Cactus farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Cactus_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

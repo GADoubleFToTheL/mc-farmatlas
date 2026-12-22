@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "raidfarm-java-regund",
-  "name": "Raidfarm, einfach (Regund, Java)",
+  "name": "Raidfarm, einfach (Regund)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:emerald",
@@ -43,10 +43,10 @@
     "simulationDistance": null,
     "chunkAligned": false
   },
-  "principle": "Betrittst du mit dem Effekt „Böses Omen“ ein Dorf, beginnt ein Überfall in mehreren Wellen. Die Farm legt fest, wo die Angreifer erscheinen, und tötet sie dort automatisch oder führt sie dir zum Töten zu. So fallen Smaragde, Totems und weitere Beute in großer Menge an. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "principle": "Betrittst du mit dem Effekt „Drohendes Unheil“ ein Dorf, beginnt ein Überfall in mehreren Wellen. Die Farm legt fest, wo die Angreifer erscheinen, und tötet sie dort automatisch oder führt sie dir zum Töten zu. So fallen Smaragde, Totems und weitere Beute in großer Menge an. Die genaue Bauweise zeigt das verlinkte Tutorial.",
   "steps": [],
   "pitfalls": [
-    "Den Überfall löst du mit einer Unheilsflasche aus; dafür brauchst du laufend Nachschub.",
+    "Den Überfall löst du mit einer Ominösen Flasche aus; dafür brauchst du laufend Nachschub.",
     "Stirbt der Dorfbewohner, endet der Überfall."
   ],
   "blueprint": null,

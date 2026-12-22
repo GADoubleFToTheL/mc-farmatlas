@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "eisenfarm-bedrock-silentwisperer",
-  "name": "Eisenfarm, erweiterbar (silentwisperer, Bedrock)",
+  "name": "Eisenfarm, erweiterbar (silentwisperer)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:iron_ingot",

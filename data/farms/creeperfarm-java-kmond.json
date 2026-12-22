@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "creeperfarm-java-kmond",
-  "name": "Creeperfarm, einfach (Kmond, Java)",
+  "name": "Creeperfarm, einfach (Kmond)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gunpowder"

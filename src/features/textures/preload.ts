@@ -20,7 +20,7 @@ export function texturesForFarms(farms: readonly Farm[], index: PackIndex): Arra
   };
   addItems(['minecraft:water_bucket', 'minecraft:lava_bucket']);
   for (const farm of farms) {
-    addItems([...farm.outputs, ...farm.extras.map((e) => e.item)]);
+    addItems([...farm.outputs, ...(farm.icon ? [farm.icon] : []), ...farm.extras.map((e) => e.item)]);
     if (!farm.blueprint) continue;
     const structure = structureFromBlueprint(farm.blueprint);
     addItems(computeMaterials(structure).items.keys());

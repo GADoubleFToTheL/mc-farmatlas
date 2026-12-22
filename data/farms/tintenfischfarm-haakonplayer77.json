@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "tintenfischfarm-haakonplayer77",
+  "name": "Tintenfischfarm (HaakonPlayer77)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:ink_sac"
+  ],
+  "tags": [
+    "Tinte",
+    "Tintenfisch",
+    "Squid",
+    "Farbstoff",
+    "schwarz",
+    "HaakonPlayer77"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.20",
+      "to": "26.40"
+    }
+  },
+  "difficulty": 4,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:ink_sac",
+        "perHour": 4480
+      }
+    ],
+    "source": 0,
+    "note": "Der Titel nennt „70 Stacks +“ pro Stunde, das sind mindestens 4.480 Stück."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Ozean oder Fluss",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "In Bedrock erscheinen Tintenfische nur in Ozean- und Flussbiomen und nur an der Wasseroberfläche, über der kein Block liegt. Die Farm bietet ihnen viel freie Wasserfläche, spült sie weg und sammelt die Tintenbeutel. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Laut einem Nachbauer funktioniert die Farm, macht aber viel Arbeit.",
+    "Kein Dach über das Wasser bauen, sonst erscheinen in Bedrock keine Tintenfische."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Mai 2026; ein Kommentar vom 10. September 2026 bestätigt die Farm."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "BEST Squid Farm In Minecraft Bedrock - 70 Stacks + An Hour!",
+      "author": "HaakonPlayer77",
+      "url": "https://www.youtube.com/watch?v=0IwT5VdUQt0"
+    },
+    {
+      "title": "Tutorial: Squid farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Squid_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

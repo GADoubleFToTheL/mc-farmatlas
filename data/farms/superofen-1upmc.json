@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "superofen-1upmc",
+  "name": "Superofen, einfach (1upMC)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:furnace",
+  "tags": [
+    "Ofen",
+    "Schmelzen",
+    "Smelter",
+    "Schmelzanlage",
+    "Trichter",
+    "1upMC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.50",
+      "to": "26.62"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Viele Öfen arbeiten gleichzeitig. Trichter oder Loren verteilen Erz, Essen oder Sand gleichmäßig, füllen Brennstoff nach und sammeln das Ergebnis in einer Truhe. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Rechne den Brennstoff aus: Ein Stück Kohle reicht für acht Items.",
+    "Doppeltruhen werden in Bedrock nach einer Reise in den Nether manchmal halb unsichtbar (MCPE-242886). Die Items sind noch da."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026, also nach 26.62 entstanden. Eine unabhängige Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Easiest Super Smelter Minecraft Bedrock 26.5+ (2026)",
+      "author": "1upMC",
+      "url": "https://www.youtube.com/watch?v=XBSlxj3kvOQ"
+    },
+    {
+      "title": "Tutorial: Automatic smelting (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Automatic_smelting",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "id": "dorfbewohner-zucht-fancycrafts",
-  "name": "Dorfbewohner-Zucht (FancyCrafts, Bedrock & Java)",
+  "name": "Dorfbewohner-Zucht (FancyCrafts)",
   "category": "villager-handel",
   "outputs": [],
+  "icon": "minecraft:bread",
   "tags": [
     "Villager",
     "Dorfbewohner",

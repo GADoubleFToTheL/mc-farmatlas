@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "froschlichtfarm-jc-playz",
+  "name": "Froschlichtfarm (JC Playz)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:ochre_froglight",
+    "minecraft:verdant_froglight",
+    "minecraft:pearlescent_froglight"
+  ],
+  "tags": [
+    "Froschlicht",
+    "Frosch",
+    "Magmawürfel",
+    "Froglight",
+    "Licht",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.19.50",
+      "to": "1.19.50"
+    }
+  },
+  "difficulty": 5,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "nether"
+    ],
+    "biome": "Basaltdeltas – ob das Tutorial dort baut, zeigt das Video.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "Frösche (Farbe je nach gewünschtem Froschlicht)"
+    ],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Frisst ein Frosch einen kleinen Magmawürfel, entsteht ein Froschlicht. Die Farbe hängt von der Froschart ab. Die Farm lässt Magmawürfel erscheinen, zerkleinert sie und führt die kleinen zu den Fröschen. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Decke Lava in der Nähe ab: Brennende Endermen schmelzen den Pulverschnee der Anlage.",
+    "Zum Umsiedeln fängst du Kaulquappen mit dem Wassereimer; ausgewachsene Frösche passen nicht in den Eimer."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Dezember 2022; die Angabe 26.1+ im Titel wurde nachgetragen. In 26.70 hat sich das Verhalten der Frösche geändert."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "SIMPLE 26.1+ AUTOMATIC FROGLIGHT FARM TUTORIAL in Minecraft Bedrock (MCPE/Xbox/PS4/Switch/PC)",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=jE2knSQkp-E"
+    },
+    {
+      "title": "Tutorial: Froglight farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Froglight_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

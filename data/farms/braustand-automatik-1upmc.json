@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "braustand-automatik-1upmc",
+  "name": "Automatischer Braustand (1upMC)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:brewing_stand",
+  "tags": [
+    "Tränke",
+    "Brauen",
+    "Braustand",
+    "Potion",
+    "Brewer",
+    "1upMC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.0",
+      "to": "26.0"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Trichter füllen Wasserflaschen, Zutaten und Lohenstaub der Reihe nach in den Braustand und holen die fertigen Tränke ab. Du legst nur noch die Zutaten in die Truhen. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Der Braustand braucht Lohenstaub als Brennstoff.",
+    "Die Reihenfolge der Zutaten zählt: Fast jeder Trank beginnt mit Netherwarze."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Februar 2026. In den Änderungslisten bis 26.71 steht nichts, was die Anlage stört; eine Bestätigung fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Easiest Auto Potion Brewer Minecraft Bedrock 26.1+ (2026)",
+      "author": "1upMC",
+      "url": "https://www.youtube.com/watch?v=3ZigJvtp9pA"
+    },
+    {
+      "title": "Brewing Stand (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Brewing_Stand",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

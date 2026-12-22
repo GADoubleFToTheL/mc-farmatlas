@@ -69,7 +69,7 @@ Minecraft-EULA. Mit **Texturen löschen** entfernst du sie wieder.
 
 Grenzen der Darstellung:
 
-- Würfel, Stufen, Treppen, Kolben, Beobachter, Trichter, Truhen, Verstärker, Schienen, Pflanzen,
+- Würfel, Stufen, Treppen, Kolben, Beobachter, Trichter, Truhen, Repeater, Schienen, Pflanzen,
   Zäune, Mauern und Flüssigkeiten haben ihre eigene Form. Seltene Sonderformen sind vereinfacht
   (ansteigende Schienen liegen flach, Türen sind geschlossen, Redstone-Staub ist angenähert).
 - Blöcke, die das Spiel nicht als normale Blocktextur zeichnet (Betten, Schilder, Banner), und
@@ -82,10 +82,10 @@ Mit Original-Texturen blendest du die Pfeile über **Pfeile an/aus** ein oder au
 
 | Symbol | Bedeutung |
 |---|---|
-| Pfeil | Ausrichtung des Blocks; bei Verstärkern die Signalrichtung |
+| Pfeil | Ausrichtung des Blocks; bei Repeatern die Signalrichtung |
 | ⊙ / ⊗ | zeigt nach oben / nach unten |
 | roter Punkt | Beobachter: Signalausgang (Rückseite) |
-| Zahl im roten Kreis | Verstärker: Verzögerung in Ticks |
+| Zahl im roten Kreis | Repeater: Verzögerung in Ticks |
 | halb gefülltes Feld | obere bzw. untere Stufe |
 | Blau mit Rahmen / gestreift | Wasserquelle / fließendes Wasser |
 | grüne Ecke | Startblock |

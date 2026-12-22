@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "schneefarm-silentwisperer",
+  "name": "Schneefarm (silentwisperer)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:snowball",
+    "minecraft:snow_block"
+  ],
+  "tags": [
+    "Schnee",
+    "Schneeball",
+    "Schneegolem",
+    "Snow",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.70",
+      "to": "26.70"
+    }
+  },
+  "difficulty": 3,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:snowball",
+        "perHour": 36000
+      }
+    ],
+    "source": 0,
+    "note": "Laut Beschreibung 36.000 Schneebälle oder wahlweise 9.000 Schneeblöcke pro Stunde."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Kein warmes Biom, dort schmelzen Schneegolems.",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "Schneegolems (2 Schneeblöcke und 1 Geschnitzter Kürbis je Golem)"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Schneegolem hinterlässt unter sich Schnee. Wird der Schnee immer wieder weggeräumt, legt er sofort neuen. Die Farm sammelt ihn als Schneebälle oder als Schneeblöcke. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Schneegolems vertragen weder Regen noch Hitze. Überdache die Farm."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video erschien kurz nach 26.70. Ob der Bau in 26.62 genauso läuft, ist nicht belegt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Easy SNOW FARM Tutorial 36,000/Hour! Minecraft Bedrock Edition! MCPE Xbox PC PS5 Switch",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=xlPVhyYWNmg"
+    },
+    {
+      "title": "Tutorial: Snow farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Snow_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

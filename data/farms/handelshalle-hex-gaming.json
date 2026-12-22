@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "handelshalle-hex-gaming",
+  "name": "Handelshalle, einfach (Hex Gaming)",
+  "category": "villager-handel",
+  "outputs": [
+    "minecraft:emerald"
+  ],
+  "tags": [
+    "Villager",
+    "Dorfbewohner",
+    "Handel",
+    "Smaragde",
+    "Verzauberte Bücher",
+    "Rabatt",
+    "Hex Gaming"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.40",
+      "to": "26.40"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Weit weg von anderen Betten und Arbeitsblöcken",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": null
+    },
+    "mobs": [
+      "Dorfbewohner (aus einer Zucht)",
+      "1 Zombie für Rabatte"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Jeder Dorfbewohner steht in einer eigenen Zelle neben seinem Arbeitsblock. Steckt ein Zombie ihn an und heilst du ihn wieder, gibt er dir dauerhaft Rabatt. Viele Angebote kosten danach nur noch einen Smaragd. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Sehr teure Angebote fallen laut einem Kommentar nicht bis auf einen Smaragd.",
+    "Betten und Arbeitsblöcke in der Umgebung bringen die Zuordnung durcheinander (MCPE-50441).",
+    "Erst handeln, dann ist der Beruf fest."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom August 2026. Die Angabe 26.7 im Titel kam später dazu, ein neuer Test ist nicht belegt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Easiest Villager Trading Hall Minecraft Bedrock 26.7 ! (1 Emerald Trades)",
+      "author": "Hex Gaming",
+      "url": "https://www.youtube.com/watch?v=wfD3j6w24JU"
+    },
+    {
+      "title": "Tutorial: Villager trading hall (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Villager_trading_hall",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

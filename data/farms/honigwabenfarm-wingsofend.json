@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "honigwabenfarm-wingsofend",
+  "name": "Honigwabenfarm, einfach (WingsOfEnd)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:honeycomb"
+  ],
+  "tags": [
+    "Honigwabe",
+    "Bienen",
+    "Wachs",
+    "Kerzen",
+    "Kupfer wachsen",
+    "WingsOfEnd"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.52",
+      "to": "26.52"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "Bienen"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Bienen sammeln Nektar und füllen damit den Bienenstock. Ist er voll, gibt er beim Scheren drei Honigwaben. Übernimmt das ein Werfer mit Schere, werden die Bienen nicht wütend. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Die Schere im Werfer nutzt sich ab und muss irgendwann ersetzt werden.",
+    "Bienen fliegen nur bei Tag und bei trockenem Wetter aus."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Oktober 2026 und nennt 26.52. Eine Bestätigung für 26.60 und neuer fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEW EASIEST HONEYCOMB FARM Minecraft Bedrock 26.52/1.21+",
+      "author": "WingsOfEnd",
+      "url": "https://www.youtube.com/watch?v=9Zqt9Q8AGmw"
+    },
+    {
+      "title": "Tutorial: Honey farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Honey_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

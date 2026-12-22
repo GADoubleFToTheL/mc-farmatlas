@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "pruefungskammer-farm-jc-playz",
+  "name": "Prüfungskammer-Farm für Schlüssel (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:trial_key"
+  ],
+  "tags": [
+    "Prüfungskammer",
+    "Trial Chamber",
+    "Prüfungsschlüssel",
+    "Böe",
+    "Tresor",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.21.0",
+      "to": "1.21.0"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Prüfungs-Spawner in einer Prüfungskammer",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Prüfungs-Spawner bringt eine feste Zahl Monster hervor und wirft danach eine Belohnung aus, oft einen Prüfungsschlüssel. Nach 30 Minuten Pause geht es von vorn los. Die Farm tötet die Monster automatisch und sammelt die Schlüssel. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "In manchen Welten lassen sich die Tresore nicht öffnen (MCPE-186340).",
+    "Ertragszahlen aus älteren Videos stimmen nicht mehr: Bedrock 26.10 hat zu viele Monster-Spawns in Prüfungskammern behoben."
+  ],
+  "editionNotes": {
+    "bedrock": "Älteres Video; die Angabe 26.1+ im Titel wurde nachgetragen. Eine Bestätigung für aktuelle Versionen fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "SIMPLE 26.1+ AUTOMATIC TRIAL CHAMBER FARM TUTORIAL in Minecraft Bedrock (MCPE/Xbox/PS/Switch/PC)",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=ZSEZO5t_JT8"
+    },
+    {
+      "title": "Trial Spawner (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Trial_Spawner",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

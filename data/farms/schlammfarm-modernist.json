@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "schlammfarm-modernist",
+  "name": "Schlammfarm, sehr günstig (Modernist)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:mud"
+  ],
+  "tags": [
+    "Schlamm",
+    "Ton",
+    "Mud",
+    "Erde",
+    "Modernist"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.65",
+      "to": "26.65"
+    },
+    "java": {
+      "from": "26.3",
+      "to": "26.3"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Werfer mit einer Wasserflasche macht aus Erde Schlamm. Kolben schieben die fertigen Blöcke weiter. Aus Schlamm wird über Tropfstein Ton. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Fliegt die Flasche aus dem Werfer, stelle den Repeater unter dem Kolben auf drei Ticks und lege die Flasche in das Feld oben links."
+  ],
+  "editionNotes": {
+    "bedrock": "Die Beschreibung nennt 26.65 als funktionierend.",
+    "java": "Für 26.3 bestätigt. In 26.4 geht laut einem einzelnen Kommentar die Flasche verloren."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecraft’s Cheapest Mud Farm | Java & Bedrock Tutorial",
+      "author": "Modernist",
+      "url": "https://www.youtube.com/watch?v=BQuJfZbw0-4"
+    },
+    {
+      "title": "Mud (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Mud",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "endermanfarm-bedrock-blazedmc",
-  "name": "Endermanfarm (BlazedMC, Bedrock)",
+  "name": "Endermanfarm (BlazedMC)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:ender_pearl",

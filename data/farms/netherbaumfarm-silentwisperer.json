@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "netherbaumfarm-silentwisperer",
+  "name": "Nether-Baumfarm für Karmesin und Wirr (silentwisperer)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:crimson_stem",
+    "minecraft:warped_stem"
+  ],
+  "tags": [
+    "Holz",
+    "Karmesin",
+    "Wirr",
+    "Netherholz",
+    "Riesenpilz",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.3",
+      "to": "26.3"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "nether",
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Knochenmehl lässt einen Karmesin- oder Wirrpilz auf dem passenden Nezel sofort zum Riesenpilz wachsen. Die Farm macht das im Sekundentakt und räumt die Stämme weg. Laut Beschreibung ergibt das rund 46.000 Items pro Stunde, Stämme und anderes zusammen. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Der Pilz wächst nur auf Nezel seiner Farbe: Karmesin auf Karmesin, Wirr auf Wirr.",
+    "Der Verbrauch an Knochenmehl ist hoch. Plane eine Knochenmehlfarm dazu."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom März 2026 und gilt für 26.3 (nicht 26.30). Für neuere Versionen gibt es weder Bestätigung noch Fehlermeldung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "EASY NETHER TREE FARM Tutorial! 46,000 Logs/Hour! Minecraft Bedrock Edition (MCPE Xbox PS5 PC)",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=Q7PTmRQ3718"
+    },
+    {
+      "title": "Tutorial: Tree farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Tree_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

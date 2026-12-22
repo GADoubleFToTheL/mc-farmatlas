@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "shulkerfarm-krish-gaming-spot",
+  "name": "Shulkerfarm (Krish Gaming Spot)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:shulker_shell"
+  ],
+  "tags": [
+    "Shulker",
+    "Shulkerhülle",
+    "Shulker-Kiste",
+    "Dreizack",
+    "Krish Gaming Spot"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.3",
+      "to": "26.3"
+    }
+  },
+  "difficulty": 5,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "end"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Mindestens ein Shulker aus einer Endsiedlung",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "1 bis 2 Shulker"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Trifft das Geschoss eines Shulkers einen anderen Shulker, kann dabei ein neuer entstehen. Die Farm lässt Shulker aufeinander schießen, bringt die neuen weg und tötet sie mit Dreizacken und Falltüren. Aus zwei Shulkerhüllen und einer Truhe wird eine Shulker-Kiste. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Richte jede Falltür einzeln nach der Himmelsrichtung aus: Bei einem Nachbauer lief zuerst nur der südliche Killer.",
+    "Seit Bedrock 26.40 treffen geschobene Dreizacke nicht mehr jedes Mal (MCPE-241350). Rechne mit weniger Ertrag als im Video.",
+    "Der Titel nennt über 5.400 pro Stunde. Diese Zahl ist seit dem Dreizack-Fehler fraglich."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom März 2026 und gilt für 26.3 (nicht 26.30). Für neuere Versionen fehlt eine Bestätigung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEW 26.3 SHULKER FARM in Minecraft Bedrock! (5400+/H!)",
+      "author": "Krish Gaming Spot",
+      "url": "https://www.youtube.com/watch?v=hZa0TX7hnDI"
+    },
+    {
+      "title": "Tutorial: Shulker farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Shulker_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "eiszapfenfarm-silentwisperer",
+  "name": "Eiszapfen-, Tropfstein- und Schwefelstachel-Farm (silentwisperer)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:icicle",
+    "minecraft:pointed_dripstone",
+    "minecraft:sulfur_spike"
+  ],
+  "tags": [
+    "Eiszapfen",
+    "Tropfstein",
+    "Schwefelstachel",
+    "Icicle",
+    "Dripstone",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.70",
+      "to": "26.70"
+    },
+    "java": {
+      "from": "26.4",
+      "to": "26.4"
+    }
+  },
+  "difficulty": 3,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Eiszapfen, Tropfstein und Schwefelstacheln wachsen langsam von der Decke nach unten: Eiszapfen unter Packeis, Schwefelstacheln unter Schwefel, Tropfstein unter Tropfsteinblöcken mit Wasser darüber. Die Farm bricht die neuen Stücke ab und sammelt sie ein. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Eiszapfen schmelzen ab Lichtlevel 5. Halte die Farm dunkel.",
+    "Jede Spitze wächst im Schnitt nur alle 100 Minuten um einen Block. Baue viele nebeneinander."
+  ],
+  "editionNotes": {
+    "bedrock": "Eiszapfen gibt es regulär erst ab 26.70, Schwefelstacheln und Tropfstein schon vorher. Das Video stammt aus den Tagen nach 26.70."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecraft: Easy ICICLE FARM Tutorial! Dripstone, Icicle & Sulfur Spike Farm! Bedrock & Java",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=jgVEAYE6Wbg"
+    },
+    {
+      "title": "Icicle (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Icicle",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Tutorial: Dripstone farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Dripstone_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

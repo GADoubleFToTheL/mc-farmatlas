@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "raidfarm-blazedmc",
+  "name": "Raidfarm mit XP (BlazedMC)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:emerald",
+    "minecraft:totem_of_undying",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "Smaragde",
+    "Totem",
+    "Überfall",
+    "Raid",
+    "XP",
+    "BlazedMC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.20",
+      "to": "26.20"
+    }
+  },
+  "difficulty": 5,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Siehe Tutorial",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "mindestens 1 Dorfbewohner als „Dorf“"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Betrittst du mit dem Effekt „Drohendes Unheil“ ein Dorf, beginnt ein Überfall in mehreren Wellen. Eine Plattform aus Laub verhindert, dass die Angreifer oben erscheinen; sie landen dort, wo die Farm sie tötet. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Auf der Laubplattform dürfen keine Blöcke, Fackeln oder Schnee liegen, sonst erscheinen Plünderer obendrauf.",
+    "Den Überfall löst du mit einer Ominösen Flasche aus; dafür brauchst du laufend Nachschub.",
+    "Stirbt der Dorfbewohner, endet der Überfall."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Mai 2026. Der Kanal hat die Versionsnummer im Titel später auf 26.7 erhöht, ein neuer Test ist nicht belegt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "EASIEST RAID XP FARM Minecraft Bedrock 26.7/1.21+!",
+      "author": "BlazedMC",
+      "url": "https://www.youtube.com/watch?v=4RLLkZEyqtM"
+    },
+    {
+      "title": "Tutorial: Raid farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Raid_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "id": "item-sortierer-java-nader909",
-  "name": "Item-Sortierer, mehrere Items je Truhe (Nader909, Java)",
+  "name": "Item-Sortierer, mehrere Items je Truhe (Nader909)",
   "category": "lager-sortierung",
   "outputs": [],
+  "icon": "minecraft:hopper",
   "tags": [
     "Sortieren",
     "Lager",

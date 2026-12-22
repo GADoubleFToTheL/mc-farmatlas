@@ -9,6 +9,7 @@ import {
   splitName,
   summarize,
   versionFit,
+  versionNote,
   yieldsOf,
   type CatalogFilter,
 } from './catalog';
@@ -136,6 +137,13 @@ describe('Gliederung der Übersicht', () => {
       ['bauplan', ['zuckerrohr']],
       ['andere-version', ['xp']],
     ]);
+    // Unbestätigtes: neueste belegte Version zuerst, und die Liste sagt, welche das ist.
+    const until = (id: string, to: string) => summarize(farm({ id, editions: { bedrock: { from: '1.21.0', to } } }));
+    const old = groupFarms([until('a', '26.2'), until('b', '26.40'), until('c', '26.10')], filter(), () => 0)[0]!;
+    expect(old.farms.map((s) => versionNote(s.farm, filter()))).toEqual(['für 26.40', 'für 26.10', 'für 26.2']);
+    const newer = farm({ editions: { bedrock: { from: '26.70', to: '26.71' } } });
+    expect([versionNote(newer, filter()), versionNote(newer, filter({ edition: 'alle' })), versionNote(farm({}), filter())]).toEqual(['für 26.70', 'Bedrock', null]);
+
     // Fertig gebaute Farmen stehen wieder bei den anderen; ohne Editionsfilter zählt die Version nicht.
     const all = groupFarms([xp, tall], filter({ edition: 'alle' }), () => 2);
     expect(all.map((g) => g.key)).toEqual(['bauplan', 'anleitung']);

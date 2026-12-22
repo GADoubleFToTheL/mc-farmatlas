@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "baumfarm-jc-playz",
+  "name": "Baumfarm, automatisch (JC Playz)",
+  "category": "rohstoffe",
+  "outputs": [],
+  "icon": "minecraft:oak_sapling",
+  "tags": [
+    "Holz",
+    "Baum",
+    "Stämme",
+    "Setzlinge",
+    "Tree Farm",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.40"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Du pflanzt Setzlinge, die Farm lässt sie wachsen und schiebt die Stämme mit Kolben weg. Welche Baumarten gehen, zeigt das Video. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Halte genug Setzlinge bereit. Mit Knochenmehl wachsen sie sofort."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom September 2026. Eine Bestätigung für 26.50 und neuer fehlt.",
+    "java": "Für Java nicht geeignet, wie gezeigt: Laut einem Kommentar muss dort der obere Kolben anders gebaut werden."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "EASIEST AUTOMATIC TREE FARM TUTORIAL in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=0h9ctcG9bhQ"
+    },
+    {
+      "title": "Tutorial: Tree farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Tree_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

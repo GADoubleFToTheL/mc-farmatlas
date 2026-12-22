@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "dorfbewohner-zucht-jc-playz",
+  "name": "Dorfbewohner-Zucht (JC Playz)",
+  "category": "villager-handel",
+  "outputs": [],
+  "icon": "minecraft:bread",
+  "tags": [
+    "Villager",
+    "Dorfbewohner",
+    "Zucht",
+    "Breeder",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.50"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Weit weg von anderen Dörfern, Betten und Arbeitsblöcken",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Zucht läuft nur, solange der Bereich geladen ist."
+    },
+    "mobs": [
+      "mindestens 2 Dorfbewohner"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Dorfbewohner vermehren sich, wenn sie genug Nahrung haben und freie Betten vorhanden sind. Über den Betten müssen zwei Blöcke frei sein. Die Farm versorgt sie laufend mit Nahrung und bringt den Nachwuchs weg. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Setze die Glasblöcke vor den Beinen der Dorfbewohner einen Block weiter nach vorn. So lief die Zucht bei einem Zuschauer im September 2026.",
+    "Nimm Zäune oder volle Blöcke statt Mauern: Seit Bedrock 26.50 bleiben Mobs an Mauern hängen (MCPE-242752).",
+    "Ohne freie, erreichbare Betten entstehen keine Kinder."
+  ],
+  "editionNotes": {
+    "bedrock": "Ein Zuschauer bestätigt die Zucht am 28. September 2026, mit der kleinen Änderung am Glas. Für 26.60 und neuer fehlt eine Bestätigung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "THE ONLY VILLAGER BREEDER TUTORIAL YOU WILL EVER NEED in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=6gsIYsbREO8"
+    },
+    {
+      "title": "Tutorial: Villager farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Villager_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "kupfergolem-lager-silentwisperer",
+  "name": "Sortierlager mit Kupfergolems (silentwisperer)",
+  "category": "lager-sortierung",
+  "outputs": [],
+  "icon": "minecraft:chest",
+  "tags": [
+    "Kupfergolem",
+    "Copper Golem",
+    "Sortieren",
+    "Lager",
+    "Truhen",
+    "ohne Redstone",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.21.111",
+      "to": "1.21.111"
+    },
+    "java": {
+      "from": "1.21.9",
+      "to": "1.21.10"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "Kupfergolems (Kupferblock und Geschnitzter Kürbis)"
+    ],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Ein Kupfergolem nimmt Items aus einer Kupfertruhe und trägt sie zu einer Truhe, in der schon dieselbe Sorte liegt oder die leer ist. So sortiert das Lager ganz ohne Redstone. Das Video zeigt fünf Varianten. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Baue in Bedrock keine Stufen oder Falltüren über die Truhen, sonst bleiben die Golems stehen (MCPE-228987).",
+    "Der Golem erreicht nur Truhen, die höchstens einen Block über oder zwei Blöcke unter ihm stehen.",
+    "Golems oxidieren und erstarren irgendwann. Mit Honigwabe eingewachst passiert das nicht.",
+    "Doppeltruhen werden in Bedrock nach einer Reise in den Nether manchmal halb unsichtbar (MCPE-242886). Die Items sind noch da."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Oktober 2025. Eine Bestätigung für aktuelle Versionen fehlt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecraft: EASY Copper Golem SORTING SYSTEM Tutorial! (5 Designs) Minecraft Bedrock & Java!",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=4XM68iqBkGU"
+    },
+    {
+      "title": "Copper Golem (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Copper_Golem",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

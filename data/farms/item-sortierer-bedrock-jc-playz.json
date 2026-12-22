@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "id": "item-sortierer-bedrock-jc-playz",
-  "name": "Item-Sortierer (JC Playz, Bedrock)",
+  "name": "Item-Sortierer (JC Playz)",
   "category": "lager-sortierung",
   "outputs": [],
+  "icon": "minecraft:hopper",
   "tags": [
     "Sortieren",
     "Lager",

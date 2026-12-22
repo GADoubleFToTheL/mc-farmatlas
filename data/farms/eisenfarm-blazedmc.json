@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "eisenfarm-blazedmc",
+  "name": "Eisenfarm, einfach (BlazedMC)",
+  "category": "rohstoffe",
+  "outputs": [
+    "minecraft:iron_ingot",
+    "minecraft:poppy"
+  ],
+  "tags": [
+    "Eisen",
+    "Golem",
+    "Iron Farm",
+    "BlazedMC"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.50",
+      "to": "26.50"
+    }
+  },
+  "difficulty": 3,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:iron_ingot",
+        "perHour": 400
+      }
+    ],
+    "source": 0,
+    "note": "Angabe aus der Videobeschreibung."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Weit weg von anderen Dörfern, Betten und Glocken, damit ein eigenes Dorf entsteht.",
+    "afk": {
+      "required": true,
+      "distance": null,
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [
+      "mindestens 10 Dorfbewohner (viele Designs nutzen 20)",
+      "20 Betten und passende Arbeitsblöcke"
+    ],
+    "simulationDistance": "Der Dorfmittelpunkt muss innerhalb der Simulationsdistanz liegen.",
+    "chunkAligned": false
+  },
+  "principle": "In Bedrock erscheinen Eisengolems in einem Dorf mit mindestens 20 Betten und 10 Dorfbewohnern, in einem Bereich von 17 × 13 × 17 Blöcken um den Dorfmittelpunkt. Hier fallen sie in eine Grube und sterben dort; Eisenbarren und Mohn werden eingesammelt. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Fülle Höhlen unter der Grube auf: Ein Nachbauer bekam erst danach Golems.",
+    "Drei Viertel der Dorfbewohner müssen in den letzten 20 Minuten an ihrem Arbeitsblock gearbeitet haben.",
+    "Seit Bedrock 26.40 melden Spieler, dass Eisengolems unzuverlässig erscheinen (MCPE-241473)."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom September 2026. Der Kanal hat die Versionsnummer im Titel später auf 26.7 erhöht, ein neuer Test ist nicht belegt."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "NEW EASIEST IRON Farm Minecraft Bedrock 26.7/1.21+!",
+      "author": "BlazedMC",
+      "url": "https://www.youtube.com/watch?v=pm8TbCQjHUQ"
+    },
+    {
+      "title": "Tutorial: Iron golem farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Iron_golem_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

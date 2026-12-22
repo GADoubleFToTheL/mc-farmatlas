@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "mobfarm-bedrock-jc-playz",
-  "name": "Mob- und XP-Farm, ohne Spawner (JC Playz, Bedrock)",
+  "name": "Mob- und XP-Farm, ohne Spawner (JC Playz)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gunpowder",

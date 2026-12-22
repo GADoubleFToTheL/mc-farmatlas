@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "goldfarm-bedrock-jc-playz",
-  "name": "Gold- und XP-Farm, einfach (JC Playz, Bedrock)",
+  "name": "Gold- und XP-Farm, einfach (JC Playz)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:gold_nugget",

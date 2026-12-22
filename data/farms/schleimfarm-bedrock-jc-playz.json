@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "schleimfarm-bedrock-jc-playz",
-  "name": "Schleimfarm, einfach (JC Playz, Bedrock)",
+  "name": "Schleimfarm, einfach (JC Playz)",
   "category": "mobs-xp",
   "outputs": [
     "minecraft:slime_ball"

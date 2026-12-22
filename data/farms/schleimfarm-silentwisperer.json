@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "schleimfarm-silentwisperer",
+  "name": "Schleimfarm im Sumpf, ohne Schleim-Chunk (silentwisperer)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:slime_ball"
+  ],
+  "tags": [
+    "Schleimball",
+    "Klebriger Kolben",
+    "Slime",
+    "Sumpf",
+    "Mangrovensumpf",
+    "silentwisperer"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "1.19.0",
+      "to": "1.20.10"
+    },
+    "java": {
+      "from": "1.20.1",
+      "to": "1.20.1"
+    }
+  },
+  "difficulty": 3,
+  "rate": {
+    "entries": [
+      {
+        "item": "minecraft:slime_ball",
+        "perHour": 860
+      }
+    ],
+    "source": 1,
+    "note": "Drei Nachbauer haben auf der Farmliste Farmly 860 bis 1.205 Schleimbälle pro Stunde gemessen."
+  },
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Sumpf; die volle Rate gibt es nur im Mangrovensumpf",
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Im Sumpf erscheinen Schleime nachts an der Oberfläche, ganz ohne Schleim-Chunk. Die Farm bietet ihnen dort Plattformen, sammelt sie ein und tötet sie; übrig bleiben Schleimbälle. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Im normalen Sumpf fällt weniger an als im Mangrovensumpf.",
+    "Umgebung sichern: Können Monster woanders erscheinen, bleibt die Farm leer."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom August 2023. Der Ersteller markiert defekte Farmen im Titel mit „(Broken)“, diese nicht; eine Bestätigung für 26.x fehlt.",
+    "java": "In Java 26.4 erschienen in alten Chunks keine Monster. Nimm mindestens 26.4.1."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Minecraft: Easy SLIME FARM Tutorial! No Slime Chunks! Minecraft Bedrock & Java",
+      "author": "silentwisperer",
+      "url": "https://www.youtube.com/watch?v=4o4MkckU_TU"
+    },
+    {
+      "title": "Farmly: Messwerte von Nachbauern",
+      "author": "Farmly",
+      "url": "https://farmlymc.com/bedrock?tags=slime"
+    },
+    {
+      "title": "Tutorial: Slime farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Slime_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

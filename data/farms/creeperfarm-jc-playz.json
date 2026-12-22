@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "id": "creeperfarm-jc-playz",
+  "name": "Creeperfarm mit XP (JC Playz)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:gunpowder",
+    "farmatlas:xp"
+  ],
+  "tags": [
+    "Schwarzpulver",
+    "Raketen",
+    "TNT",
+    "Creeper",
+    "XP",
+    "JC Playz"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.10",
+      "to": "26.30"
+    }
+  },
+  "difficulty": 4,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": "Hoch in der Luft oder über dem Meer bauen.",
+    "specialLocation": null,
+    "afk": {
+      "required": true,
+      "distance": "Monster erscheinen erst ab 24 Blöcken Abstand zu dir.",
+      "note": "Du wartest am AFK-Platz, den das Tutorial vorgibt."
+    },
+    "mobs": [],
+    "simulationDistance": "In Bedrock erscheinen Monster bei Simulationsdistanz 4 nur 24 bis 44 Blöcke von dir entfernt; viele Tutorials setzen Simulationsdistanz 4 voraus.",
+    "chunkAligned": false
+  },
+  "principle": "Eine Mobfarm, in der möglichst nur Creeper erscheinen. Sie werden zu einer Tötungsstelle getrieben, dort fallen Schwarzpulver und Erfahrung an. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Umgebung sichern: Können Monster woanders erscheinen, bleibt die Farm leer.",
+    "Der Java-Trick mit Falltüren an der Decke hält in Bedrock andere Monster nicht fern. Baue genau nach dem Bedrock-Video."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom Juli 2026, kurz vor 26.40. Für neuere Versionen gibt es weder Bestätigung noch Fehlermeldung."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "GAME-CHANGING OP CREEPER FARM TUTORIAL in Minecraft Bedrock 26.1+",
+      "author": "JC Playz",
+      "url": "https://www.youtube.com/watch?v=J12a0YQCavQ"
+    },
+    {
+      "title": "Tutorial: Creeper farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Creeper_farming",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}

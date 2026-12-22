@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "autocrafter-jaseybee-gaming",
+  "name": "Automatisch herstellen mit dem Werker (JaseyBee Gaming)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:crafter",
+  "tags": [
+    "Werker",
+    "Crafter",
+    "Autocrafter",
+    "Herstellen",
+    "Redstone",
+    "JaseyBee Gaming"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.63",
+      "to": "26.63"
+    }
+  },
+  "difficulty": 2,
+  "rate": null,
+  "status": "ungeprueft",
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Farm läuft nur, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Der Werker stellt Items her, sobald er ein Redstone-Signal bekommt. Das Video zeigt zwei Schaltungen: eine für Rezepte mit nur einer Zutat, zum Beispiel Eisenbarren zu Eisenblöcken, und eine für Rezepte mit mehreren Zutaten. Die genaue Bauweise zeigt das verlinkte Tutorial.",
+  "steps": [],
+  "pitfalls": [
+    "Sperre im Werker die Felder, die im Rezept leer bleiben. Sonst füllt der Trichter sie auf."
+  ],
+  "editionNotes": {
+    "bedrock": "Das Video ist vom November 2026 und nennt 26.63 (im Titel als 1.26.63)."
+  },
+  "blueprint": null,
+  "blueprintOrigin": null,
+  "extras": [],
+  "sources": [
+    {
+      "title": "Auto-Craft ANYTHING with a CRAFTER! | Minecraft Bedrock Edition (Works 1.26.63)",
+      "author": "JaseyBee Gaming",
+      "url": "https://www.youtube.com/watch?v=4fZ6_DXVBos"
+    },
+    {
+      "title": "Crafter (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Crafter",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ]
+}
