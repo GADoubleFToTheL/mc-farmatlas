@@ -172,12 +172,12 @@ export function matchesFilter(s: FarmSummary, f: CatalogFilter, favorites: Reado
   return true;
 }
 
-/** „Bambusfarm (Beobachter + Kolben)“ → Name und Bauart getrennt, damit Listen ruhig bleiben. */
 /** „26.40“ oder „26.10 bis 26.62“. */
 export function formatVersions({ from, to }: { from: string; to: string }): string {
   return from === to ? from : `${from} bis ${to}`;
 }
 
+/** „Bambusfarm (Beobachter + Kolben)“ → Name und Bauart getrennt, damit Listen ruhig bleiben. */
 export function splitName(name: string): { title: string; detail: string | null } {
   const m = /^(.+?)\s*\(([^()]+)\)$/.exec(name);
   return m ? { title: m[1]!, detail: m[2]! } : { title: name, detail: null };
