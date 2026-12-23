@@ -52,6 +52,19 @@ describe('Kulisse', () => {
     expect(withoutRoof(farm(12, 'S', '.', 5)).size.y).toBe(3);
   });
 
+  it('erkennt ein Dach, das sich auf zwei Ebenen verteilt', () => {
+    const rows = (row: (z: number) => string) => Array.from({ length: 9 }, (_, z) => row(z));
+    const gang = (z: number) => z > 2 && z < 6;
+    const house = structureFromBlueprint({
+      format: 'grid',
+      stateSyntax: 'java',
+      start: { x: 0, y: 0, z: 0 },
+      palette: { S: 'minecraft:stone' },
+      layers: [rows(() => 'S'.repeat(9)), rows((z) => (z % 8 ? 'S.......S' : 'S'.repeat(9))), rows((z) => (z % 8 ? 'S.......S' : 'S'.repeat(9))), rows((z) => (gang(z) ? '.' : 'S').repeat(9)), rows((z) => (gang(z) ? 'S' : '.').repeat(9))],
+    });
+    expect(withoutRoof(house).size.y).toBe(3);
+  });
+
   it('schaut von der Seite, auf der die Technik zu sehen ist', () => {
     // Steinwand im Süden, Beobachter und Kolben im Norden dahinter
     const s = structureFromBlueprint({

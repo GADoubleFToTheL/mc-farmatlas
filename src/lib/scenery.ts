@@ -46,22 +46,27 @@ export function groundPlate(
 
 /**
  * Fürs Schaubild: ohne geschlossenes Dach (und ohne die Fackeln darauf), sonst sähe man
- * von dunklen Etagen nur einen Kasten. Kleine Farmen und freie Plattformen bleiben ganz.
+ * von dunklen Etagen nur einen Kasten. Ein Dach darf auf zwei Ebenen verteilt sein, etwa mit
+ * erhöhtem Glasgang. Kleine Farmen und freie Plattformen bleiben ganz.
  */
 export function withoutRoof(s: Structure): Structure {
   const { x: w, z: d } = s.size;
   const area = w * d;
-  const share = (y: number, counts: (x: number, z: number) => boolean) => {
-    const layer = [...s.blocks.subarray(y * area, (y + 1) * area)].filter((_, i) => counts(i % w, Math.floor(i / w)));
-    return layer.filter((b) => b !== 0).length / layer.length;
-  };
-  const filled = (y: number) => share(y, () => true);
-  let y = s.size.y - 1;
-  while (y > 0 && filled(y) < 0.1) y--;
-  // Was ganz im Boden liegt, hat Erde statt Wände um sich.
-  const walled = () => s.ground === s.size.y || share(y - 1, (x, z) => x === 0 || z === 0 || x === w - 1 || z === d - 1) > 0.9;
-  if (area < 60 || y < 3 || filled(y) < 0.85 || !walled()) return s;
-  return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
+  const cells = Array.from({ length: area }, (_, i) => i);
+  const rim = cells.filter((i) => i % w === 0 || i % w === w - 1 || i < w || i >= area - w);
+  /** Anteil der Säulen, die zwischen den beiden Ebenen einen Block haben. */
+  const filled = (from: number, to: number, columns = cells) =>
+    columns.filter((i) => { for (let y = from; y <= to; y++) if (s.blocks[y * area + i] !== 0) return true; return false; }).length / columns.length;
+  let top = s.size.y - 1;
+  while (top > 0 && filled(top, top) < 0.1) top--;
+  if (area < 60) return s;
+  for (const y of [top, top - 1]) {
+    // Was ganz im Boden liegt, hat Erde statt Wände um sich.
+    if (y >= 3 && filled(y, top) >= 0.85 && (s.ground === s.size.y || filled(y - 1, y - 1, rim) > 0.9)) {
+      return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
+    }
+  }
+  return s;
 }
 
 /** Ecke, von der aus geschaut wird: x 1 = Osten, z 1 = Süden. */

@@ -19,6 +19,7 @@ const index = new PackIndex(
     reeds: { textures: 'reeds' },
     bed: { textures: 'stone' },
     crafter: { textures: 'stone' },
+    stonecutter_block: { textures: 'stone' },
   },
   {
     texture_data: Object.fromEntries(
@@ -160,6 +161,12 @@ describe('buildModel – Formen', () => {
     const stairs = m('minecraft:stone_stairs[facing=east,half=bottom]');
     expect(stairs.elements).toHaveLength(2);
     expect(stairs.rotY).toBe(1);
+  });
+
+  it('Steinsäge zeigt ihr Sägeblatt auf einem halbhohen Sockel', () => {
+    const { elements, layer } = m('minecraft:stonecutter[facing=north]');
+    expect(layer).toBe('cutout');
+    expect(elements).toMatchObject([{ to: [16, 9, 16] }, { from: [1, 9, 8], to: [15, 16, 8], faces: { north: { uv: [1, 9, 15, 16] } } }]);
   });
 
   it('volle Blöcke verdecken, durchsichtige nicht', () => {

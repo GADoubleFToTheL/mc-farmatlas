@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "id": "handelshalle",
+  "name": "Handelshalle (zehn Dorfbewohner)",
+  "category": "villager-handel",
+  "outputs": [],
+  "icon": "minecraft:emerald",
+  "tags": [
+    "Dorfbewohner",
+    "Handel",
+    "Smaragde",
+    "Bibliothekar",
+    "Verzauberte Bücher",
+    "Reparatur",
+    "Villager",
+    "Trading Hall",
+    "Beruf",
+    "Arbeitsblock",
+    "Dorf"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Mindestens 100 Blöcke Abstand zum nächsten Dorf, damit sich niemand dort ein Bett oder einen Arbeitsblock sucht.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Dorfbewohner füllen ihre Waren nur auf, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "10 Dorfbewohner (Erwachsene, keine Nichtsnutze in Grün)"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Links und rechts vom Gang steht in jeder Zelle ein Dorfbewohner, und direkt vor ihm sein Arbeitsblock. Du handelst durch den Schlitz darüber. Die Stufe im Fenster macht den Ausgang zu niedrig für ihn, darum bleibt er drin, auch wenn du den Arbeitsblock abbaust. Entscheidend ist die Reihenfolge: erst der Dorfbewohner, dann sein Arbeitsblock, dann der nächste. So bekommt jeder den Beruf, den du willst, und kann morgens und nachmittags seine Waren auffüllen.",
+  "steps": [
+    {
+      "text": "Leg den Boden aus Brettern und stell die Pfeiler, Wände und Zellen auf. Lass die Tür und alle zehn Arbeitsblöcke noch weg.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Setz die Decke über den Zellen. Danach kommt in jedes Fenster eine Stufe, und zwar oben: Stell dich in den Gang und klick die Unterseite der Decke an. Prüf jede einzelne, sie halten später die Dorfbewohner auf.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Deck den Gang mit Glas, häng die drei Laternen auf und stell das Bett ans Ende. Ein Bett genügt. Ganz ohne nimmt in Bedrock niemand einen Beruf an.",
+      "layers": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Leg Schienen von deinen Dorfbewohnern durch den Eingang in den Gang und mit einer Kurve bis an die Rückwand der ersten Zelle. Stell eine Lore darauf und schieb sie gegen einen Dorfbewohner, dann steigt er ein. Lauf hinterher und schieb die Lore bis in die Zelle.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Stell dich vor die Zelle und schlag die Lore mit einem Schwert weg. Ziel auf ihre Vorderseite unter dem Dorfbewohner, ein Schlag reicht. Er bleibt in der Zelle, denn der Spalt ist zu niedrig. Nimm die Schienen vor der Zelle wieder auf.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Setz jetzt vom Gang aus seinen Arbeitsblock vor ihn. Nach ein paar Sekunden trägt er die passende Kleidung. Erst dann holst du den nächsten.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Wenn alle zehn versorgt sind, nimm die Schienen heraus und setz die Tür ein.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Zum Handeln stellst du dich in den Gang, schaust durch den Schlitz unter der Stufe und tippst den Dorfbewohner an. Am Anfang kaufen sie für je einen Smaragd: der Bibliothekar 24 Papier, der Pfeilmacher 32 Stöcke, der Bauer 20 Weizen, 22 Karotten, 26 Kartoffeln oder 15 Rote Bete, der Geistliche 32 verrottetes Fleisch, der Rüstungs- und der Werkzeugschmied 15 Kohle und der Steinmetz 10 Tonkugeln. Jeder nimmt 16 solche Portionen, dann muss er auffüllen."
+    },
+    {
+      "text": "Gefällt dir das Buch eines Bibliothekars nicht, bau sein Lesepult ab. Warte, bis er seine Kleidung verliert, und setz es wieder hin. Er macht dir ein neues Angebot. Das geht so oft du willst, aber nur, solange du noch nie mit ihm gehandelt hast.",
+      "layers": [
+        2
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Setz nie alle Arbeitsblöcke auf einmal. Im Test griff sich dann jeder irgendeinen, und nur einer von zehn konnte auffüllen.",
+    "Ein Dorfbewohner bleibt arbeitslos? Dann hat ein anderer seinen Block genommen, es fehlt das Bett, oder er ist ein Nichtsnutz in grüner Kleidung.",
+    "Das Bett muss unten im Gang stehen. Auf dem Dach hat es im Test nicht gewirkt.",
+    "Schau beim Handeln nicht zu hoch, sonst triffst du die Stufe. Der Hals des Dorfbewohners ist ein gutes Ziel.",
+    "Du kannst jeden Arbeitsblock tauschen, zum Beispiel gegen ein Fass (Fischer), einen Räucherofen (Metzger), einen Schleifstein (Waffenschmied) oder einen Webstuhl (Schäfer).",
+    "Dorfbewohner bekommst du aus einem Dorf oder aus einer Dorfbewohner-Zucht. Kinder nehmen erst einen Beruf an, wenn sie erwachsen sind."
+  ],
+  "editionNotes": {
+    "bedrock": "Bei Mojang liegt eine unbestätigte Meldung, dass Dorfbewohner nach dem Neustart ihren Arbeitsblock vergessen (MCPE-241527). In unserem Test blieb auf 26.62 und 26.71 alles erhalten, auch nach dem Beenden und Neustarten des Spiels."
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung der üblichen Zellenhalle. Maße, Fenster mit Stufe und Reihenfolge haben wir im Spiel ausprobiert."
+  },
+  "extras": [
+    {
+      "item": "minecraft:rail",
+      "count": 16,
+      "note": "reichen vom Eingang bis in die hinterste Zelle, danach wieder frei. Für den Weg von deinen Dorfbewohnern brauchst du mehr."
+    },
+    {
+      "item": "minecraft:minecart",
+      "count": 1,
+      "note": "eine reicht für alle zehn"
+    },
+    {
+      "item": "Schwert",
+      "count": 1,
+      "note": "zum Wegschlagen der Lore"
+    },
+    {
+      "item": "Dorfbewohner",
+      "count": 10,
+      "note": "z. B. aus der Dorfbewohner-Zucht"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Villager (Berufe, Arbeitsblöcke, Auffüllen)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Villager",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Trading (was sie kaufen und verkaufen)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Trading",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Tutorial: Trading hall (Bauweisen)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Villager_trading_hall",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "MCPE-241527: Dorfbewohner erkennen ihren Arbeitsblock nach dem Neustart nicht",
+      "author": "Mojang (Fehlerliste)",
+      "url": "https://bugs.mojang.com/browse/MCPE-241527"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 2,
+    "measured": [],
+    "conditions": "Je drei Hallen auf 26.62 und 26.71, drei Spieltage lang. Alle 60 Dorfbewohner bekamen den Beruf ihres Arbeitsblocks, blieben in ihrer Zelle und füllten täglich zweimal auf. Auch nach dem Fortgehen und nach einem kompletten Neustart arbeiteten alle weiter. Ein Testspieler hat Lore und Dorfbewohner in fünf verschiedene Zellen geschoben, die Lore weggeschlagen, ein Lesepult viermal neu gesetzt und die kniffligen Teile selbst gebaut. Welche Waren angeboten werden, kann der Test nicht auslesen."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 4
+    },
+    "palette": {
+      "P": "minecraft:oak_planks",
+      "L": "minecraft:oak_log[axis=y]",
+      "s": "minecraft:oak_slab[type=top]",
+      "g": "minecraft:glass",
+      "l": "minecraft:lantern[hanging=true]",
+      "t": "minecraft:oak_door[facing=east,half=lower,hinge=left,open=false]",
+      "o": "minecraft:oak_door[facing=east,half=upper,hinge=left,open=false]",
+      "u": "minecraft:white_bed[facing=south,part=foot]",
+      "v": "minecraft:white_bed[facing=south,part=head]",
+      "A": "minecraft:lectern[facing=south]",
+      "F": "minecraft:composter",
+      "G": "minecraft:brewing_stand",
+      "H": "minecraft:blast_furnace[facing=north]",
+      "I": "minecraft:smithing_table",
+      "E": "minecraft:fletching_table",
+      "J": "minecraft:stonecutter[facing=north]"
+    },
+    "layers": [
+      [
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP"
+      ],
+      [
+        "LPLPLPLPLPLL",
+        "P.P.P.P.P.PP",
+        "LALALALALELL",
+        "P..........P",
+        "t.........uP",
+        "P.........vP",
+        "LFLGLHLILJLL",
+        "P.P.P.P.P.PP",
+        "LPLPLPLPLPLL"
+      ],
+      [
+        "LPLPLPLPLPLL",
+        "P.P.P.P.P.PP",
+        "LsLsLsLsLsLL",
+        "P..........P",
+        "o..........P",
+        "P..........P",
+        "LsLsLsLsLsLL",
+        "P.P.P.P.P.PP",
+        "LPLPLPLPLPLL"
+      ],
+      [
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "P..........P",
+        "P.l...l...lP",
+        "P..........P",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP",
+        "PPPPPPPPPPPP"
+      ],
+      [
+        "............",
+        "............",
+        "PPPPPPPPPPPP",
+        "PggggggggggP",
+        "PgPgggPgggPP",
+        "PggggggggggP",
+        "PPPPPPPPPPPP",
+        "............",
+        "............"
+      ]
+    ],
+    "ground": 1
+  }
+}

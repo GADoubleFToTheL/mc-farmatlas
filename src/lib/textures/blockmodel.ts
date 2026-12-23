@@ -238,7 +238,6 @@ const SHAPES: ReadonlyArray<readonly [RegExp, ...Cuboid[]]> = [
   [/^(cake|.*_cake)$/, [1, 0, 1, 15, 8, 15]],
   [/^enchanting_table$/, [0, 0, 0, 16, 12, 16]],
   [/^end_portal_frame$/, [0, 0, 0, 16, 13, 16]],
-  [/^stonecutter$/, [0, 0, 0, 16, 9, 16]],
   [/^honey_block$/, [1, 0, 1, 15, 15, 15]],
   [/^decorated_pot$/, [1, 0, 1, 15, 16, 15]],
   [/^heavy_core$/, [4, 0, 4, 12, 8, 12]],
@@ -639,11 +638,17 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
     return { ...cube, rotY: fromNorth(front) };
   }
 
+  if (id === 'stonecutter') {
+    // Bedrock führt das Sägeblatt als Ost- und Westseite; es liegt im unteren Teil seines Bildes.
+    const saw = { ...faces.east, uv: [1, 9, 15, 16] as FaceTex['uv'] };
+    const base = box([0, 0, 0], [16, 9, 16], { ...faces, east: faces.north, west: faces.north });
+    return model([base, box([1, 9, 8], [15, 16, 8], { north: saw, south: saw })], { layer: 'cutout', rotY: fromSouth(facing) });
+  }
+
   const shape = SHAPES.find(([pattern]) => pattern.test(id));
   if (shape) {
     const [, ...cuboids] = shape as [RegExp, ...Cuboid[]];
     const elements = cuboids.map(([x0, y0, z0, x1, y1, z1]) => box([x0, y0, z0], [x1, y1, z1], faces));
-    if (id === 'stonecutter') elements.push(box([1, 9, 8], [15, 16, 8], { north: faces.north, south: faces.north }));
     const layer = id === 'nether_portal' || id === 'honey_block' ? 'blend' : /chain|brewing|hook|pickle/.test(id) ? 'cutout' : 'opaque';
     const m = model(elements, { layer });
     if (id === 'nether_portal') return { ...m, rotY: p.axis === 'z' ? 1 : 0 };
