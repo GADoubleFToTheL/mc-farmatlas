@@ -14,6 +14,7 @@ export function texturesForFarms(farms: readonly Farm[], index: PackIndex): Arra
   const needed = new Map<string, { path: string; tint?: Tint }>();
   const addItems = (ids: Iterable<string>): void => {
     for (const id of ids) {
+      if (!id.startsWith('minecraft:')) continue; // freie Angaben wie „Schwert“ haben kein Bild
       const path = itemTexture(id, index);
       if (path) needed.set(path, { path });
     }

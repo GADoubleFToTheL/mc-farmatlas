@@ -434,6 +434,9 @@ const JAVA_TO_BEDROCK_ID: Record<string, string> = {
   glow_item_frame: 'glow_frame',
   chain: 'iron_chain',
   cave_vines_plant: 'cave_vines',
+  flowering_azalea_leaves: 'azalea_leaves_flowered',
+  waxed_copper_block: 'waxed_copper',
+  frogspawn: 'frog_spawn',
 };
 
 /** Reihenfolge der Farbnummern in Bedrock. */

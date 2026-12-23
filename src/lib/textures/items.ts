@@ -2,6 +2,7 @@
  * Flache Item-Bilder aus Mojangs Bedrock-Paket: welche Datei gehört zu welcher Item-ID?
  * Blöcke ohne eigenes Item-Bild zeichnet die App räumlich, wie im Inventar.
  */
+import { javaToBedrock } from '../bedrock';
 import type { PackIndex } from './pack';
 
 /** Items, deren Datei anders heißt – und Blöcke, die im Inventar flach gezeigt werden. */
@@ -30,11 +31,14 @@ const FILES: Record<string, string> = {
   porkchop: 'porkchop_raw',
   cooked_porkchop: 'porkchop_cooked',
   glass_bottle: 'potion_bottle_empty',
+  potion: 'potion_bottle_drinkable',
+  splash_potion: 'potion_bottle_splash',
   bone_meal: 'dye_powder_white',
   cocoa_beans: 'dye_powder_brown',
   ink_sac: 'dye_powder_black',
   glow_ink_sac: 'dye_powder_glow',
   lapis_lazuli: 'dye_powder_blue',
+  green_dye: 'dye_powder_green',
   wheat_seeds: 'seeds_wheat',
   beetroot_seeds: 'seeds_beetroot',
   pumpkin_seeds: 'seeds_pumpkin',
@@ -77,6 +81,7 @@ const FILES: Record<string, string> = {
 /** Pfad des flachen Item-Bildes; null, wenn das Item als Block gezeichnet werden soll. */
 export function itemTexture(id: string, index: PackIndex): string | null {
   const short = id.slice(id.indexOf(':') + 1);
-  const file = FILES[short] ?? (index.blockFaces(short) ? null : short);
+  const isBlock = index.blockFaces(short) ?? index.blockFaces(javaToBedrock({ id, props: {} }).name);
+  const file = FILES[short] ?? (isBlock ? null : short);
   return file ? `textures/items/${file}` : null;
 }

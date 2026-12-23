@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { itemTexture } from './items';
 import { PackIndex, parseLooseJson } from './pack';
 
 // Eigene kleine Beispiele im Aufbau von Mojangs Dateien (die Originale liegen nicht im Repo).
@@ -10,6 +11,7 @@ const blocks = parseLooseJson(`﻿{
   "observer": { "textures": { "down": "o_bottom", "east": "o_east", "north": "o_north", "south": "o_south", "up": "o_top", "west": "o_west" } },
   "grass": { "textures": { "down": "grass_bottom", "side": "grass_side", "up": "grass_top" } },
   "seaLantern": { "textures": "sea_lantern" },
+  "lit_pumpkin": { "textures": "pumpkin_face" },
   "air": {}
 }`);
 const terrain = parseLooseJson(`{
@@ -56,5 +58,14 @@ describe('PackIndex', () => {
     expect(index.texturePath('repeater_up', 1)).toBe('textures/blocks/repeater_on');
     expect(index.texturePath('repeater_up', 9)).toBe('textures/blocks/repeater_on');
     expect(index.texturePath('fehlt')).toBeNull();
+  });
+});
+
+describe('itemTexture', () => {
+  it('nennt für Items die Bilddatei und lässt Blöcke räumlich zeichnen, auch wenn sie in Java anders heißen', () => {
+    expect(itemTexture('minecraft:iron_ingot', index)).toBe('textures/items/iron_ingot');
+    expect(itemTexture('minecraft:golden_sword', index)).toBe('textures/items/gold_sword');
+    expect(itemTexture('minecraft:stone', index)).toBeNull();
+    expect(itemTexture('minecraft:jack_o_lantern', index)).toBeNull();
   });
 });
