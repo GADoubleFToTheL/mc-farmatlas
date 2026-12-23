@@ -40,6 +40,19 @@ export function groundPlate(
   return { margin, y: ground - 1, structure: { size: plate, syntax: 'java', palette: [AIR, { id: GROUND[dimension], props: {} }], blocks } };
 }
 
+/**
+ * Fürs Schaubild: ohne geschlossenes Dach (und ohne die Fackeln darauf), sonst sähe man
+ * von dunklen Etagen nur einen Kasten. Kleine Farmen bleiben ganz.
+ */
+export function withoutRoof(s: Structure): Structure {
+  const area = s.size.x * s.size.z;
+  const filled = (y: number) => s.blocks.subarray(y * area, (y + 1) * area).filter((b) => b !== 0).length / area;
+  let y = s.size.y - 1;
+  while (y > 0 && filled(y) < 0.1) y--;
+  if (area < 60 || y < 3 || filled(y) < 0.85) return s;
+  return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
+}
+
 /** Ecke, von der aus geschaut wird: x 1 = Osten, z 1 = Süden. */
 export type Corner = readonly [x: 1 | -1, z: 1 | -1];
 const CORNERS: readonly Corner[] = [[1, 1], [-1, 1], [1, -1], [-1, -1]];

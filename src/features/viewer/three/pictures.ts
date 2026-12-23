@@ -4,7 +4,7 @@
  * fertige Farmbilder liegen in der Cache-API, damit die Übersicht sofort da ist.
  */
 import { Group, Mesh, OrthographicCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import { bestCorner, groundPlate } from '../../../lib/scenery';
+import { bestCorner, groundPlate, withoutRoof } from '../../../lib/scenery';
 import type { Farm } from '../../../lib/schema';
 import { AIR, structureFromBlueprint, type Structure } from '../../../lib/structure';
 import { itemTexture } from '../../../lib/textures/items';
@@ -59,7 +59,7 @@ function frame(camera: OrthographicCamera, direction: Vector3, min: Vector3, max
 
 async function drawFarm(farm: Farm, index: PackIndex | null, width: number): Promise<Blob | null> {
   if (!farm.blueprint) return null;
-  const structure = structureFromBlueprint(farm.blueprint);
+  const structure = withoutRoof(structureFromBlueprint(farm.blueprint));
   const { structure: plate, margin, y: plateY } = groundPlate(structure, farm.requirements.dimension[0]!);
   const resolver = new ModelResolver(structure, buildVisuals(structure), index);
   const blocks = new BlockScene(resolver);
@@ -97,7 +97,8 @@ const farmPictures = new Map<string, Promise<string | null>>();
 export function farmPicture(farm: Farm, index: PackIndex | null, size: PictureSize): Promise<string | null> {
   const width = PICTURE_WIDTH[size];
   const prefix = `${import.meta.env.BASE_URL}__bilder/${farm.id}/${width}/`;
-  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-${hash(JSON.stringify(farm.blueprint))}`;
+  // Die Zahl steigt, wenn dieselbe Farm anders gezeichnet wird – sonst bliebe das alte Bild im Speicher des Geräts.
+  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-2-${hash(JSON.stringify(farm.blueprint))}`;
   let picture = farmPictures.get(key);
   if (!picture) {
     picture = (async () => {

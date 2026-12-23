@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import {
   DIFFICULTY_LABELS,
   DIMENSION_LABELS,
@@ -9,7 +9,9 @@ import {
   type FarmSummary,
 } from '../../lib/catalog';
 import { displayName } from '../../lib/names';
+import { withoutRoof } from '../../lib/scenery';
 import { EDITIONS, type Edition, type Farm } from '../../lib/schema';
+import { structureFromBlueprint } from '../../lib/structure';
 import { Difficulty, Fold, Section } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { formatPerHour, formatSize } from '../catalog/FarmCard';
@@ -104,6 +106,10 @@ export function FarmInfo({
   const req = farm.requirements;
   const editions = EDITIONS.filter((e) => farm.editions[e]).sort((a) => (a === myEdition ? -1 : 1));
   const editionNotes = editions.filter((e) => farm.editionNotes?.[e]);
+  const roofHidden = useMemo(() => {
+    const structure = farm.blueprint && structureFromBlueprint(farm.blueprint);
+    return !!structure && withoutRoof(structure) !== structure;
+  }, [farm]);
 
   return (
     <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:grid-rows-[auto_1fr]">
@@ -111,6 +117,7 @@ export function FarmInfo({
         {summary.hasBlueprint && (
           <button type="button" onClick={onOpenPlan} className="group relative -mx-4 block sm:mx-0">
             <FarmPicture farm={farm} size="gross" alt={`${farm.name}, fertig gebaut`} className="aspect-4/3 sm:rounded-xl" />
+            {roofHidden && <span className="absolute bottom-4 left-4 rounded-md bg-black/70 px-2.5 py-1 text-xs text-white">Dach ausgeblendet</span>}
             <span className="absolute right-4 bottom-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-black/70 px-4 text-sm font-medium text-white group-hover:bg-black/85">
               <Icon name="cube" />
               In 3D ansehen

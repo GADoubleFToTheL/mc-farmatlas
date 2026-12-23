@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestCorner, groundPlate } from './scenery';
+import { bestCorner, groundPlate, withoutRoof } from './scenery';
 import { structureFromBlueprint } from './structure';
 
 describe('Kulisse', () => {
@@ -20,6 +20,22 @@ describe('Kulisse', () => {
     const rows = Array.from({ length: 5 }, (_, z) => [...structure.blocks.slice(z * 7, z * 7 + 7)].join(''));
     // Wo die Farm steht und in ihrer Grube liegt kein Boden, daneben schon
     expect(rows).toEqual(['1111111', '1000111', '1000111', '1000111', '1111111']);
+  });
+
+  it('zeigt große geschlossene Farmen ohne Dach, kleine und offene ganz', () => {
+    const farm = (width: number, roof: string, top: string) =>
+      structureFromBlueprint({
+        format: 'grid',
+        stateSyntax: 'java',
+        start: { x: 0, y: 0, z: 0 },
+        palette: { S: 'minecraft:stone', t: 'minecraft:torch' },
+        layers: ['S', '.', '.', roof, top].map((c, y) => Array.from({ length: width }, (_, z) => (y === 4 && z > 0 ? '.' : c).repeat(width))),
+      });
+    const closed = withoutRoof(farm(12, 'S', 't'));
+    expect(closed.size.y).toBe(3);
+    expect(closed.blocks).toHaveLength(3 * 144);
+    expect(withoutRoof(farm(5, 'S', 't')).size.y).toBe(5);
+    expect(withoutRoof(farm(12, '.', 't')).size.y).toBe(5);
   });
 
   it('schaut von der Seite, auf der die Technik zu sehen ist', () => {
