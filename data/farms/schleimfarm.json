@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "id": "schleimfarm",
+  "name": "Schleimfarm (im Schleim-Chunk, zwei Etagen)",
+  "category": "mobs-xp",
+  "outputs": [
+    "minecraft:slime_ball"
+  ],
+  "tags": [
+    "Schleim",
+    "Schleimball",
+    "Schleimbälle",
+    "Slime",
+    "Slimefarm",
+    "Slime-Chunk",
+    "klebrige Kolben",
+    "Leine",
+    "Schleimblock",
+    "slime farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 3,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": "Überall außer im Pilzland und in der tiefen Finsternis, dort entstehen keine Schleime.",
+    "yLevel": "Truhe auf Höhe 28. Schleime entstehen im Chunk nur unterhalb von Höhe 40.",
+    "specialLocation": "In einem Schleim-Chunk. In Bedrock liegen sie in jeder Welt an denselben Stellen.",
+    "afk": {
+      "required": true,
+      "distance": "30 bis 36 Blöcke über der Truhe, genau über dem Loch in der Mitte. Steht die Truhe auf Höhe 28, wartest du auf Höhe 62.",
+      "note": "Du musst nichts tun, nur warten. Schon 40 Blöcke über der Truhe kam im Test ein Viertel weniger an, bei 44 fast nichts mehr."
+    },
+    "mobs": [],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": true,
+    "chunkNote": "Die Außenwand ragt im Norden und Westen zwei, im Süden und Osten drei Blöcke über den Schleim-Chunk hinaus. So liegt der ganze Chunk im Innenraum."
+  },
+  "principle": "In einem Schleim-Chunk entstehen Schleime auch bei Licht. Darum sitzen in den Decken Kürbislaternen: Sie halten alle anderen Monster fern, die Schleime stört das nicht. Auf dem Boden jeder Etage steht Gerüstbau, und darüber strömt Wasser von zwei Seiten zur Rinne in der Mitte und weiter zum Loch. Unten brennen neun Lagerfeuer auf Trichtern. Große Schleime zerfallen dort in kleine, und die kleinen lassen Schleimbälle fallen. Die Trichter bringen sie in die Doppeltruhe.",
+  "steps": [
+    {
+      "text": "Such einen Schleim-Chunk. Die verlinkte Karte „Slime Finder PE“ zeigt sie dir, eine Weltnummer brauchst du dafür nicht. Schalte in den Einstellungen deiner Welt die Koordinaten ein und markiere die vier Ecken des Chunks.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Heb unter der späteren Mitte auf Höhe 28 ein Loch von drei mal drei Blöcken aus und stell daneben die Doppeltruhe auf. Ins Loch kommen neun Trichter. Fang immer an der Truhe an und klick schleichend an die Rückseite des letzten Blocks. Hinter jeder Truhenhälfte stehen drei Trichter, die zu ihr zeigen. Die dritte Reihe daneben läuft genauso, nur ihr vorderster Trichter zeigt zur Seite in seinen Nachbarn.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Stell auf jeden Trichter ein Lagerfeuer, auch hier schleichend. Über die Truhe kommt Glas statt Stein, sonst lässt sie sich nicht öffnen. Zieh die Wand um das Loch dann noch einen Block höher.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Jetzt kommt die erste Etage, außen 21 × 21 Blöcke groß. Gräbst du sie in den Stein, dann lass Wände, Boden und Dach einfach stehen, das spart fast den ganzen Bruchstein. In der Mitte des Bodens bleibt das Loch von drei mal drei Blöcken offen.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Die Wände sind innen drei Blöcke hoch. Stell Gerüstbau-Blöcke auf den ganzen Boden. Nur die drei mittleren Reihen bleiben frei, das ist die Rinne zum Loch.",
+      "layers": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "text": "Deck das Loch mit neun Blöcken ab, bevor du Wasser holst. Entlang der beiden Wände, die parallel zur Rinne laufen, kommt je eine Reihe von 19 Quellen oben auf das Gerüst. Stell dich dafür auf das Gerüst und klick mit dem Eimer an die Wand direkt darüber. Klick nicht auf das Gerüst selbst, sonst läuft das Wasser in den Gerüstblock. Nimm dann die neun Blöcke aus der noch trockenen Rinne wieder weg und gieß an ihre beiden Enden je drei Quellen auf den Boden. Kurz vor dem Loch hört das Wasser von selbst auf.",
+      "layers": [
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Der Boden der zweiten Etage ist zugleich die Decke der ersten. Setz zwölf Kürbislaternen mit hinein und lass das Loch in der Mitte wieder frei. Die zweite Etage baust du genauso wie die erste.",
+      "layers": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "text": "Schließ das Dach, auch dort sitzen zwölf Kürbislaternen. Mauere zuletzt deinen Ausgang zu.",
+      "layers": [
+        12
+      ]
+    },
+    {
+      "text": "Richte dir den Warteplatz ein: genau über der Mitte, 34 Blöcke über der Truhe. Zur Truhe gräbst du dir einen Gang. Leere sie alle paar Stunden.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Willst du mehr, dann setz die Truhe vier Blöcke tiefer und bau eine dritte Etage obendrauf. Im Test kam damit gut die Hälfte mehr an.",
+      "layers": [
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Prüf den Chunk zweimal, bevor du gräbst. Außerhalb eines Schleim-Chunks kam im Test kein einziger Schleimball an.",
+    "Leuchte Höhlen im Umkreis von 44 Blöcken um deinen Warteplatz aus. Jedes Monster in einer dunklen Ecke fehlt dir in der Farm. Gemessen wurde in einer leeren Welt ohne Höhlen.",
+    "Lass die Kürbislaternen nicht weg. Im Dunkeln entstanden vor allem Zombies, Creeper und Skelette, und nur ein Sechstel der Schleimbälle kam an.",
+    "Die Rinne muss drei Blöcke breit sein. Bei zwei Blöcken blieben die großen Schleime im Test stecken.",
+    "Fall nicht ins Loch. Unten stehst du mitten in den Lagerfeuern.",
+    "Auf dem Schwierigkeitsgrad Friedlich entstehen keine Schleime."
+  ],
+  "editionNotes": {
+    "bedrock": "In Bedrock hängen die Schleim-Chunks nicht von deiner Welt ab. Karten für Java zeigen andere Stellen und passen hier nicht."
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung mit bekannten Bausteinen: beleuchtete Etagen im Schleim-Chunk, Wasser auf Gerüst und Lagerfeuer über Trichtern. Maße, Rinne und Sammelstelle sind von uns ausgearbeitet und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 2,
+      "note": "plus eine unendliche Quelle in der Nähe, du setzt 88 Quellen"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Slime farming (Mechanik)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Slime_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Slime (Schleim-Chunks in Bedrock)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Slime",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Slime Finder PE (Karte der Schleim-Chunks für Bedrock)",
+      "author": "depressed-pho",
+      "url": "https://depressed-pho.github.io/slime-finder-pe/"
+    },
+    {
+      "title": "Tutorial: Mob farm – Active mob displacement (Wasser auf Gerüst)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Mob_farm",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "minecraft:slime_ball",
+        "perHour": 666
+      }
+    ],
+    "conditions": "Je eine Spielstunde pro Version in zwei verschiedenen Schleim-Chunks: 721 und 561 Schleimbälle auf 26.62, 703 und 678 auf 26.71. Die Truhe stand auf Höhe 28, der Testspieler 34 Blöcke darüber. Simulationsdistanz 4, Schwierigkeit Normal. Die Welt war leer, also ohne Höhlen ringsum. In deiner Welt kommt weniger an, solange dunkle Höhlen in der Nähe sind. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, und jeder Block saß richtig."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 10,
+      "y": 0,
+      "z": 12
+    },
+    "palette": {
+      "#": "minecraft:cobblestone",
+      "h": "minecraft:hopper[facing=south]",
+      "c": "minecraft:chest[facing=south,type=right]",
+      "C": "minecraft:chest[facing=south,type=left]",
+      "g": "minecraft:glass",
+      "s": "minecraft:scaffolding",
+      "W": "minecraft:water[level=0]",
+      "J": "minecraft:jack_o_lantern[facing=south]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "f": "minecraft:campfire[facing=south,lit=true]",
+      "e": "minecraft:hopper[facing=east]"
+    },
+    "layers": [
+      [
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".........###.........",
+        "........#hhh#........",
+        "........#hhh#........",
+        "........#ehh#........",
+        ".........#cC.........",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        "....................."
+      ],
+      [
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".........###.........",
+        "........#fff#........",
+        "........#fff#........",
+        "........#fff#........",
+        ".........ggg.........",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        "....................."
+      ],
+      [
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".........###.........",
+        "........#...#........",
+        "........#...#........",
+        "........#...#........",
+        ".........###.........",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        ".....................",
+        "....................."
+      ],
+      [
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#########...#########",
+        "#########...#########",
+        "#########...#########",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#W1234567...7654321W#",
+        "#W1234567...7654321W#",
+        "#W1234567...7654321W#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#WWWWWWWWWWWWWWWWWWW#",
+        "#1111111111111111111#",
+        "#2222222222222222222#",
+        "#3333333333333333333#",
+        "#4444444444444444444#",
+        "#5555555555555555555#",
+        "#6666666666666666666#",
+        "#7777777777777777777#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#7777777777777777777#",
+        "#6666666666666666666#",
+        "#5555555555555555555#",
+        "#4444444444444444444#",
+        "#3333333333333333333#",
+        "#2222222222222222222#",
+        "#1111111111111111111#",
+        "#WWWWWWWWWWWWWWWWWWW#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#########...#########",
+        "#########...#########",
+        "#########...#########",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#W1234567...7654321W#",
+        "#W1234567...7654321W#",
+        "#W1234567...7654321W#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#sssssssssssssssssss#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#WWWWWWWWWWWWWWWWWWW#",
+        "#1111111111111111111#",
+        "#2222222222222222222#",
+        "#3333333333333333333#",
+        "#4444444444444444444#",
+        "#5555555555555555555#",
+        "#6666666666666666666#",
+        "#7777777777777777777#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#7777777777777777777#",
+        "#6666666666666666666#",
+        "#5555555555555555555#",
+        "#4444444444444444444#",
+        "#3333333333333333333#",
+        "#2222222222222222222#",
+        "#1111111111111111111#",
+        "#WWWWWWWWWWWWWWWWWWW#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#...................#",
+        "#####################"
+      ],
+      [
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "####J#####J#####J####",
+        "#####################",
+        "#####################",
+        "#####################",
+        "#####################"
+      ]
+    ]
+  }
+}
