@@ -29,6 +29,10 @@ function open(): Promise<IDBPDatabase<FarmatlasDB> | null> {
           if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings');
           if (!db.objectStoreNames.contains('userFarms')) db.createObjectStore('userFarms', { keyPath: 'id' });
         },
+        // Handys kappen die Verbindung, wenn die App lange im Hintergrund liegt: beim nächsten Zugriff neu öffnen.
+        terminated() {
+          dbPromise = null;
+        },
       });
     } catch (e) {
       console.warn('IndexedDB nicht verfügbar – Daten werden nicht dauerhaft gespeichert.', e);
@@ -50,6 +54,11 @@ export async function loadAllFarmStates(): Promise<FarmState[]> {
 export async function saveFarmState(state: FarmState): Promise<void> {
   const db = await open();
   await db?.put('farmState', state);
+}
+
+export async function deleteFarmState(farmId: string): Promise<void> {
+  const db = await open();
+  await db?.delete('farmState', farmId);
 }
 
 export async function replaceAllFarmStates(states: FarmState[]): Promise<void> {

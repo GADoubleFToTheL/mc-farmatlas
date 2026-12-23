@@ -54,7 +54,7 @@
       ]
     },
     {
-      "text": "Setze die Kolben. Stell dich dafür ins Becken und schau nach außen, dann zeigt jede Stoßfläche nach innen. Dahinter kommt außen je eine Reihe Bruchstein, und an beiden Enden wachsen die Wände mit. In diese Lage kommen nur zwei Eimer Wasser: Klick am geschlossenen Ende auf die Wand, einmal je Reihe. Den Rest füllt der Strom von selbst. Klick mit dem vollen Eimer nicht auf die Kolben.",
+      "text": "Setze die Kolben. Stell dich dafür ins Becken und schau nach außen, dann zeigt jede Stoßfläche nach innen. Dahinter kommt außen je eine Reihe Bruchstein, und an beiden Enden wachsen die Wände mit. In diese Lage kommen nur zwei Eimer Wasser: Klick am geschlossenen Ende, also gegenüber der Truhe, auf die Wand, einmal je Reihe. Den Rest füllt der Strom von selbst. Klick mit dem vollen Eimer nicht auf die Kolben.",
       "layers": [
         3
       ]
@@ -80,7 +80,8 @@
     {
       "text": "Lege ganz zum Schluss Redstone-Staub auf die beiden Steinreihen hinter den Beobachtern. Vorher würden die Kolben schon beim Füllen zustoßen.",
       "layers": [
-        4
+        4,
+        6
       ]
     }
   ],

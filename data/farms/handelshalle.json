@@ -61,7 +61,7 @@
       ]
     },
     {
-      "text": "Deck den Gang mit Glas, häng die drei Laternen auf und stell das Bett ans Ende. Ein Bett genügt. Ganz ohne nimmt in Bedrock niemand einen Beruf an.",
+      "text": "Leg rund um die Öffnung über dem Gang einen Rand aus Brettern und füll sie mit Glas. An drei Stellen kommt laut Plan ein Brett statt Glas hin, daran hängst du die Laternen. Stell das Bett ans Ende des Gangs. Ein Bett genügt. Ganz ohne nimmt in Bedrock niemand einen Beruf an.",
       "layers": [
         2,
         4,
@@ -71,37 +71,32 @@
     {
       "text": "Leg Schienen von deinen Dorfbewohnern durch den Eingang in den Gang und mit einer Kurve bis an die Rückwand der ersten Zelle. Stell eine Lore darauf und schieb sie gegen einen Dorfbewohner, dann steigt er ein. Lauf hinterher und schieb die Lore bis in die Zelle.",
       "layers": [
-        2
+        5
       ]
     },
     {
-      "text": "Stell dich vor die Zelle und schlag die Lore mit einem Schwert weg. Ziel auf ihre Vorderseite unter dem Dorfbewohner, ein Schlag reicht. Er bleibt in der Zelle, denn der Spalt ist zu niedrig. Nimm die Schienen vor der Zelle wieder auf.",
+      "text": "Stell dich vor die Zelle und schlag die Lore mit einem Schwert weg. Ziel auf ihre Vorderseite unter dem Dorfbewohner, ein Schlag reicht. Er bleibt in der Zelle, denn der Spalt ist zu niedrig für ihn. Du passt schleichend hindurch: Geh in die Öffnung, heb die Lore auf und nimm alle drei Schienen dieser Zelle mit, auch die unter dem Dorfbewohner. Steht erst der Arbeitsblock davor, kommst du an beides nicht mehr heran.",
       "layers": [
-        2,
-        3
+        5
       ]
     },
     {
       "text": "Setz jetzt vom Gang aus seinen Arbeitsblock vor ihn. Nach ein paar Sekunden trägt er die passende Kleidung. Erst dann holst du den nächsten.",
       "layers": [
-        2
+        5
       ]
     },
     {
-      "text": "Wenn alle zehn versorgt sind, nimm die Schienen heraus und setz die Tür ein.",
+      "text": "Wenn alle zehn versorgt sind, nimm die übrigen Schienen aus dem Gang und setz die Tür ein.",
       "layers": [
-        2,
-        3
+        5
       ]
     },
     {
       "text": "Zum Handeln stellst du dich in den Gang, schaust durch den Schlitz unter der Stufe und tippst den Dorfbewohner an. Am Anfang kaufen sie für je einen Smaragd: der Bibliothekar 24 Papier, der Pfeilmacher 32 Stöcke, der Bauer 20 Weizen, 22 Karotten, 26 Kartoffeln oder 15 Rote Bete, der Geistliche 32 verrottetes Fleisch, der Rüstungs- und der Werkzeugschmied 15 Kohle und der Steinmetz 10 Tonkugeln. Jeder nimmt 16 solche Portionen, dann muss er auffüllen."
     },
     {
-      "text": "Gefällt dir das Buch eines Bibliothekars nicht, bau sein Lesepult ab. Warte, bis er seine Kleidung verliert, und setz es wieder hin. Er macht dir ein neues Angebot. Das geht so oft du willst, aber nur, solange du noch nie mit ihm gehandelt hast.",
-      "layers": [
-        2
-      ]
+      "text": "Gefällt dir das Buch eines Bibliothekars nicht oder bietet er statt eines Buchs ein Bücherregal an, bau sein Lesepult ab. Warte, bis er seine Kleidung verliert, und setz es wieder hin. Er macht dir ein neues Angebot. Das geht so oft du willst, aber nur, solange du noch nie mit ihm gehandelt hast."
     }
   ],
   "pitfalls": [
@@ -175,7 +170,7 @@
     "date": "2026-12-23",
     "hours": 2,
     "measured": [],
-    "conditions": "Je drei Hallen auf 26.62 und 26.71, drei Spieltage lang. Alle 60 Dorfbewohner bekamen den Beruf ihres Arbeitsblocks, blieben in ihrer Zelle und füllten täglich zweimal auf. Auch nach dem Fortgehen und nach einem kompletten Neustart arbeiteten alle weiter. Ein Testspieler hat Lore und Dorfbewohner in fünf verschiedene Zellen geschoben, die Lore weggeschlagen, ein Lesepult viermal neu gesetzt und die kniffligen Teile selbst gebaut. Welche Waren angeboten werden, kann der Test nicht auslesen."
+    "conditions": "Je drei Hallen auf 26.62 und 26.71, drei Spieltage lang. Alle 60 Dorfbewohner bekamen den Beruf ihres Arbeitsblocks, blieben in ihrer Zelle und füllten täglich zweimal auf. Auch nach dem Fortgehen und nach einem kompletten Neustart arbeiteten alle weiter. Gedreht und gespiegelt klappte es in sechs weiteren Hallen genauso. Ein Testspieler hat Lore und Dorfbewohner in fünf verschiedene Zellen geschoben, die Lore weggeschlagen, ein Lesepult viermal neu gesetzt und die kniffligen Teile selbst gebaut. Welche Waren angeboten werden, kann der Test nicht auslesen."
   },
   "rate": null,
   "status": "ungeprueft",

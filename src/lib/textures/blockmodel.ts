@@ -510,7 +510,6 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
       id === 'wheat' ? cropStage(age, 8, 7)
       : id === 'carrots' || id === 'potatoes' ? cropStage(age, 4, 7)
       : id === 'beetroots' || id === 'nether_wart' ? cropStage(age, 4, 3)
-      : id === 'sweet_berry_bush' ? 0
       : 0;
     const faces = indexFaces(ctx, name, variant);
     if (!faces) return null;
@@ -575,7 +574,7 @@ export function buildModel(state: BlockState, ctx: ModelContext): BlockModel | n
   const faces = indexFaces(ctx, name);
   if (!faces) return null;
 
-  if (id.endsWith('_bed')) return bedModel(id.slice(0, -4), p.part === 'head', faces, facing);
+  if (id.endsWith('_bed') && id !== 'straw_bed') return bedModel(id.slice(0, -4), p.part === 'head', faces, facing);
 
   if (id.endsWith('_fence_gate')) {
     const posts = [box([0, 5, 7], [2, 16, 9], faces), box([14, 5, 7], [16, 16, 9], faces)];

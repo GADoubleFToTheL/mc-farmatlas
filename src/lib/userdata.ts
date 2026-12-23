@@ -3,7 +3,7 @@
  * Reine Logik – der eigentliche Speicher liegt in src/db/.
  */
 import { z } from 'zod';
-import { EDITIONS, type Edition } from './schema';
+import { EDITIONS } from './schema';
 import { isValidVersion } from './version';
 
 export const BACKUP_FORMAT = 1;
@@ -115,17 +115,14 @@ export function parseBackup(text: string): ParsedBackup {
 
 /**
  * Führt ein Backup mit den vorhandenen Daten zusammen: Pro Farm gewinnt der
- * neuere Stand. So gehen beim Übertragen zwischen Handy und PC keine Daten verloren.
+ * neuere Stand, bei gleichem Alter der vorhandene. So gehen beim Übertragen zwischen
+ * Handy und PC keine Daten verloren.
  */
 export function mergeFarmStates(current: readonly FarmState[], incoming: readonly FarmState[]): FarmState[] {
   const merged = new Map(current.map((s) => [s.farmId, s]));
   for (const s of incoming) {
     const existing = merged.get(s.farmId);
-    if (!existing || s.updatedAt >= existing.updatedAt) merged.set(s.farmId, s);
+    if (!existing || s.updatedAt > existing.updatedAt) merged.set(s.farmId, s);
   }
   return [...merged.values()];
-}
-
-export function editionLabel(edition: Edition): string {
-  return edition === 'java' ? 'Java' : 'Bedrock';
 }

@@ -45,6 +45,7 @@ export function CatalogPage() {
   );
   const doneLayers = (id: string) => farmStates.get(id)?.doneLayers.length ?? 0;
   const groups = groupFarms(results, filter, doneLayers);
+  const noFavorites = state.favoritesOnly && favorites.size === 0;
   // Kategorien und Favoriten stehen sichtbar in der Leiste und zählen am Filter-Knopf nicht mit.
   const hiddenFilters = countActiveFilters({ ...filter, categories: [], favoritesOnly: false }) + (state.edition && state.edition !== settings.edition ? 1 : 0);
   const version = edition === 'alle' ? '' : `${EDITION_LABELS[edition]} ${settings.versions[edition]}`;
@@ -130,13 +131,15 @@ export function CatalogPage() {
 
       {results.length === 0 && (
         <div className="py-12 text-center">
-          <p className="text-lg font-medium">Keine Farm gefunden</p>
-          <p className="mt-1 text-sm text-muted">Probier einen anderen Begriff oder setz die Filter zurück.</p>
+          <p className="text-lg font-medium">{noFavorites ? 'Noch keine Favoriten' : 'Keine Farm gefunden'}</p>
+          <p className="mt-1 text-sm text-muted">
+            {noFavorites ? 'Tipp auf der Seite einer Farm auf den Stern, dann steht sie hier.' : 'Probier einen anderen Begriff oder setz die Filter zurück.'}
+          </p>
           <Button
             className="mt-4"
             onClick={() => {
               resetCatalogFilters();
-              setCatalogState({ query: '', edition: 'alle' });
+              setCatalogState({ query: '' });
             }}
           >
             Alles zurücksetzen

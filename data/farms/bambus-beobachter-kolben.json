@@ -26,25 +26,25 @@
       ]
     },
     {
-      "text": "Baue die Glaswände, lege die Erdreihe und setze die Wasserquelle ganz im Westen des Kanals. Das Wasser fließt genau bis über den Trichter.",
+      "text": "Stell zuerst zwei Hilfsblöcke in den Kanal: einen ganz im Westen auf den Boden und einen schleichend auf den Trichter. An ihren Seiten fängst du die Glaswände und die Erdreihe an, denn beide berühren den Kanalboden sonst nur an der Kante. Nimm die Hilfsblöcke danach weg und gieß ganz im Westen die Wasserquelle in den Kanal. Das Wasser fließt genau bis über den Trichter.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Pflanze Bambus auf jeden Erdblock, ziehe die Glaswand höher und setze die Stützreihe hinter den Bambus.",
+      "text": "Zieh die Glaswand eine Ebene höher. Die Stützreihe liegt hinter der Erdreihe, eine Ebene darüber. Setz dafür einen Hilfsblock hinten an die Erde, stell den ersten Stein darauf und bau die Reihe von dort aus weiter. Nimm den Hilfsblock danach weg. Den Bambus pflanzt du erst nach den Kolben, denn die Erdreihe ist gleich dein Standplatz.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Setze die Kolben mit der Stoßfläche zum Bambus (nach Norden) und dahinter eine Reihe fester Blöcke.",
+      "text": "Stell dich auf die Erdreihe, schau zur Stützreihe und setz die Kolben darauf. Ihre Stoßfläche zeigt dann von selbst zu dir, also nach Norden. Dahinter kommt eine Reihe fester Blöcke, und die lange Glaswand wächst noch eine Ebene höher. Pflanz jetzt auf jeden Erdblock Bambus.",
       "layers": [
         5
       ]
     },
     {
-      "text": "Setze die Beobachter auf die Kolben, Gesicht zum Bambus (nach Norden). Lege Redstone-Staub auf die festen Blöcke dahinter.",
+      "text": "Stell dich auf die Blockreihe hinter den Kolben und schau zum Bambus. Setz so auf jeden Kolben einen Beobachter, sein Gesicht zeigt dann von dir weg zum Bambus (nach Norden). Leg Redstone-Staub auf die festen Blöcke hinter den Beobachtern.",
       "layers": [
         6
       ]
@@ -132,6 +132,11 @@
     {
       "item": "minecraft:water_bucket",
       "count": 1
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 2,
+      "note": "geben Glas, Erde und Stützreihe beim Setzen Halt, kommen wieder weg"
     }
   ],
   "id": "bambus-beobachter-kolben",
@@ -196,6 +201,6 @@
         "perHour": 71
       }
     ],
-    "conditions": "Zwei gleiche Farmen liefen auf beiden Versionen je zwei Spielstunden: 127 und 152 Bambus auf 26.62, 144 und 141 auf 26.71. Frisch gepflanzt, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4."
+    "conditions": "Zwei gleiche Farmen liefen auf beiden Versionen je zwei Spielstunden: 127 und 152 Bambus auf 26.62, 144 und 141 auf 26.71. Frisch gepflanzt, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4. Zwölf weitere Farmen liefen gedreht und gespiegelt an anderen Orten und brachten in der ersten Stunde 52 bis 85 Bambus."
   }
 }

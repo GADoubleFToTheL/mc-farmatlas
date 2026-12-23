@@ -11,8 +11,11 @@ const CACHE_PREFIX = 'farmatlas-texturen-';
 const CACHE_NAME = CACHE_PREFIX + PACK_VERSION;
 /** Fertige Farmbilder (siehe viewer/three/pictures.ts); enthalten die Texturen und werden mit ihnen gelöscht. */
 export const PICTURE_CACHE = 'farmatlas-bilder-1';
-/** Merkt sich, welche Texturen als .tga vorliegen oder fehlen – spart wiederholte Fehlversuche. */
-const KINDS_URL = `${PACK_BASE}__farmatlas_kinds.json`;
+/**
+ * Merkt sich, welche Texturen als .tga vorliegen oder fehlen – spart wiederholte Fehlversuche.
+ * Die 2 im Namen: In der ersten Fassung der Liste standen auch Netzfehler als „fehlt“.
+ */
+const KINDS_URL = `${PACK_BASE}__farmatlas_kinds2.json`;
 
 type Kind = 'png' | 'tga' | 'missing';
 let kinds: Record<string, Kind> | null = null;
@@ -41,18 +44,18 @@ async function saveKinds(): Promise<void> {
   await cache?.put(KINDS_URL, new Response(JSON.stringify(kinds), { headers: { 'content-type': 'application/json' } }));
 }
 
-/** Erst Cache, dann Netz (und ablegen). Gibt null bei 404 oder ohne Netz zurück. */
-async function fetchCached(url: string): Promise<Response | null> {
+/** Erst Cache, dann Netz (und ablegen). null heißt „gibt es nicht“, undefined „gerade nicht erreichbar“. */
+async function fetchCached(url: string): Promise<Response | null | undefined> {
   const cache = await openCache();
   const hit = await cache?.match(url);
   if (hit) return hit;
   try {
     const response = await fetch(url, { mode: 'cors' });
-    if (!response.ok) return null;
-    await cache?.put(url, response.clone());
+    if (!response.ok) return response.status === 404 ? null : undefined;
+    await cache?.put(url, response.clone()).catch(() => undefined);
     return response;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
@@ -67,18 +70,31 @@ export function loadPackIndex(): Promise<PackIndex | null> {
       return null;
     }
     try {
-      const index = new PackIndex(parseLooseJson(await blocks.text()), parseLooseJson(await terrain.text()));
-      // Texturen einer früheren Paketversion liest niemand mehr.
-      for (const name of 'caches' in globalThis ? await caches.keys() : []) {
-        if (name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME) await caches.delete(name);
-      }
-      return index;
+      return new PackIndex(parseLooseJson(await blocks.text()), parseLooseJson(await terrain.text()));
     } catch {
       indexPromise = null;
       return null;
     }
   })();
   return indexPromise;
+}
+
+/** Unter dieser Adresse steht, für welchen Stand der App alle Texturen auf dem Gerät liegen. */
+const COMPLETE_URL = `${PACK_BASE}__farmatlas_komplett`;
+/** Der Dateiname enthält eine Prüfsumme und ändert sich mit jeder veröffentlichten Fassung. */
+const BUILD = import.meta.url;
+
+export async function isPackComplete(): Promise<boolean> {
+  const hit = await (await openCache())?.match(COMPLETE_URL);
+  return (await hit?.text()) === BUILD;
+}
+
+/** Erst jetzt braucht niemand mehr die Texturen einer früheren Paketversion. */
+export async function markPackComplete(): Promise<void> {
+  await (await openCache())?.put(COMPLETE_URL, new Response(BUILD));
+  for (const name of 'caches' in globalThis ? await caches.keys() : []) {
+    if (name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME) await caches.delete(name);
+  }
 }
 
 /** Liegt das Paket schon auf dem Gerät? (ohne Netzabfrage) */
@@ -118,44 +134,46 @@ function applyTint(data: Uint8ClampedArray, tint: Tint): void {
   }
 }
 
-/** Rohbild einer Textur (erstes Bild bei Animationen), ohne Einfärbung. */
+/** Bild aus einer Texturdatei; bei Animationen nur das erste. */
+async function decode(bytes: Uint8Array<ArrayBuffer>, kind: 'png' | 'tga'): Promise<ImageData> {
+  if (kind === 'tga') {
+    // Ohne Umweg über ein Canvas: Das würde die Farbe unter durchsichtigen Pixeln löschen,
+    // und genau dort liegt bei der Grasblock-Seite die Erde.
+    const { width, height, data } = decodeTga(bytes);
+    const frame = Math.min(width, height);
+    return new ImageData(data.slice(0, width * frame * 4), width, frame);
+  }
+  const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+  // Animierte Texturen sind senkrechte Streifen aus quadratischen Bildern – nur das erste nehmen.
+  const frame = Math.min(bitmap.width, bitmap.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = frame;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  ctx.drawImage(bitmap, 0, 0);
+  return ctx.getImageData(0, 0, canvas.width, frame);
+}
+
+/** Rohbild einer Textur, ohne Einfärbung. */
 async function loadRaw(path: string): Promise<ImageData | null> {
   const known = await loadKinds();
-  const tryKind = async (kind: 'png' | 'tga'): Promise<ImageData | null> => {
-    const response = await fetchCached(`${PACK_BASE}${path}.${kind}`);
-    if (!response) return null;
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (kind === 'tga') {
-      // Ohne Umweg über ein Canvas: Das würde die Farbe unter durchsichtigen Pixeln löschen,
-      // und genau dort liegt bei der Grasblock-Seite die Erde.
-      const { width, height, data } = decodeTga(bytes);
-      const frame = Math.min(width, height);
-      return new ImageData(data.slice(0, width * frame * 4), width, frame);
-    }
-    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
-    // Animierte Texturen sind senkrechte Streifen aus quadratischen Bildern – nur das erste nehmen.
-    const frame = Math.min(bitmap.width, bitmap.height);
-    const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = frame;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-    ctx.drawImage(bitmap, 0, 0);
-    return ctx.getImageData(0, 0, canvas.width, frame);
-  };
-
   const kind = known[path];
   if (kind === 'missing') return null;
-  if (kind) return tryKind(kind);
-  for (const candidate of ['png', 'tga'] as const) {
-    const image = await tryKind(candidate).catch(() => null);
+  let gone = true;
+  for (const candidate of kind ? [kind] : (['png', 'tga'] as const)) {
+    const response = await fetchCached(`${PACK_BASE}${path}.${candidate}`);
+    const image = response && (await decode(new Uint8Array(await response.arrayBuffer()), candidate).catch(() => null));
     if (image) {
-      known[path] = candidate;
-      kindsDirty = true;
+      if (!kind) {
+        known[path] = candidate;
+        kindsDirty = true;
+      }
       return image;
     }
+    if (response !== null) gone = false;
   }
-  // Nur als „fehlt“ merken, wenn wir online sind – sonst könnte es am Netz liegen.
-  if (navigator.onLine) {
+  // Als „fehlt“ nur merken, was es wirklich nicht gibt – sonst lag es am Netz und klappt beim nächsten Mal.
+  if (gone) {
     known[path] = 'missing';
     kindsDirty = true;
   }
@@ -181,26 +199,29 @@ export function loadTexture(path: string, tint?: Tint): Promise<HTMLCanvasElemen
       return canvas;
     })();
     images.set(key, promise);
-    void promise.then(() => saveKinds());
+    void promise.then((canvas) => {
+      if (!canvas) images.delete(key);
+      return saveKinds();
+    });
   }
   return promise;
 }
 
-/** Lädt eine Liste von Texturen vorab (für die Offline-Nutzung). */
+/** Lädt eine Liste von Texturen vorab (für die Offline-Nutzung). Gibt zurück, bei wie vielen das geklappt hat oder es keine gibt. */
 export async function preloadTextures(
   paths: ReadonlyArray<{ path: string; tint?: Tint }>,
   onProgress?: (done: number, total: number) => void,
 ): Promise<number> {
   let done = 0;
-  let found = 0;
+  let settled = 0;
   const queue = [...paths];
   const worker = async (): Promise<void> => {
     for (let item = queue.shift(); item; item = queue.shift()) {
-      if (await loadTexture(item.path, item.tint)) found++;
+      if ((await loadTexture(item.path, item.tint)) || kinds?.[item.path] === 'missing') settled++;
       onProgress?.(++done, paths.length);
     }
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   await saveKinds();
-  return found;
+  return settled;
 }

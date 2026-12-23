@@ -164,6 +164,7 @@ const NAMES: Record<string, string> = {
   soul_campfire: 'Seelenlagerfeuer',
   bed: 'Bett',
   white_bed: 'Weißes Bett',
+  straw_bed: 'Strohbett',
   bell: 'Glocke',
   spawner: 'Monsterspawner',
   // Items

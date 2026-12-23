@@ -29,8 +29,9 @@
       ]
     },
     {
-      "text": "Baue zwei Blöcke über dem Boden die Plattform aus festen Blöcken. Nimm nicht brennbares Material wie Stein.",
+      "text": "Bau neben den Kesseln aus Hilfsblöcken eine Treppe, drei Blöcke hoch. Ihr oberster Block liegt auf Höhe der Plattform, direkt neben deren Rand. Daran setzt du seitlich den ersten Stein und an ihn die übrigen. Unter der Plattform bleiben zwei Blöcke Luft. Nimm Stein, der brennt nicht.",
       "layers": [
+        2,
         3
       ]
     },
@@ -41,7 +42,7 @@
       ]
     },
     {
-      "text": "Setze den Rand aus Blöcken und fülle die drei Felder in der Mitte mit je einer Lavaquelle.",
+      "text": "Steig über die Treppe hinauf und setz den Rand aus Blöcken. Stell dich schleichend auf den Rand und füll die drei Felder in der Mitte mit je einer Lavaquelle. Danach nimmst du die Treppe wieder weg.",
       "layers": [
         4
       ]
@@ -95,6 +96,11 @@
       "item": "minecraft:bucket",
       "count": 1,
       "note": "zum Abschöpfen der Lava"
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 6,
+      "note": "für die Treppe, kommen wieder weg"
     }
   ],
   "id": "lavafarm-tropfstein",
@@ -154,6 +160,6 @@
         "perHour": 9.5
       }
     ],
-    "conditions": "Auf 40 gleichen Farmen mit zusammen 120 Kesseln waren nach einer Spielstunde 115 voll, auf beiden Versionen gleich viele. Das macht im Schnitt 19 Minuten je Kessel. Die Zahl gilt, wenn du jeden vollen Kessel gleich leerst."
+    "conditions": "Auf 40 gleichen Farmen mit zusammen 120 Kesseln waren nach einer Spielstunde 115 voll, auf beiden Versionen gleich viele. Das macht im Schnitt 19 Minuten je Kessel. Die Zahl gilt, wenn du jeden vollen Kessel gleich leerst. Gedreht und gespiegelt an anderen Orten waren es 34 von 36 Kesseln."
   }
 }

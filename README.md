@@ -33,7 +33,7 @@ Das Projekt entsteht in Phasen:
 - **Materialliste:** gesamt oder pro Ebene, umgerechnet in Stapel und Shulker-Kisten, zum Abhaken.
 - **Bau-Modus:** Vollbild, Ebene für Ebene abhaken, der Bildschirm bleibt an, der Fortschritt bleibt gespeichert.
   Er startet in der 3D-Ansicht: Was schon gebaut ist, steht fest da, der Rest der Farm ist blass
-  angedeutet. Oben links wechselst du zur Ebenen-Ansicht von oben.
+  angedeutet. Darunter stehen die Bauschritte zu dieser Ebene. Oben links wechselst du zum Raster von oben.
 - **Backup:** In den Einstellungen (Zahnrad) lassen sich alle eigenen Daten als Datei speichern und
   auf einem anderen Gerät wieder laden.
 - **Schematic-Import:** Über das Pfeil-Symbol oben rechts lädst du eine `.litematic`-, `.schem`-,
@@ -72,7 +72,8 @@ Grenzen der Darstellung:
   Zäune, Mauern, Betten, Schilder und Flüssigkeiten haben ihre eigene Form. Seltene Sonderformen
   sind vereinfacht (ansteigende Schienen liegen flach, Türen sind geschlossen).
 - Banner und Blöcke, die das Paket nicht kennt, erscheinen weiter als farbiger Würfel.
-- Kommt eine neue Farm mit neuen Blöcken dazu, lädst du die fehlenden Bilder mit demselben Knopf nach.
+- Kommt mit einem Update eine Farm mit neuen Blöcken dazu, lädt die App die fehlenden Bilder beim nächsten
+  Öffnen selbst nach.
 
 ### Symbole im Bauplan
 

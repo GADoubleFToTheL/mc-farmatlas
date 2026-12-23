@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareVersions, isInRange, isValidVersion, isYearBased, parseVersion, sortVersions } from './version';
+import { compareVersions, isInRange, isValidVersion, parseVersion } from './version';
 
 describe('parseVersion', () => {
   it('liest alte und jahresbasierte Versionen', () => {
@@ -50,11 +50,9 @@ describe('compareVersions', () => {
   it('wirft bei ungültiger Eingabe', () => {
     expect(() => compareVersions('abc', '1.21')).toThrow();
   });
-});
 
-describe('sortVersions', () => {
   it('sortiert über beide Schemata hinweg', () => {
-    expect(sortVersions(['26.1', '1.21.11', '1.20', '26.3', '1.21.2', '26.2'])).toEqual([
+    expect(['26.1', '1.21.11', '1.20', '26.3', '1.21.2', '26.2'].sort(compareVersions)).toEqual([
       '1.20',
       '1.21.2',
       '1.21.11',
@@ -73,12 +71,5 @@ describe('isInRange', () => {
     expect(isInRange('1.21.130', range)).toBe(true);
     expect(isInRange('26.70', range)).toBe(false);
     expect(isInRange('1.20.80', range)).toBe(false);
-  });
-});
-
-describe('isYearBased', () => {
-  it('erkennt das Schema', () => {
-    expect(isYearBased('26.1')).toBe(true);
-    expect(isYearBased('1.21.11')).toBe(false);
   });
 });

@@ -66,14 +66,12 @@
     {
       "text": "Bau den Golem mitten im geschlossenen Raum: Setz einen Kupferblock hin und einen geschnitzten Kürbis obendrauf. Der Kürbis wird zum Golem, und aus dem Kupferblock wird die Kupfertruhe. Klick den Golem mit einer Honigwabe an, damit er nicht erstarrt. Ist er heruntergesprungen, brich die Kupfertruhe mit einer Spitzhacke aus Stein oder besser ab und stell sie anstelle des Blocks in die Glaswand, Vorderseite nach innen.",
       "layers": [
-        2,
         3
       ]
     },
     {
       "text": "Leg in jede Doppeltruhe ein Stück der Sorte, die dort hinein soll. Danach füllst du die Kupfertruhe mit allem, was sortiert werden muss, gehst hinaus und machst das Tor zu.",
       "layers": [
-        2,
         3
       ]
     }
@@ -106,6 +104,16 @@
       "item": "minecraft:honeycomb",
       "count": 1,
       "note": "damit der Golem nicht erstarrt"
+    },
+    {
+      "item": "Spitzhacke",
+      "count": 1,
+      "note": "aus Stein oder besser, sonst geht die Kupfertruhe beim Abbauen verloren"
+    },
+    {
+      "item": "Schere",
+      "count": 1,
+      "note": "macht aus einem Kürbis einen geschnitzten Kürbis"
     }
   ],
   "sources": [

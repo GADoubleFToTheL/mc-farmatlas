@@ -50,10 +50,10 @@ export function SymbolHelp() {
     ['↑ ← ↓ →', 'Ausrichtung des Blocks (Norden ist oben)'],
     ['⊙ / ⊗', 'zeigt nach oben / nach unten'],
     ['roter Punkt', 'Beobachter: Signalausgang (Rückseite)'],
-    ['Zahl im roten Kreis', 'Verstärker: Verzögerung in Ticks'],
-    ['halb gefüllt', 'obere bzw. untere Stufe'],
+    ['Zahl im roten Kreis', 'Repeater: Verzögerung in Ticks'],
+    ['halb gefüllt oder O / U', 'obere bzw. untere Stufe'],
     ['Rahmen im Blau', 'Wasserquelle – gestreift heißt fließend'],
-    ['grüne Ecke', 'Startblock, hier beginnst du'],
+    ['gelber Rahmen', 'Startblock, hier beginnst du'],
     ['weiße Raute', 'Behälter mit Inhalt – antippen zeigt, was hineingehört'],
     ['blass', 'Ebene darunter (zur Orientierung)'],
   ];

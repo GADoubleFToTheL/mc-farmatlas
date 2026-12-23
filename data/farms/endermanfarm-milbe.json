@@ -72,7 +72,7 @@
       ]
     },
     {
-      "text": "Jetzt wächst der Schacht, innen 2 × 2 Blöcke weit. Stell auf das Dach der Kabine eine Säule aus Gerüstbau und klettere mit nach oben. Von der Spitze aus erreichst du alle acht Blöcke der nächsten Ebene. Zähl genau mit: Der Schacht endet mit Ebene 42.",
+      "text": "Jetzt wächst der Schacht, innen 2 × 2 Blöcke weit. Bau dir neben der Tür eine kleine Treppe aus Erde auf das Dach der Kabine und lass sie stehen, bis alles fertig ist. Stell auf das Dach eine Säule aus Gerüstbau und klettere mit nach oben. Von der Spitze aus erreichst du alle acht Blöcke der nächsten Ebene. Zähl genau mit: Der Schacht endet mit Ebene 42.",
       "layers": [
         5,
         6,
@@ -148,19 +148,15 @@
       ]
     },
     {
-      "text": "Bau die ganze Erde wieder ab. Übrig bleiben nur der Bruchstein mit Schiene und Lore und der Deckel darüber. Klettere dann das Gerüst drei Blöcke hinunter, brich es über dir weg und setz den fehlenden Block der Plattform von unten ein. Zuletzt brichst du das Gerüst ganz unten ab, dann fällt der Rest von selbst.",
+      "text": "Bau die ganze Erde wieder ab. Übrig bleiben nur der Bruchstein mit Schiene und Lore und der Deckel darüber. Klettere dann das Gerüst drei Blöcke hinunter, brich es über dir weg und setz den fehlenden Block der Plattform von unten ein. Zuletzt brichst du vom Dach aus das Gerüst ganz unten ab, dann fällt der Rest von selbst. Geh über die Erdtreppe hinunter und nimm sie mit.",
       "layers": [
-        43,
-        48,
-        49,
         51
       ]
     },
     {
       "text": "Geh in die Kabine und mach die Tür zu. Schau durch den Spalt schräg auf die Beine der Endermen und schlag zu. Leere die Truhe etwa alle zweieinhalb Stunden.",
       "layers": [
-        2,
-        3
+        51
       ]
     }
   ],
@@ -203,8 +199,8 @@
     },
     {
       "item": "minecraft:dirt",
-      "count": 32,
-      "note": "Hilfsboden und Stützen, bekommst du zurück"
+      "count": 40,
+      "note": "Hilfsboden, Stützen und Treppe zum Dach, bekommst du zurück"
     },
     {
       "item": "minecraft:cobblestone_slab",
@@ -260,7 +256,7 @@
         "perHour": 299
       }
     ],
-    "conditions": "Je vier Farmen an verschiedenen Orten im End liefen auf 26.62 und 26.71 eine Spielstunde lang: zwischen 2.875 und 3.135 Erfahrungspunkte und zwischen 276 und 319 Enderperlen pro Stunde. Ein Testspieler stand in der Kabine und schlug zweimal pro Sekunde mit einem unverzauberten Eisenschwert zu. Dabei traf er nur, was er durch den Spalt sehen konnte, und wurde selbst nie getroffen. Mit einem Hieb pro Sekunde waren es rund 2.600 Punkte und 260 Perlen. Zwei weitere Farmen liefen auf 26.71 fünf Stunden am Stück. Die Erfahrung blieb gleich, nach drei Stunden war die Truhe voll. Simulationsdistanz 4, Schwierigkeit Normal, kein Land in der Nähe. Alles außer Boden, Wänden und Plattform hat der Testspieler auf beiden Versionen selbst gesetzt, und jeder Block saß richtig. Auch das Anlocken der Milbe ist geprüft: Acht von acht stiegen von selbst in die Lore, und eine benannte saß noch darin, nachdem der Spieler weggegangen und zurückgekommen war."
+    "conditions": "Je vier Farmen an verschiedenen Orten im End liefen auf 26.62 und 26.71 eine Spielstunde lang: zwischen 2.875 und 3.135 Erfahrungspunkte und zwischen 276 und 319 Enderperlen pro Stunde. Ein Testspieler stand in der Kabine und schlug zweimal pro Sekunde mit einem unverzauberten Eisenschwert zu. Dabei traf er nur, was er durch den Spalt sehen konnte, und wurde selbst nie getroffen. Mit einem Hieb pro Sekunde waren es rund 2.600 Punkte und 260 Perlen. Zwei weitere Farmen liefen auf 26.71 fünf Stunden am Stück. Die Erfahrung blieb gleich, nach drei Stunden war die Truhe voll. Sechs weitere Farmen liefen gedreht und gespiegelt an anderen Orten und brachten 2.735 bis 3.058 Erfahrungspunkte und 276 bis 318 Perlen. Dort traf ein Enderman den Testspieler ein einziges Mal, das kostete dreieinhalb Herzen. Simulationsdistanz 4, Schwierigkeit Normal, kein Land in der Nähe. Alles außer Boden, Wänden und Plattform hat der Testspieler auf beiden Versionen selbst gesetzt, und jeder Block saß richtig. Auch das Anlocken der Milbe ist geprüft: Acht von acht stiegen von selbst in die Lore, und eine benannte saß noch darin, nachdem der Spieler weggegangen und zurückgekommen war."
   },
   "rate": null,
   "status": "ungeprueft",

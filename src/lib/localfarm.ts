@@ -99,7 +99,6 @@ export interface DraftOptions {
   /** Version der Edition, falls die Datei keine nennt (aus den Einstellungen). */
   fallbackVersion: string;
   sources?: FarmSource[];
-  now?: number;
 }
 
 const FORMAT_SHORT: Record<SchematicFormat, string> = {

@@ -207,6 +207,33 @@ export function yieldsOf(farm: Farm): { measured: boolean; items: Yield[] } {
   };
 }
 
+export interface LayerStep {
+  number: number;
+  text: string;
+  /** Dieser frühere Schritt liegt weiter oben: Gebaut wird nicht immer streng von unten nach oben. */
+  after?: { number: number; layer: number };
+}
+
+/**
+ * Bauschritte zu einer Ebene (1 = unterste), nummeriert wie auf der Info-Seite. `null` liefert,
+ * was erst nach dem letzten Block kommt – nur bei Farmen, deren Schritte überhaupt Ebenen nennen.
+ */
+export function stepsOfLayer(farm: Farm, layer: number | null): LayerStep[] {
+  const hasLayers = farm.steps.some((s) => s.layers?.length);
+  const found: LayerStep[] = [];
+  let after: LayerStep['after'];
+  farm.steps.forEach(({ text, layers }, i) => {
+    const number = i + 1;
+    if (layer === null ? hasLayers && !layers?.length : layers?.includes(layer)) {
+      found.push({ number, text, ...(after && { after }) });
+      after = undefined;
+    } else if (layer !== null && layers?.length && Math.min(...layers) > layer) {
+      after = { number, layer: Math.min(...layers) };
+    }
+  });
+  return found;
+}
+
 export type GroupKey = 'im-bau' | 'bauplan' | 'anleitung' | 'andere-version';
 
 /**

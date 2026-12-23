@@ -12,7 +12,6 @@ export const PACK_BASE = `https://raw.githubusercontent.com/Mojang/bedrock-sampl
 export const PACK_FILES = { blocks: 'blocks.json', terrain: 'textures/terrain_texture.json' } as const;
 
 export type Face = 'up' | 'down' | 'north' | 'south' | 'east' | 'west';
-export const FACES: readonly Face[] = ['up', 'down', 'north', 'south', 'east', 'west'];
 
 /** Mojangs JSON enthält Kommentare und teils ein BOM. Texte in Anführungszeichen bleiben unberührt. */
 export function parseLooseJson(text: string): unknown {

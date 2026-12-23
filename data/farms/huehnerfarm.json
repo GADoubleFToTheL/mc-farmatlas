@@ -116,8 +116,8 @@
   "extras": [
     {
       "item": "Huhn",
-      "count": 2,
-      "note": "zum Anfangen, gemessen haben wir mit 40"
+      "count": 6,
+      "note": "zum Hinauflocken, etwa die Hälfte landet im Schacht. Zwei darin reichen für den Anfang, gemessen haben wir mit 40"
     },
     {
       "item": "minecraft:wheat_seeds",
@@ -161,7 +161,7 @@
         "perHour": 39
       }
     ],
-    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit 40 ausgewachsenen Hühnern. Der Wert ist das Mittel der Stunde ab der 20. Minute, wenn die ersten Küken groß sind: 32 bis 50 Hühnchen und 28 bis 49 Federn. Acht weitere Läufe mit einem um eine Lage höheren Glasschacht brachten genauso viel. Kein Huhn ging verloren, und nichts blieb liegen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, ohne Abweichung vom Plan."
+    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit 40 ausgewachsenen Hühnern. Der Wert ist das Mittel der Stunde ab der 20. Minute, wenn die ersten Küken groß sind: 32 bis 50 Hühnchen und 28 bis 49 Federn. Acht weitere Läufe mit einem um eine Lage höheren Glasschacht brachten genauso viel. Gedreht und gespiegelt an anderen Orten waren es in sechs Läufen 25 bis 53 Hühnchen und 19 bis 54 Federn. Kein Huhn ging verloren, und nichts blieb liegen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, ohne Abweichung vom Plan."
   },
   "rate": null,
   "status": "ungeprueft",

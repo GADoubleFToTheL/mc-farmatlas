@@ -154,6 +154,15 @@ describe('bedrockToJava – weitere Zustände', () => {
     expect(java('mod:machine')).toBe('mod:machine');
   });
 
+  it('Strohbett, Schildkröteneier, Ranken', () => {
+    expect(java('minecraft:straw_bed', { 'minecraft:cardinal_direction': 'west', head_piece_bit: 1, occupied_bit: 0 })).toBe(
+      'minecraft:straw_bed[facing=west,part=head]',
+    );
+    expect(java('minecraft:turtle_egg', { turtle_egg_count: 'four_egg', cracked_state: 'no_cracks' })).toBe('minecraft:turtle_egg[eggs=4]');
+    expect(java('minecraft:vine', { vine_direction_bits: 12 })).toBe('minecraft:vine[east=true,north=true,south=false,west=false]');
+    expect(unmapped('minecraft:tube_coral_wall_fan', { coral_direction: 2 })).toEqual(['coral_direction=2']);
+  });
+
   it('meldet Unbekanntes, statt es zu verschweigen', () => {
     expect(unmapped('minecraft:anvil', { direction: 2 })).toEqual(['direction=2']);
     expect(unmapped('minecraft:stone', { erfunden: 5 })).toEqual(['erfunden=5']);

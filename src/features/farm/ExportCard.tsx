@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Structure } from '../../lib/structure';
+import { CONTAINERS_EMPTY, type Structure } from '../../lib/structure';
 import { slugify } from '../../lib/localfarm';
 import { Button, Fold } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
@@ -35,7 +35,11 @@ export function ExportCard({
       if (kind === 'litematic') {
         const { exportLitematic } = await import('../../lib/exporters/litematic');
         download(await exportLitematic(structure, { name }), `${base}.litematic`);
-        setMessage({ tone: 'ok', lines: [`${base}.litematic gespeichert. Lege die Datei in den Ordner „schematics“ deiner Minecraft-Installation.`] });
+        const contents = structure.containers?.length ? [CONTAINERS_EMPTY] : [];
+        setMessage({
+          tone: contents.length > 0 ? 'warn' : 'ok',
+          lines: [`${base}.litematic gespeichert. Lege die Datei in den Ordner „schematics“ deiner Minecraft-Installation.`, ...contents],
+        });
       } else {
         const { exportMcstructure } = await import('../../lib/exporters/mcstructure');
         const result = exportMcstructure(structure, { bedrockVersion });

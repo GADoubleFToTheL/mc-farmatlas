@@ -46,12 +46,14 @@
     {
       "text": "Am einfachsten gräbst du den Graben direkt in den Boden: vier Blöcke lang und einen tief. Der Stein im Plan steht für jeden nicht brennbaren Block – nimm kein Holz.",
       "layers": [
+        1,
         3
       ]
     },
     {
-      "text": "Grabe das zweite Feld von Westen einen Block tiefer. In dieses Loch läuft später das Wasser ab.",
+      "text": "Grabe das zweite Feld von Westen einen Block tiefer. In dieses Loch läuft später das Wasser ab. Darunter bleibt fester Boden.",
       "layers": [
+        1,
         2
       ]
     },
@@ -68,7 +70,7 @@
       ]
     },
     {
-      "text": "Die Lücke in der südlichen Reihe ist dein Standplatz: Von dort baust du den Bruchstein ab.",
+      "text": "Grab in der südlichen Reihe den Block direkt neben dem Bruchstein weg, einen Block tief. Das ist dein Standplatz: Von dort baust du den Bruchstein ab.",
       "layers": [
         3
       ]
@@ -148,6 +150,6 @@
     "date": "2026-12-22",
     "hours": 0.18,
     "measured": [],
-    "conditions": "Der Bruchstein wurde 60-mal hintereinander entfernt. Jedes Mal lag nach anderthalb Sekunden der nächste Block da, auf beiden Versionen gleich."
+    "conditions": "Der Bruchstein wurde 60-mal hintereinander entfernt. Jedes Mal lag nach anderthalb Sekunden der nächste Block da, auf beiden Versionen gleich. Gedreht und gespiegelt lief er an vier weiteren Orten genauso."
   }
 }

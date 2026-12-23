@@ -52,7 +52,7 @@
   "principle": "Oben im Turm liegen zwei dunkle Etagen übereinander, in denen Monster entstehen. Unter der Decke jeder Etage strömt ständig Wasser von zwei Seiten zur Mitte. Das Gerüst trägt dieses Wasser, darunter bleibt der Boden trocken und die Monster haben Platz. Weil ihr Kopf im Wasser steckt, schiebt die Strömung sie in die Rinne und weiter zum Loch. Sie fallen 30 Blöcke tief und sterben beim Aufprall. Vier Trichter bringen die Beute in die Doppeltruhe, vor der du wartest.",
   "steps": [
     {
-      "text": "Stell die Doppeltruhe dorthin, wo du später warten willst. Hinter jede Truhenhälfte kommen zwei Trichter: Der vordere zeigt in die Truhe, der hintere in den vorderen. Zieh um die Trichter herum eine Reihe Bruchstein.",
+      "text": "Stell die Doppeltruhe dorthin, wo du später warten willst. Hinter jede Truhenhälfte kommen zwei Trichter hintereinander: Klick schleichend auf die Rückseite der Truhe und setz den ersten, klick dann schleichend auf ihn und setz den zweiten. So läuft der hintere in den vorderen und der vordere in die Truhe. Zieh um die Trichter herum eine Reihe Bruchstein.",
       "layers": [
         1
       ]
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "text": "Schließ das Dach ohne Lücke und stell 16 Fackeln darauf. Ohne sie entstehen nachts Monster auf dem Dach, und die fehlen dir dann im Turm.",
+      "text": "Schließ das Dach ohne Lücke und stell 16 Fackeln darauf. Ohne sie entstehen nachts Monster auf dem Dach und warten dort auf dich.",
       "layers": [
         37,
         38
@@ -134,12 +134,12 @@
     {
       "text": "Geh hinunter und warte vor der Truhe. Bau dir dort eine kleine Hütte mit Tür und Licht, denn nachts laufen auch Monster aus der Umgebung herum. Ein paar Spinnen und Zombiekinder bleiben immer oben, sie sind so klein, dass das Wasser sie nicht erreicht. Leere die Truhe etwa alle zwei Stunden. Das Schwarzpulver taugt für Elytren: Eins davon und ein Papier ergeben drei Feuerwerksraketen.",
       "layers": [
-        1
+        38
       ]
     }
   ],
   "pitfalls": [
-    "Leuchte alles im Umkreis von 44 Blöcken um deinen Warteplatz aus, auch die Höhlen. Das Spiel zählt alle Monster zusammen, und jedes in einer dunklen Ecke fehlt dir im Turm. Gemessen wurde in einer leeren Welt ohne Höhlen, bei dir kommt also weniger an.",
+    "Leuchte im Umkreis von 44 Blöcken um deinen Warteplatz alle Höhlen und alles unter Dächern aus. Monster dort und Monster im Turm teilen sich eine Obergrenze von 16, und jedes in einer dunklen Ecke fehlt dir im Turm. Monster unter freiem Himmel zählt Bedrock laut Wiki getrennt. Gemessen wurde in einer leeren Welt ohne Höhlen, bei dir kommt also weniger an.",
     "Lass das Gerüst nicht weg. Ohne Gerüst fällt das Wasser auf den Boden, und im Test entstand kein einziges Monster. Mit Steinschaltflächen statt Gerüst war es genauso.",
     "Näher als 24 Blöcke an den Etagen entsteht nichts. Darum bleibt die Truhe leer, solange du noch oben baust.",
     "Pass oben auf das Loch auf. Wer beim Bauen ins Wasser gerät, landet im Schacht und fällt 30 Blöcke tief. Im Test ist der Testspieler genau so gestorben.",
@@ -1022,6 +1022,11 @@
       "item": "minecraft:water_bucket",
       "count": 2,
       "note": "plus eine unendliche Quelle in der Nähe, du setzt 80 Quellen"
+    },
+    {
+      "item": "minecraft:scaffolding",
+      "count": 37,
+      "note": "für die zweite Säule außen, über die du auf die Etagen und vom Dach wieder herunterkommst"
     }
   ],
   "sources": [

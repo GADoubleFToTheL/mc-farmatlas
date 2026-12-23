@@ -28,7 +28,7 @@
     "dimension": [
       "overworld"
     ],
-    "biome": null,
+    "biome": "Kein verschneites Biom, dort gefriert das Wasser im Kanal.",
     "yLevel": null,
     "specialLocation": "Ebene Fläche von 17 × 8 Blöcken.",
     "afk": {
@@ -67,9 +67,10 @@
       ]
     },
     {
-      "text": "Pflanze auf jeden Erdblock ein Zuckerrohr. Das geht nur, wenn das Wasser daneben schon steht.",
+      "text": "Pflanz auf jeden Erdblock ein Zuckerrohr, aber erst nach den Kolben der nächsten Ebene, denn die Erdreihe ist dein Standplatz. Es hält nur, wenn das Wasser daneben schon steht.",
       "layers": [
-        3
+        3,
+        4
       ]
     },
     {

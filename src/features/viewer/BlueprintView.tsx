@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { LayerStep } from '../../lib/catalog';
 import { blockIndex, paletteIndexAt } from '../../lib/structure';
 import { composeOrientation, isIdentity, NO_ORIENTATION, type Orientation } from '../../lib/transform';
 import type { Dimension } from '../../lib/schema';
@@ -9,6 +10,7 @@ import { usePack } from '../textures/usePack';
 import { BlockInfo } from './BlockInfo';
 import { LayerCanvas, type LayerCanvasHandle } from './LayerCanvas';
 import { LayerStepper } from './LayerStepper';
+import { LayerSteps } from './LayerSteps';
 import { Legend, SymbolHelp } from './Legend';
 import type { PickResult } from './three/blockScene';
 import type { LoadedBlueprint } from './useBlueprint';
@@ -26,7 +28,7 @@ export function BlueprintView({
   onLayerChange,
   startWhole,
   doneLayers,
-  stepsForLayer,
+  steps,
   orientation,
   onOrientationChange,
   children,
@@ -39,7 +41,8 @@ export function BlueprintView({
   /** Beim Öffnen die ganze Farm zeigen statt der gewählten Ebene. */
   startWhole: boolean;
   doneLayers: readonly number[];
-  stepsForLayer: string[];
+  /** Bauschritte zur gewählten Ebene. */
+  steps: LayerStep[];
   orientation: Orientation;
   onOrientationChange: (orientation: Orientation) => void;
   /** Weitere aufklappbare Bereiche, z. B. der Export. */
@@ -138,7 +141,7 @@ export function BlueprintView({
         </Suspense>
       )}
 
-      {!showAll && <LayerStepper layer={layer} total={total} onChange={change} done={doneLayers.includes(layer + 1)} />}
+      {!showAll && <LayerStepper layer={layer} total={total} ground={structure.ground} onChange={change} done={doneLayers.includes(layer + 1)} />}
 
       {selected && (
         <BlockInfo
@@ -169,14 +172,7 @@ export function BlueprintView({
         </div>
       )}
 
-      {!showAll && stepsForLayer.length > 0 && (
-        <div className="max-w-prose text-[15px] leading-6">
-          {stepsForLayer.map((s) => (
-            <p key={s}>{s}</p>
-          ))}
-          {!isIdentity(orientation) && <p className="mt-1 text-sm leading-5 text-warn">Du hast den Bauplan gedreht oder gespiegelt: Himmelsrichtungen im Text gelten für das Original.</p>}
-        </div>
-      )}
+      {!showAll && <LayerSteps steps={steps} orientation={orientation} />}
 
       <Section title={showAll ? 'Alle Blöcke' : `Blöcke auf Ebene ${layer + 1}`} aside="antippen hebt hervor" className="mt-4">
         <Legend

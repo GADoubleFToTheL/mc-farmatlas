@@ -29,13 +29,13 @@
     "dimension": [
       "overworld"
     ],
-    "biome": "Überall außer im Pilzland und in der tiefen Finsternis, dort entstehen keine Schleime.",
+    "biome": "Überall außer im Pilzland und im Tiefen Dunkel, dort entstehen keine Schleime. Laut Spieldateien auch nicht unter Flüssen.",
     "yLevel": "Truhe auf Höhe 28. Schleime entstehen im Chunk nur unterhalb von Höhe 40.",
     "specialLocation": "In einem Schleim-Chunk. In Bedrock liegen sie in jeder Welt an denselben Stellen.",
     "afk": {
       "required": true,
-      "distance": "30 bis 36 Blöcke über der Truhe, genau über dem Loch in der Mitte. Steht die Truhe auf Höhe 28, wartest du auf Höhe 62.",
-      "note": "Du musst nichts tun, nur warten. Schon 40 Blöcke über der Truhe kam im Test ein Viertel weniger an, bei 44 fast nichts mehr."
+      "distance": "32 bis 36 Blöcke über der Truhe, genau über dem Loch in der Mitte. Steht die Truhe auf Höhe 28, wartest du auf Höhe 62.",
+      "note": "Du musst nichts tun, nur warten. Bei 30 und bei 40 Blöcken kam im Test etwa ein Viertel weniger an, bei 44 fast nichts mehr. Das gilt bei 4 Chunks Simulationsdistanz."
     },
     "mobs": [],
     "simulationDistance": "4 Chunks reichen (so gemessen)",
@@ -45,13 +45,19 @@
   "principle": "In einem Schleim-Chunk entstehen Schleime auch bei Licht. Darum sitzen in den Decken Kürbislaternen: Sie halten alle anderen Monster fern, die Schleime stört das nicht. Auf dem Boden jeder Etage steht Gerüstbau, und darüber strömt Wasser von zwei Seiten zur Rinne in der Mitte und weiter zum Loch. Unten brennen neun Lagerfeuer auf Trichtern. Große Schleime zerfallen dort in kleine, und die kleinen lassen Schleimbälle fallen. Die Trichter bringen sie in die Doppeltruhe.",
   "steps": [
     {
-      "text": "Such einen Schleim-Chunk. Die verlinkte Karte „Slime Finder PE“ zeigt sie dir, eine Weltnummer brauchst du dafür nicht. Schalte in den Einstellungen deiner Welt die Koordinaten ein und markiere die vier Ecken des Chunks.",
+      "text": "Such einen Schleim-Chunk. Die verlinkte Karte „Slime Finder PE“ zeigt sie dir, den Startwert deiner Welt brauchst du dafür nicht. Schalte in den Einstellungen deiner Welt die Koordinaten ein und markiere die vier Ecken des Chunks.",
       "layers": [
         1
       ]
     },
     {
-      "text": "Heb unter der späteren Mitte auf Höhe 28 ein Loch von drei mal drei Blöcken aus und stell daneben die Doppeltruhe auf. Ins Loch kommen neun Trichter. Fang immer an der Truhe an und klick schleichend an die Rückseite des letzten Blocks. Hinter jeder Truhenhälfte stehen drei Trichter, die zu ihr zeigen. Die dritte Reihe daneben läuft genauso, nur ihr vorderster Trichter zeigt zur Seite in seinen Nachbarn.",
+      "text": "Entscheide vor dem Graben, wie viele Etagen du baust. Der Plan zeigt zwei. Eine dritte bringt mehr: So kamen im Test auf 26.62 in einer Stunde 918 und 948 Schleimbälle an. Die Truhe kommt dann auf Höhe 24 statt 28, du baust noch eine Etage wie in Schritt 8 obendrauf und wartest auf Höhe 66, also 42 Blöcke über der Truhe.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Heb unter der späteren Mitte auf Höhe 28 ein Loch von drei mal drei Blöcken aus (auf Höhe 24, wenn du drei Etagen willst) und stell daneben die Doppeltruhe auf. Ins Loch kommen neun Trichter. Fang immer an der Truhe an und klick schleichend an die Rückseite des letzten Blocks. Hinter jeder Truhenhälfte stehen drei Trichter, die zu ihr zeigen. Die dritte Reihe daneben läuft genauso, nur ihr vorderster Trichter zeigt zur Seite in seinen Nachbarn.",
       "layers": [
         1
       ]
@@ -102,22 +108,13 @@
     {
       "text": "Richte dir den Warteplatz ein: genau über der Mitte, 34 Blöcke über der Truhe. Zur Truhe gräbst du dir einen Gang. Leere sie alle paar Stunden.",
       "layers": [
-        1
-      ]
-    },
-    {
-      "text": "Willst du mehr, dann setz die Truhe vier Blöcke tiefer und bau eine dritte Etage obendrauf. Im Test kam damit gut die Hälfte mehr an.",
-      "layers": [
-        8,
-        9,
-        10,
-        11
+        12
       ]
     }
   ],
   "pitfalls": [
     "Prüf den Chunk zweimal, bevor du gräbst. Außerhalb eines Schleim-Chunks kam im Test kein einziger Schleimball an.",
-    "Leuchte Höhlen im Umkreis von 44 Blöcken um deinen Warteplatz aus. Jedes Monster in einer dunklen Ecke fehlt dir in der Farm. Gemessen wurde in einer leeren Welt ohne Höhlen.",
+    "Leuchte Höhlen im Umkreis von 44 Blöcken um deinen Warteplatz aus. Das gilt bei 4 Chunks Simulationsdistanz, ab 6 Chunks erscheinen Monster noch in bis zu 128 Blöcken Entfernung. Jedes Monster in einer dunklen Ecke fehlt dir in der Farm. Gemessen wurde in einer leeren Welt ohne Höhlen.",
     "Lass die Kürbislaternen nicht weg. Im Dunkeln entstanden vor allem Zombies, Creeper und Skelette, und nur ein Sechstel der Schleimbälle kam an.",
     "Die Rinne muss drei Blöcke breit sein. Bei zwei Blöcken blieben die großen Schleime im Test stecken.",
     "Fall nicht ins Loch. Unten stehst du mitten in den Lagerfeuern.",

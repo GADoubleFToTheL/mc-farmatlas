@@ -55,7 +55,7 @@
       ]
     },
     {
-      "text": "Stell die Fässer auf den Sockel, Deckel nach vorn. Klick dann schleichend mit je einem Trichter an die Rückseite der Fässer, so zeigt er ins Fass. Dahinter kommen drei Reihen Stein, die vorderste reicht links einen Block weiter. Auf die Steine ganz hinten streust du Redstone-Staub.",
+      "text": "Stell die Fässer auf den Sockel, Deckel nach vorn. Klick dann schleichend mit je einem Trichter an die Rückseite der Fässer, so zeigt er ins Fass. Dahinter kommen drei Reihen Stein, die vorderste reicht links einen Block weiter. Redstone-Staub streust du auf die hinterste Steinreihe aus dem vorigen Schritt. Sie liegt hinter den drei neuen Reihen und eine Ebene tiefer.",
       "layers": [
         3
       ]
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "text": "Stell die Restkiste auf ihren Stein. Häng dann schleichend sechs Trichter von rechts nach links aneinander, jeder zeigt zum nächsten und der erste in die Kiste. Auf die Platte kommen Komparator und Repeater, beide von vorn gesetzt, dahinter ein Stein. Links daneben liegen zwei Redstone-Staub, und der Stein davor berührt den ersten Trichter der Reihe.",
+      "text": "Stell die Restkiste auf ihren Stein. Häng dann schleichend sechs Trichter von rechts nach links an: den ersten an die linke Seite der Kiste, jeden weiteren an die linke Seite des vorigen. So zeigen alle nach rechts zur Kiste. Auf die Platte kommt rechts vorn der Komparator, dahinter der Repeater, beide von vorn gesetzt, und dahinter ein Stein. Links davon liegen hinten zwei Redstone-Staub. Davor kommt ein Stein, er berührt den Trichter ganz links.",
       "layers": [
         5
       ]
@@ -81,7 +81,8 @@
     {
       "text": "Füll jetzt die Filter. Benenne im Amboss einen Stapel von 16 Stöcken um, zum Beispiel in Platzhalter, das kostet zusammen nur eine Stufe. Öffne jeden Filtertrichter von vorn: Ins Feld ganz links kommen 41 Stück der gewünschten Sorte, in die vier anderen Felder je ein umbenannter Stock. Die vier Sorten im Plan sind nur ein Beispiel.",
       "layers": [
-        4
+        4,
+        6
       ]
     },
     {

@@ -42,7 +42,7 @@
     "simulationDistance": null,
     "chunkAligned": false
   },
-  "principle": "Aus der oberen Truhe läuft das Material Stück für Stück in den Werker. Ein Komparator misst, wie viele der neun Felder belegt sind, und ein zweiter zieht davon einen festen Wert ab. Der kommt aus einem Trichter mit 60 Stück Bruchstein. Übrig bleibt ein schwaches Signal, das über den Redstone-Staub nur dann bis zum Werker reicht, wenn alle neun Felder belegt sind. Dann stellt er einen Block her und wirft ihn in die untere Truhe.",
+  "principle": "Aus der oberen Truhe läuft das Material Stück für Stück in den Werker. Der Komparator neben dem Werker misst, wie viele der neun Felder belegt sind, und zieht davon einen festen Wert ab. Den liefert ein zweiter Komparator: Er misst einen Trichter, in dem 60 Stück Bruchstein liegen. Übrig bleibt ein schwaches Signal, das über den Redstone-Staub nur dann bis zum Werker reicht, wenn alle neun Felder belegt sind. Dann stellt er einen Block her und wirft ihn in die untere Truhe.",
   "steps": [
     {
       "text": "Such dir eine ebene Stelle von vier mal vier Blöcken. Die unterste Ebene liegt im Boden: Unter dem Redstone-Staub muss ein fester Block sein, auf gewachsenem Boden ist er schon da.",
@@ -71,7 +71,7 @@
     {
       "text": "Leg 60 Stück Bruchstein in diesen hinteren Trichter. Ein voller Stapel von 64 geht auch.",
       "layers": [
-        3
+        4
       ]
     },
     {

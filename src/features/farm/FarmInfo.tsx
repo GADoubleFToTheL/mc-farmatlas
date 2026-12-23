@@ -104,8 +104,10 @@ export function FarmInfo({
 }) {
   const { farm, size } = summary;
   const req = farm.requirements;
-  const editions = EDITIONS.filter((e) => farm.editions[e]).sort((a) => (a === myEdition ? -1 : 1));
-  const editionNotes = editions.filter((e) => farm.editionNotes?.[e]);
+  const mineFirst = [myEdition, ...EDITIONS.filter((e) => e !== myEdition)];
+  const editions = mineFirst.filter((e) => farm.editions[e]);
+  // Auch zur anderen Edition: Dort steht oft, warum die Farm da nicht läuft.
+  const editionNotes = mineFirst.filter((e) => farm.editionNotes?.[e]);
   const roofHidden = useMemo(() => {
     const structure = farm.blueprint && structureFromBlueprint(farm.blueprint);
     return !!structure && withoutRoof(structure) !== structure;
@@ -255,7 +257,7 @@ export function FarmInfo({
             <ExternalLink key={s.url} href={s.url} title={`Bauplan-Datei .${s.format}, ${ACCESS_LABELS[s.access]}`} text={s.note} />
           ))}
           {farm.blueprintOrigin && (
-            <p className="border-t border-line pt-3 text-sm leading-5 text-muted">
+            <p className="border-t border-line pt-3 text-sm leading-5 wrap-anywhere text-muted">
               <span className="text-ink">Zum Bauplan:</span> {farm.blueprintOrigin.note}
             </p>
           )}

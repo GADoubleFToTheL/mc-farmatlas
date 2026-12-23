@@ -70,7 +70,8 @@
     {
       "text": "Steig auf die Mauern und arbeite von dort aus. Mach mit der Hacke Ackerboden aus der Erde in der Mitte und aus jedem zweiten Feld der beiden Reihen daneben, so wie im Plan. Die übrigen Felder bleiben Erde oder Gras, dort liegen später die Früchte.",
       "layers": [
-        2
+        2,
+        3
       ]
     },
     {
@@ -80,7 +81,7 @@
       ]
     },
     {
-      "text": "Setze zuerst den Beobachter auf den vorderen der beiden Blöcke an der Querwand. Stell dich dafür auf die Querwand und schau vom Beet weg, dann zeigt sein Gesicht zum Platz für den Detektor. Decke danach das Beet mit Glas ab. Lege Redstone-Staub auf die äußeren Mauern und die Querwand. Als Letztes kommt der Tageslicht-Detektor auf den hinteren Block.",
+      "text": "Setze zuerst den Beobachter auf den vorderen der beiden Blöcke an der Querwand. Stell dich dafür auf die Querwand und schau vom Beet weg, dann zeigt sein Gesicht zum Platz für den Detektor. Decke danach das Beet mit Glas ab. Stell für das erste Glas einen Hilfsblock oben auf einen Mauerblock zwischen zwei Kolben, klick an seine Innenseite und nimm ihn danach wieder weg. Jedes weitere Glas setzt du an das vorige. Lege Redstone-Staub auf die äußeren Mauern und die Querwand. Als Letztes kommt der Tageslicht-Detektor auf den hinteren Block.",
       "layers": [
         4
       ]
@@ -211,6 +212,11 @@
       "item": "Hacke",
       "count": 1,
       "note": "Zum Anlegen der 13 Felder Ackerboden."
+    },
+    {
+      "item": "Hilfsblock",
+      "count": 1,
+      "note": "für das erste Glas im Dach, kommt wieder weg"
     }
   ],
   "sources": [

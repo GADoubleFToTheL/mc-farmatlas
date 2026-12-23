@@ -3,7 +3,7 @@
  * Wird von der 3D-Vorschau, dem Bau-Modus und den kleinen Vorschaubildern genutzt.
  */
 import { Color, InstancedMesh, Matrix4, type Material, type Object3D, type Raycaster } from 'three';
-import { blockIndex, type Structure } from '../../../lib/structure';
+import type { Structure } from '../../../lib/structure';
 import { MaterialCache, type BuiltModel } from './materials';
 import type { ModelResolver, ResolvedModel } from './models';
 
@@ -137,10 +137,6 @@ export class BlockScene {
       return { x: cells[hit.instanceId * 3]!, y: cells[hit.instanceId * 3 + 1]!, z: cells[hit.instanceId * 3 + 2]! };
     }
     return null;
-  }
-
-  blockIndexOf(p: PickResult): number {
-    return blockIndex(this.structure.size, p.x, p.y, p.z);
   }
 
   private clear(scene: Object3D): void {

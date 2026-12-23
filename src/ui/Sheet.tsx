@@ -27,6 +27,7 @@ export function Sheet({
   return (
     <dialog
       ref={ref}
+      aria-label={title}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();

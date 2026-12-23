@@ -8,7 +8,7 @@
 import { javaToBedrock, type BedrockStateValue } from '../bedrock';
 import { formatBlockState } from '../blockstate';
 import { nbt, writeNbt, type NbtTag } from '../nbt';
-import type { Structure } from '../structure';
+import { CONTAINERS_EMPTY, type Structure } from '../structure';
 import { parseVersion } from '../version';
 
 export interface McstructureExport {
@@ -125,7 +125,7 @@ export function exportMcstructure(structure: Structure, options: { bedrockVersio
     );
   }
   if (structure.containers && structure.containers.length > 0) {
-    warnings.push('Der Inhalt von Behältern wird nicht exportiert – Trichter und Truhen sind in der Datei leer.');
+    warnings.push(CONTAINERS_EMPTY);
   }
   return { bytes: writeNbt(root, { littleEndian: true }), warnings };
 }

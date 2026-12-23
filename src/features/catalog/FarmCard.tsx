@@ -52,7 +52,7 @@ export function FarmCard({ summary, favorite, doneLayers }: { summary: FarmSumma
             </div>
           )}
         </div>
-        <h3 className="mt-2.5 text-[15px] leading-5 font-medium group-hover:underline group-hover:decoration-muted group-hover:underline-offset-4">
+        <h3 className="mt-2.5 wrap-anywhere text-[15px] leading-5 font-medium group-hover:underline group-hover:decoration-muted group-hover:underline-offset-4">
           {title}
           {detail && <span className="block text-sm font-normal text-muted">{detail}</span>}
         </h3>
@@ -88,7 +88,7 @@ export function FarmRow({ summary, favorite, note }: { summary: FarmSummary; fav
       <Link to={`/farm/${farm.id}`} className="group flex min-h-18 min-w-0 flex-1 items-center gap-3 py-3">
         <ItemSlot id={farm.icon ?? farm.outputs[0] ?? '?'} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] leading-5 font-medium group-hover:underline group-hover:decoration-muted group-hover:underline-offset-4">{title}</span>
+          <span className="block wrap-anywhere text-[15px] leading-5 font-medium group-hover:underline group-hover:decoration-muted group-hover:underline-offset-4">{title}</span>
           <span className="mt-0.5 block text-sm leading-5 text-muted">
             {[detail, note, outputs].filter(Boolean).join(' · ')}
           </span>

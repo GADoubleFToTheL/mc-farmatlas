@@ -22,6 +22,8 @@ export interface BuiltModel {
 export class MaterialCache {
   private readonly materials = new Map<string, Promise<Material>>();
   private readonly textures: CanvasTexture[] = [];
+  /** Eine Textur war nicht zu bekommen, der Block ist rosa. Solche Bilder nicht aufheben. */
+  incomplete = false;
 
   private create(group: MeshGroup, layer: BlockModel['layer']): Promise<Material> {
     const key = `${group.material}|${layer}`;
@@ -41,7 +43,10 @@ export class MaterialCache {
         // Pfade mit „#“ sind einfache Farben (Ersatzdarstellung ohne Texturen).
         if (path.startsWith('#')) return new MeshBasicMaterial({ ...options, color: path });
         const canvas = await loadTexture(path, tint);
-        if (!canvas) return new MeshBasicMaterial({ ...options, color: '#c84bd0' });
+        if (!canvas) {
+          this.incomplete = true;
+          return new MeshBasicMaterial({ ...options, color: '#c84bd0' });
+        }
         const map = new CanvasTexture(canvas);
         map.magFilter = NearestFilter;
         map.minFilter = NearestFilter;

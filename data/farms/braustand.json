@@ -44,13 +44,13 @@
   "principle": "Der obere Trichter reicht die Zutaten der Reihe nach in den Braustand, der linke die Wasserflaschen. So wird ein Trank mit mehreren Stufen fertig, ohne dass du danebenstehst. Unten zieht ein dritter Trichter die Tränke in die Truhe. Er würde auch halbfertige nehmen, deshalb sperrt ihn der rechte Hebel. Der linke Hebel sperrt die Flaschen, damit beim Leeren keine neuen durchrutschen.",
   "steps": [
     {
-      "text": "Stell die Truhe für die fertigen Tränke auf und setz dahinter einen Trichter, der in sie zeigt. Rechts neben den Trichter kommt ein Stein mit einem Hebel an der Vorderseite. Leg den Hebel um, damit ist der Trichter gesperrt.",
+      "text": "Stell die Truhe für die fertigen Tränke auf. Schleich ab jetzt bei jedem Klick auf Truhe, Trichter oder Braustand, sonst öffnest du sie nur. Klick an die Rückseite der Truhe und setz dort einen Trichter, so zeigt er in sie. Rechts neben den Trichter kommt ein Stein mit einem Hebel an der Vorderseite. Leg den Hebel um, damit ist der Trichter gesperrt.",
       "layers": [
         1
       ]
     },
     {
-      "text": "Auf den Trichter kommt der Braustand. Klick schleichend an seine linke Seite und setz dort einen Trichter, der in ihn zeigt. Links davon folgt ein Stein mit dem zweiten Hebel, der bleibt aus. Der Stein ganz unten links ist nur eine Stütze.",
+      "text": "Auf den Trichter kommt der Braustand. Klick an seine linke Seite und setz dort einen Trichter, der in ihn zeigt. Links davon folgt ein Stein mit dem zweiten Hebel, der bleibt aus. Der Stein ganz unten links ist nur eine Stütze.",
       "layers": [
         1,
         2
@@ -70,17 +70,15 @@
       ]
     },
     {
-      "text": "Leg Wasserflaschen in die linke Truhe. In die obere kommen die Zutaten für einen Durchgang, von jeder ein Stück und in der richtigen Reihenfolge. Für einen langen Trank der Schnelligkeit sind das Netherwarze, Zucker und Redstone.",
+      "text": "Leg Wasserflaschen in die linke Truhe. In die obere kommen die Zutaten für einen Durchgang, von jeder ein Stück. Leg sie in der Reihenfolge des Rezepts nebeneinander, die erste ganz links oben, denn der Trichter nimmt sie von links nach rechts. Für einen langen Trank der Schnelligkeit sind das Netherwarze, Zucker und Redstone.",
       "layers": [
-        3,
         4
       ]
     },
     {
       "text": "Sind alle Zutaten verbraucht, schalte erst den linken Hebel an und dann den rechten aus. Die drei Tränke fallen in die Truhe. Danach kommt der rechte wieder an und der linke wieder aus, und die nächsten drei Flaschen rutschen nach.",
       "layers": [
-        1,
-        2
+        4
       ]
     }
   ],
@@ -134,7 +132,7 @@
     "date": "2026-12-23",
     "hours": 0.2,
     "measured": [],
-    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Sechs Durchgänge mit zwei bis vier Zutaten ergaben jeweils drei richtige Tränke: Schnelligkeit, Feuerresistenz, Unsichtbarkeit und Schwäche in der langen Fassung, Stärke II und einen Wurftrank der Heilung II."
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Sechs Durchgänge mit zwei bis vier Zutaten ergaben jeweils drei richtige Tränke: Schnelligkeit, Feuerresistenz, Unsichtbarkeit und Schwäche in der langen Fassung, Stärke II und einen Wurftrank der Heilung II. Gedreht und gespiegelt lief er an drei weiteren Orten genauso."
   },
   "rate": null,
   "status": "ungeprueft",

@@ -94,7 +94,7 @@ export function ImportPage() {
 
   const header = (
     <div className="flex items-center gap-1">
-      <Link to={attachTo ? `/farm/${attachTo}` : '/'} aria-label="Zurück" className="-ml-3 grid size-11 place-items-center rounded-lg hover:bg-surface-2">
+      <Link to={attachTo ? `/farm/${attachTo}` : '/'} aria-label="Zurück" className="-ml-3 grid size-11 shrink-0 place-items-center rounded-lg hover:bg-surface-2">
         <Icon name="back" className="size-6" />
       </Link>
       <h1 className="text-2xl leading-8 font-medium">Bauplan-Datei importieren</h1>

@@ -111,11 +111,17 @@ function drawOverlay(ctx: CanvasRenderingContext2D, v: BlockVisual, x: number, y
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.95)';
   ctx.shadowBlur = Math.max(2, s * 0.12);
-  // Beobachter, Verstärker und Komparator zeigen ihre Richtung schon in der Textur.
+  // Beobachter, Repeater und Komparator zeigen ihre Richtung schon in der Textur.
   const ownArrow = /:(observer|repeater|comparator)$/.test(v.state.id);
   if (traits.arrow && !ownArrow) {
     drawArrow(ctx, cx, cy, s * 0.24, traits.arrow, '#ffffff');
     drawArrow(ctx, cx, cy, s * 0.24, traits.arrow, '#ffffff');
+  }
+  // Wie ohne Texturen: Der helle Rahmen unterscheidet die Quelle von fließendem Wasser.
+  if (traits.fluid?.source) {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(1.5, s * 0.07);
+    ctx.strokeRect(x + s * 0.2, y + s * 0.2, s * 0.6, s * 0.6);
   }
   if (traits.half && traits.half !== 'double' && s >= 18) {
     text(ctx, traits.half === 'top' ? 'O' : 'U', x + s * 0.2, y + s * 0.2, Math.max(9, s * 0.26), '#ffffff');

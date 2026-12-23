@@ -36,6 +36,9 @@ export interface Structure {
 
 export const AIR: BlockState = { id: 'minecraft:air', props: {} };
 
+/** Hinweis nach dem Export: Keins der beiden Dateiformate füllen wir mit Items. */
+export const CONTAINERS_EMPTY = 'Der Inhalt von Behältern wird nicht exportiert – Trichter und Truhen sind in der Datei leer.';
+
 /** Mehr Paletteneinträge passen nicht in das Index-Array. */
 export const MAX_PALETTE = 65535;
 
@@ -119,10 +122,6 @@ export function countBlocks(s: Structure, layer?: number): Map<number, number> {
     if (p !== 0) counts.set(p, (counts.get(p) ?? 0) + 1);
   }
   return counts;
-}
-
-export function isLayerEmpty(s: Structure, layer: number): boolean {
-  return countBlocks(s, layer).size === 0;
 }
 
 export function totalBlocks(s: Structure): number {

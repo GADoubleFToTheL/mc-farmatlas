@@ -41,6 +41,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,wasm}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         cleanupOutdatedCaches: true,
+        // Sonst wäre der erste Besuch trotz „offline nutzbar“ ohne Netz nicht vollständig.
+        clientsClaim: true,
       },
     }),
   ],

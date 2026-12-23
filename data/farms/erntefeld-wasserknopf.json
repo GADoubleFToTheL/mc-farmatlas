@@ -57,14 +57,14 @@
       ]
     },
     {
-      "text": "Stell die Truhe ganz außen in die Grube. Klick schleichend an ihre Rückseite und setz den ersten Trichter, an dessen Rückseite dann den zweiten. Er sitzt unter der Mitte der Rinne. Deck den Trichter neben der Truhe wieder mit Erde ab.",
+      "text": "Stell die Truhe ganz außen in die Grube. Klick schleichend an die Seite, die zum Feld zeigt, und setz dort den ersten Trichter, an dessen Rückseite dann den zweiten. Er sitzt unter der Mitte der Rinne. Deck den Trichter neben der Truhe wieder mit Erde ab.",
       "layers": [
         1,
         2
       ]
     },
     {
-      "text": "Gieß an beide Enden der Rinne eine Wasserquelle, das Wasser trifft sich über dem Trichter. Eine dritte Quelle kommt an die Nordseite in die Mitte und hält die oberen Beete feucht. Genau in die Mitte des Feldes setzt du eine Kürbislaterne in den Boden.",
+      "text": "Gieß an beide Enden der Rinne eine Wasserquelle, das Wasser trifft sich über dem Trichter. Grab dort, wo später die Mitte der Nordmauer steht, ein Loch, einen Block tief, und gieß die dritte Quelle hinein. Sie hält die oberen Beete feucht. Genau in die Mitte des Feldes setzt du eine Kürbislaterne in den Boden.",
       "layers": [
         2
       ]
@@ -91,15 +91,13 @@
     {
       "text": "Nach etwa 80 Minuten ist fast alles reif. Drück den Knopf, warte fünf Sekunden und drück ihn noch einmal. Den Rest erledigt die Rinne.",
       "layers": [
-        1,
-        3,
         4
       ]
     },
     {
       "text": "Säe neu. Von jeder Ernte gehen dafür 34 Samen und 28 Karotten ab, es bleiben also gut 40 Karotten übrig. Steig über die Rinne ins Feld und lauf ganz normal, dann bleibt der Ackerboden heil.",
       "layers": [
-        3
+        4
       ]
     }
   ],
@@ -117,9 +115,9 @@
   },
   "extras": [
     {
-      "item": "minecraft:water_bucket",
-      "count": 2,
-      "note": "plus eine unendliche Quelle in der Nähe. Du füllst drei Werfer und drei Quellen."
+      "item": "Unendliche Wasserquelle",
+      "count": 1,
+      "note": "zum Nachfüllen. Die drei Eimer für die Werfer reichen: Gieß mit ihnen erst die drei Quellen, füll sie wieder auf und leg sie dann in die Werfer."
     },
     {
       "item": "Hacke",
@@ -159,7 +157,7 @@
         "perHour": 53
       }
     ],
-    "conditions": "Je vier Felder an verschiedenen Orten auf 26.62 und 26.71, gesät und nach 80 Minuten geerntet. In der Truhe lagen im Mittel 32 Weizen, 51 Samen und 71 Karotten. Die Werte oben sind das auf eine Stunde gerechnet, wenn du alle 80 Minuten erntest und gleich neu säst. Die Reife haben wir an je 18 Feldern gezählt: nach 40 Minuten waren drei Viertel reif, nach 60 Minuten knapp neun von zehn, nach 80 Minuten 98 von 100. Tag und Nacht wechselten dabei wie im Spiel. Ein Testspieler hat auf beiden Versionen Trichter, Truhe, Wasser, Werfer, Redstone, Licht, Acker und Saat selbst gesetzt, und jeder Block saß richtig."
+    "conditions": "Je vier Felder an verschiedenen Orten auf 26.62 und 26.71, gesät und nach 80 Minuten geerntet. In der Truhe lagen im Mittel 32 Weizen, 51 Samen und 71 Karotten. Die Werte oben sind das auf eine Stunde gerechnet, wenn du alle 80 Minuten erntest und gleich neu säst. Die Reife haben wir an je 18 Feldern gezählt: nach 40 Minuten waren drei Viertel reif, nach 60 Minuten knapp neun von zehn, nach 80 Minuten 98 von 100. Gedreht und gespiegelt lagen nach einer Ernte 31 bis 34 Weizen, 49 bis 59 Samen und 68 bis 81 Karotten in der Truhe. Tag und Nacht wechselten dabei wie im Spiel. Ein Testspieler hat auf beiden Versionen Trichter, Truhe, Wasser, Werfer, Redstone, Licht, Acker und Saat selbst gesetzt, und jeder Block saß richtig."
   },
   "rate": null,
   "status": "ungeprueft",

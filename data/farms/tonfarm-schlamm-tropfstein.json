@@ -23,8 +23,9 @@
   "status": "ungeprueft",
   "steps": [
     {
-      "text": "Baue die Plattform aus festen Blöcken mindestens zwei Blöcke über dem Boden, damit darunter Platz für die Tropfsteine bleibt. Die Ecke im Nordwesten ist der Startblock.",
+      "text": "Baue die Plattform (im Plan Ebene 2) aus festen Blöcken mindestens zwei Blöcke über dem Boden, damit darunter Platz für die Tropfsteine bleibt. Stapel dafür zwei Hilfsblöcke, setz den ersten Stein darauf und bau die anderen an seine Seiten. Nimm die Hilfsblöcke danach weg. Die Ecke im Nordwesten ist der Startblock.",
       "layers": [
+        1,
         2
       ]
     },
@@ -86,6 +87,11 @@
     {
       "item": "Schaufel",
       "count": 1
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 2,
+      "note": "halten den ersten Stein der Plattform, kommen wieder weg"
     }
   ],
   "id": "tonfarm-schlamm-tropfstein",
@@ -145,6 +151,6 @@
         "perHour": 165
       }
     ],
-    "conditions": "Auf 24 gleichen Farmen je Version war nach zweieinhalb Minuten gut die Hälfte des Schlamms zu Ton geworden, nach fünf Minuten vier Fünftel, nach 20 Minuten alles. Das macht im Schnitt gut drei Minuten je Block, etwa doppelt so schnell wie im Wiki. Die Zahl gilt, wenn du den Ton sofort durch neuen Schlamm ersetzt."
+    "conditions": "Auf 24 gleichen Farmen je Version war nach zweieinhalb Minuten gut die Hälfte des Schlamms zu Ton geworden, nach fünf Minuten vier Fünftel, nach 20 Minuten alles. Das macht im Schnitt gut drei Minuten je Block, etwa doppelt so schnell wie im Wiki. Die Zahl gilt, wenn du den Ton sofort durch neuen Schlamm ersetzt. Gedreht und gespiegelt an anderen Orten waren nach 20 Minuten 107 von 108 Blöcken zu Ton geworden."
   }
 }

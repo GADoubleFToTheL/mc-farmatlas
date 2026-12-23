@@ -49,8 +49,8 @@ describe('Kulisse', () => {
     expect(closed.blocks).toHaveLength(3 * 144);
     expect(withoutRoof(farm(5, 'S')).size.y).toBe(5);
     expect(withoutRoof(farm(12, '.')).size.y).toBe(5);
-    // Ganz im Boden ist es die Erdoberfläche
-    expect(withoutRoof(farm(12, 'S', '.', 5)).size.y).toBe(3);
+    // Ganz im Boden ist es die Erdoberfläche; der Boden schließt dann an die oberste Ebene an, die noch da ist
+    expect(withoutRoof(farm(12, 'S', '.', 5))).toMatchObject({ size: { y: 3 }, ground: 3 });
   });
 
   it('lässt freie Plattformen ganz, nimmt aber ein Dach ohne Wände darüber weg', () => {

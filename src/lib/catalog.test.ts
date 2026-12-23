@@ -7,6 +7,7 @@ import {
   sizeClassOf,
   sortFarms,
   splitName,
+  stepsOfLayer,
   summarize,
   versionFit,
   versionNote,
@@ -147,6 +148,31 @@ describe('Gliederung der Übersicht', () => {
     // Fertig gebaute Farmen stehen wieder bei den anderen; ohne Editionsfilter zählt die Version nicht.
     const all = groupFarms([xp, tall], filter({ edition: 'alle' }), () => 2);
     expect(all.map((g) => g.key)).toEqual(['bauplan', 'anleitung']);
+  });
+});
+
+describe('stepsOfLayer', () => {
+  const steps = [{ text: 'Boden', layers: [1] }, { text: 'Wand', layers: [1, 2] }, { text: 'Betrieb' }];
+
+  it('nennt die Schritte einer Ebene mit ihrer Nummer', () => {
+    expect(stepsOfLayer(farm({ steps }), 1).map((s) => s.number)).toEqual([1, 2]);
+    expect(stepsOfLayer(farm({ steps }), 2)).toEqual([{ number: 2, text: 'Wand' }]);
+    expect(stepsOfLayer(farm({ steps }), 3)).toEqual([]);
+  });
+
+  it('sagt dazu, wenn vorher ein Schritt weiter oben dran ist', () => {
+    const order = [{ text: 'Sichern', layers: [5] }, { text: 'Boden', layers: [1] }, { text: 'Rand', layers: [1] }, { text: 'Dach', layers: [4, 5] }, { text: 'Wasser', layers: [1] }];
+    expect(stepsOfLayer(farm({ steps: order }), 1)).toEqual([
+      { number: 2, text: 'Boden', after: { number: 1, layer: 5 } },
+      { number: 3, text: 'Rand' },
+      { number: 5, text: 'Wasser', after: { number: 4, layer: 4 } },
+    ]);
+    expect(stepsOfLayer(farm({ steps: order }), 5).map((s) => s.after)).toEqual([undefined, undefined]);
+  });
+
+  it('liefert zum Schluss, was zu keiner Ebene gehört – aber nicht die ganze Anleitung einer Farm ohne Ebenen', () => {
+    expect(stepsOfLayer(farm({ steps }), null)).toEqual([{ number: 3, text: 'Betrieb' }]);
+    expect(stepsOfLayer(farm({ steps: [{ text: 'Baue sie nach dem Video.' }] }), null)).toEqual([]);
   });
 });
 

@@ -75,6 +75,11 @@ Wichtige Zusammenhänge:
 - `catalog.ts` teilt die Übersicht in Gruppen (`groupFarms`: im Bau, mit Bauplan, Anleitung, andere
   Version) und liefert die Erträge (`yieldsOf`: gemessen vor „laut Quelle“). Der Teil des Namens in
   Klammern wird zur Unterzeile (`splitName`).
+- `stepsOfLayer` (ebenfalls `catalog.ts`) sucht die Bauschritte einer Ebene, `viewer/LayerSteps.tsx` zeigt sie im
+  Bauplan und im Bau-Modus. Liegt ein früherer Schritt weiter oben, steht dabei „erst nach Schritt n auf Ebene m“.
+  Schritte ohne `layers` erscheinen, wenn alle Ebenen abgehakt sind.
+- `app/ErrorBoundary.tsx` fängt Abstürze beim Zeichnen ab, etwa wenn ohne Netz ein Programmteil fehlt.
+- `db/store.ts` liest bei der Rückkehr ins Fenster neu ein, was ein zweites Fenster gespeichert hat (`catchUp`).
 - `scenery.ts` legt den Boden unter die Farm (nicht im End und nicht bei `ground: 0`), nimmt fürs Bild
   geschlossene Dächer ab und wählt die Ecke, aus der man am meisten sieht; `viewer/three/pictures.ts`
   rendert daraus die Bilder für Übersicht und Detailseite (nur mit geladenen Texturen, Ablage in der
@@ -126,6 +131,8 @@ der EULA muss der Nutzer zustimmen):
 - Jede Farm mit Tieren, Monstern oder fließenden Items an mindestens vier Orten der Welt messen und dabei
   auch die Höhe wechseln: Bedrock rundet Positionen je nach Koordinate anders. Pläne, die an einem Ort
   perfekt liefen, fielen am nächsten ganz aus. Testfarmen mindestens 100 Blöcke auseinander stellen.
+- Jeden Plan auch gedreht und gespiegelt messen, denn die App bietet beides an. In der Rinderfarm blieben die
+  Kälber nur in manchen Richtungen liegen.
 - Farmen im Nether in echtem Gelände messen, nicht nur im leeren Raum: Höhlen, Ufer und Lava in der Nähe
   belegen die Obergrenze von 16 Monstern.
 - Zusätzlich setzt der Testspieler die kniffligen Teile selbst (Blickstrahl und Klick auf die Fläche). So
@@ -138,6 +145,7 @@ der EULA muss der Nutzer zustimmen):
   lädt `features/textures/textureStore.ts` die Bilder aus Mojangs `bedrock-samples`
   (feste Version `PACK_VERSION` in `lib/textures/pack.ts`) und legt sie in der Cache-API des
   Geräts ab. Geladen wird nur, was die Baupläne brauchen; nichts davon kommt ins Repo.
+  Nach einem App-Update lädt `usePack.ts` im Hintergrund nach, was für neue Farmen fehlt (`isPackComplete`).
 - `TexturePrompt.tsx` bietet das Laden direkt am Bauplan und im Bau-Modus an (ein Tipp);
   `install.ts` ist der gemeinsame Ablauf für Prompt und Einstellungen.
 - `pack.ts` liest `blocks.json` und `terrain_texture.json` (Block → Texturschlüssel → Pfad).
@@ -158,7 +166,9 @@ Quelle der Wahrheit ist `src/lib/schema.ts` (zod). Kurzfassung:
 - Steckbrief: `id` (= Dateiname), `name`, `category`, `outputs` (Item-IDs, XP = `farmatlas:xp`),
   `editions` (`java`/`bedrock` je `{from, to}`), `difficulty` 1–5, `rate`, `status`
 - `requirements`: Dimension, Biom, Y-Höhe, Sonderort, AFK, Mobs, Simulationsdistanz, Chunk-Grenzen
-- Texte: `principle`, `steps` (mit `layers`, 1 = unterste Ebene), `pitfalls`, `editionNotes`
+- Texte: `principle`, `steps` (mit `layers`, 1 = unterste Ebene), `pitfalls`, `editionNotes`.
+  Schritte in der Reihenfolge, in der gebaut wird. Was nach dem letzten Block kommt (Wasser, Tiere,
+  Warteplatz), gehört zur obersten Ebene oder bekommt keine `layers`.
 - `blueprint` (oder `null`):
   - `palette`: ein Zeichen → Blockzustand, `.` ist immer Luft
   - `layers[y][z]`: eine Zeile als Text, ein Zeichen pro Block
@@ -168,7 +178,8 @@ Quelle der Wahrheit ist `src/lib/schema.ts` (zod). Kurzfassung:
   - zweites Format `"format": "indexed"` für große Importe: `size`, `palette` als Liste
     (Index 0 = Luft) und `runs` (Paare aus Palettenindex und Anzahl, Reihenfolge y → z → x)
   - optional `containers`: Inhalt von Behältern je Position (z. B. Filter-Items)
-  - optional `ground`: so viele der untersten Ebenen liegen im Boden, 0 = schwebt frei (nur für Bild und Hinweis)
+  - optional `ground`: so viele der untersten Ebenen liegen im Boden, 0 = schwebt frei (für Bild, Hinweis und
+    die Angabe „im Boden, 3 tief“ unter der Ebene)
 - `blueprintOrigin` (Pflicht bei Bauplan): `quelle` (aus der Quelle übernommen),
   `standarddesign` (eigene Umsetzung eines Standarddesigns) oder `import`, jeweils mit Erklärung
 - `test` (nur mit Bauplan): `edition`, `versions`, `date`, `hours` (Laufzeit je Version mal Anzahl der

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Icon } from '../ui/Icon';
+import { ErrorBoundary } from './ErrorBoundary';
 import { UpdatePrompt } from './UpdatePrompt';
 
 export function Layout() {
@@ -48,7 +49,9 @@ export function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
-        <Outlet />
+        <ErrorBoundary key={page}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <UpdatePrompt />
     </div>

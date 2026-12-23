@@ -27,7 +27,7 @@
     "dimension": [
       "overworld"
     ],
-    "biome": null,
+    "biome": "Kein verschneites Biom, dort gefriert das Wasser in der Grube.",
     "yLevel": null,
     "specialLocation": "Mindestens 100 Blöcke Abstand zu jedem anderen Dorf, damit beide nicht zu einem Dorf verschmelzen.",
     "afk": {
@@ -36,7 +36,7 @@
       "note": "Du musst nichts tun, aber in der Nähe bleiben: Golems erscheinen nur, solange das Dorf geladen ist."
     },
     "mobs": [
-      "20 Dorfbewohner (Erwachsene, keine Nichtsnutze in Grün)"
+      "20 Dorfbewohner (Erwachsene)"
     ],
     "simulationDistance": "4 Chunks reichen (so gemessen)",
     "chunkAligned": false
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "text": "Unten kommen zwei Bettenlagen direkt übereinander. Lege zuerst eine Lage Hilfsblöcke, stelle darauf die zehn oberen Betten, brich die Hilfsblöcke darunter weg und schiebe die zehn unteren Betten hinein. Fülle dann den Gang in der Mitte auf.",
+      "text": "Unten liegen zwei Bettenlagen direkt übereinander. Wie herum sie liegen, spielt keine Rolle. Leg zuerst eine Lage Hilfsblöcke und stell darauf die zehn oberen Betten. Brich dann die Hilfsblöcke darunter weg und schieb die zehn unteren Betten hinein. Füll zum Schluss den Gang in der Mitte und den Rand auf.",
       "layers": [
         1,
         2
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "text": "Setze die Doppeltruhe und den Trichter, der zur Truhe zeigt (schleichen und auf die Truhe klicken). Bringe jetzt die 20 Dorfbewohner in die Kammer und schließe die Decke.",
+      "text": "Grab auf der Ostseite einen Zugang zur Truhe: einen Schacht, einen Block breit und vier tief, mit vier Leitern an der Außenwand. Unten machst du daneben noch einen Block Platz, zwei Blöcke hoch, und stellst eine Fackel hinein. Setz die Doppeltruhe von dort aus, dann zeigt ihre Vorderseite wie im Plan zu dir. Oben kommt eine Falltür über den Schacht. Von hier holst du später das Eisen. Häng dann in der Grube den Trichter an die Truhe: schleichen und an ihre Rückseite klicken. Bring jetzt die 20 Dorfbewohner in die Kammer und schließ die Decke.",
       "layers": [
         6
       ]
@@ -105,8 +105,8 @@
   "pitfalls": [
     "Die Schilder müssen wirklich an der Wand hängen und in die gezeigte Richtung schauen. Mit einem falsch gedrehten Schild fließt die Lava nach unten und verbrennt das Eisen – genau das ist im Test passiert.",
     "Mindestens 75 % der Dorfbewohner müssen am Tag gearbeitet haben. Mit nur zehn Dorfbewohnern blieb die Farm im Test nach den ersten Golems stehen, mit 20 lief sie durch.",
-    "Alle 20 Betten müssen frei erreichbar sein, bevor du die Kammer schließt. Ein Bett, das ein anderes Dorf beansprucht, fehlt der Farm.",
-    "Nichtsnutze (grünes Gewand) arbeiten nie und zählen trotzdem mit. Tausche sie aus.",
+    "Alle 20 Betten müssen noch frei sein. Ein Bett, das ein anderes Dorf beansprucht, fehlt der Farm. Erreichen müssen die Dorfbewohner die Betten nicht: Sie liegen unter dem Boden der Kammer, und im Test lief die Farm trotzdem.",
+    "Nichtsnutze (grünes Gewand) arbeiten nie. Laut Wiki zählen sie bei den 75 Prozent nicht mit und schaden deshalb nicht. Ein eigenes Bett brauchen sie trotzdem.",
     "Katzen gehören dazu: Auch sie erscheinen im Dorf und sterben manchmal in der Lava."
   ],
   "editionNotes": {
@@ -120,7 +120,7 @@
       "y": 0,
       "z": 4
     },
-  "ground": 9,
+    "ground": 9,
     "palette": {
       "d": "minecraft:dirt",
       "b": "minecraft:red_bed[facing=south,part=foot]",
@@ -299,6 +299,21 @@
       "item": "Dorfbewohner",
       "count": 20,
       "note": "z. B. aus einer Dorfbewohner-Zucht"
+    },
+    {
+      "item": "minecraft:ladder",
+      "count": 4,
+      "note": "für den Zugang zur Truhe, zusätzlich zum Plan"
+    },
+    {
+      "item": "Falltür",
+      "count": 1,
+      "note": "über den Schacht zur Truhe"
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 1,
+      "note": "für den Platz vor der Truhe"
     }
   ],
   "sources": [
@@ -327,6 +342,6 @@
         "perHour": 22
       }
     ],
-    "conditions": "Je zwei Spielstunden auf beiden Versionen (79 und 101 Barren pro Stunde), Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Mit Wiese rundherum waren es 87 pro Stunde."
+    "conditions": "Je zwei Spielstunden auf beiden Versionen (79 und 101 Barren pro Stunde), Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Mit Wiese rundherum waren es 87 pro Stunde. Gedreht und gespiegelt an drei weiteren Orten kamen auf beiden Versionen 88 bis 117 Barren in der ersten Stunde."
   }
 }

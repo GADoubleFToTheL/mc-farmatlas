@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { NotFoundPage } from '../../app/NotFoundPage';
 import { useCatalog } from '../../data/farms';
 import { deleteLocalFarm, toggleFavorite, updateFarmState, useFarmState, useSettings } from '../../db/store';
-import { CATEGORY_LABELS, EDITION_LABELS, formatVersions, splitName, versionFit, type FarmSummary } from '../../lib/catalog';
+import { CATEGORY_LABELS, EDITION_LABELS, formatVersions, splitName, stepsOfLayer, versionFit, type FarmSummary } from '../../lib/catalog';
 import { Button, cx } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { MaterialsPanel } from '../materials/MaterialsPanel';
@@ -130,7 +130,6 @@ function FarmPageContent({ summary, tab: tabParam }: { summary: FarmSummary; tab
   const setLayer = (next: number) => setSearch({ ebene: String(next + 1) }, { replace: true });
 
   const fit = versionFit(farm, settings.edition, settings.versions[settings.edition]);
-  const stepsForLayer = farm.steps.filter((s) => s.layers?.includes(layer + 1)).map((s) => s.text);
   const doneCount = farmState.doneLayers.filter((l) => l <= total).length;
 
   // Beim Reiterwechsel den neuen Inhalt von oben zeigen, ohne den Kopf wieder einzublenden.
@@ -147,7 +146,7 @@ function FarmPageContent({ summary, tab: tabParam }: { summary: FarmSummary; tab
           <Icon name="back" className="size-6" />
         </Link>
         <div className="min-w-0 flex-1 pt-1.5">
-          <h1 className="text-2xl leading-8 font-medium break-words hyphens-auto">{title}</h1>
+          <h1 className="text-2xl leading-8 font-medium wrap-anywhere hyphens-auto">{title}</h1>
           <p className="text-sm leading-5 text-muted">{[detail, CATEGORY_LABELS[farm.category]].filter(Boolean).join(' · ')}</p>
         </div>
         <button
@@ -212,7 +211,7 @@ function FarmPageContent({ summary, tab: tabParam }: { summary: FarmSummary; tab
           onLayerChange={setLayer}
           startWhole={!search.has('ebene')}
           doneLayers={farmState.doneLayers}
-          stepsForLayer={stepsForLayer}
+          steps={stepsOfLayer(farm, layer + 1)}
           orientation={farmState.orientation}
           onOrientationChange={(orientation) => updateFarmState(farm.id, { orientation })}
         >

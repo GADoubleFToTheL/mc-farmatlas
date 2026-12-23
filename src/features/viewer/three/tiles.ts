@@ -10,7 +10,7 @@ const TILE = 48;
 const ICON = 64;
 
 export interface TileSet {
-  /** Ansicht von oben für die Zelle (x, y, z); null bei Luft. */
+  /** Ansicht von oben für die Zelle (x, y, z); null bei Luft und wenn von oben nichts zu sehen wäre. */
   top(x: number, y: number, z: number): HTMLCanvasElement | null;
   /** Schrägansicht eines Paletteneintrags für die Legende. */
   icon(paletteIndex: number): HTMLCanvasElement | null;
@@ -22,6 +22,14 @@ function snapshot(renderer: WebGLRenderer, size: number): HTMLCanvasElement {
   canvas.height = size;
   canvas.getContext('2d')!.drawImage(renderer.domElement, 0, 0, size, size);
   return canvas;
+}
+
+/** Anteil der Kachel, auf dem überhaupt etwas zu sehen ist. */
+function coverage(canvas: HTMLCanvasElement): number {
+  const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+  let filled = 0;
+  for (let i = 3; i < data.length; i += 4) if (data[i]! > 0) filled++;
+  return filled / (canvas.width * canvas.height);
 }
 
 /** Rendert alle im Bauplan vorkommenden Modelle einmal vor. */
@@ -50,7 +58,10 @@ export async function renderTiles(resolver: ModelResolver): Promise<TileSet> {
       scene.add(mesh);
       renderer.setSize(TILE, TILE, false);
       renderer.render(scene, topCamera);
-      tops.set(resolved.key, snapshot(renderer, TILE));
+      // Pflanzen und Leitern bestehen aus senkrechten Flächen, von oben wäre das Feld leer: Dann zeichnet
+      // die Ebenen-Ansicht das Farbfeld mit Kürzel.
+      const top = snapshot(renderer, TILE);
+      if (coverage(top) > 0.06) tops.set(resolved.key, top);
       scene.remove(mesh);
       built.geometry.dispose();
     }

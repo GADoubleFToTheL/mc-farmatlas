@@ -9,20 +9,11 @@
 import { BED_COLORS, bedrockToJava, type BedrockValue } from '../bedrock';
 import { formatBlockState, isAir, type BlockState } from '../blockstate';
 import { bedrockVersionFromBlockVersion, javaVersionFromDataVersion } from '../dataversion';
-import { unzlib } from '../nbt';
+import { decompress } from '../nbt';
 import type { ContainerContent, Edition } from '../schema';
 import { AIR, blockIndex, MAX_PALETTE, totalBlocks, trimStructure, type Size3, type Structure } from '../structure';
 
 export type SchematicFormat = 'litematic' | 'schem' | 'nbt' | 'mcstructure';
-
-export const SCHEMATIC_EXTENSIONS = ['.litematic', '.schem', '.nbt', '.mcstructure'] as const;
-
-export const FORMAT_LABELS: Record<SchematicFormat, string> = {
-  litematic: 'Litematica (.litematic)',
-  schem: 'WorldEdit / Sponge (.schem)',
-  nbt: 'Konstruktionsblock Java (.nbt)',
-  mcstructure: 'Konstruktionsblock Bedrock (.mcstructure)',
-};
 
 export interface ImportedSchematic {
   format: SchematicFormat;
@@ -46,6 +37,8 @@ export class SchematicError extends Error {}
 
 /** Mehr Zellen verarbeiten wir nicht (≈ 512 × 256 × 512) – schützt vor Speichermangel am Handy. */
 const MAX_VOLUME = 64 * 1024 * 1024;
+/** Entpackt mehr als das kommt in keiner echten Datei vor. */
+const MAX_UNPACKED = 2 * MAX_VOLUME;
 
 type Nbt = Record<string, unknown>;
 
@@ -344,6 +337,14 @@ export async function importSchematic(bytes: Uint8Array, fileName: string): Prom
   const { readNBT } = await import('minecraft-block-reader');
   const byName = formatFromFileName(fileName);
 
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    try {
+      bytes = await decompress(bytes, 'gzip', MAX_UNPACKED);
+    } catch (e) {
+      throw new SchematicError(e instanceof RangeError ? 'Die Datei ist entpackt zu groß.' : 'Die Datei ist beschädigt und lässt sich nicht entpacken.');
+    }
+  }
+
   let root: Nbt;
   try {
     const skip = new Set(['BlockStates', 'BlockData', 'block_indices', 'blocks', 'Blocks', 'Data']);
@@ -363,7 +364,7 @@ export async function importSchematic(bytes: Uint8Array, fileName: string): Prom
     // Seit 26.60 exportiert das Spiel gepackt: `structure` ist dann ein Byte-Feld mit dem Inhalt als zlib-NBT.
     if (int(root.compression) === 1 && ArrayBuffer.isView(structure)) {
       try {
-        structure = await readNBT(await unzlib(structure, 8 * MAX_VOLUME), { littleEndian: true });
+        structure = await readNBT(await decompress(structure, 'deflate', MAX_UNPACKED), { littleEndian: true });
       } catch {
         throw new SchematicError('Die gepackten Blockdaten in der Datei sind beschädigt.');
       }

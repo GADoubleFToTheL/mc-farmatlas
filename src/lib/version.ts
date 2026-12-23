@@ -66,13 +66,3 @@ export function compareVersions(a: string, b: string): number {
 export function isInRange(version: string, range: VersionRange): boolean {
   return compareVersions(version, range.from) >= 0 && compareVersions(version, range.to) <= 0;
 }
-
-/** Sortiert aufsteigend (älteste zuerst), ohne das Original zu verändern. */
-export function sortVersions(versions: readonly string[]): string[] {
-  return [...versions].sort(compareVersions);
-}
-
-/** true für das jahresbasierte Schema (26.1 …), false für 1.x. */
-export function isYearBased(version: string): boolean {
-  return mustParse(version).parts[0]! >= 2;
-}

@@ -70,19 +70,21 @@
     {
       "text": "Ziehe den Zaun von Pfosten zu Pfosten. Er liegt zwei Ebenen über dem Sand, genau dort, wo später das zweite Stück Kaktus wächst.",
       "layers": [
+        5,
         6
       ]
     },
     {
       "text": "Pflanze jetzt die Kakteen auf den Sand. Fang am hinteren Ende an und arbeite dich auf den Hilfsblöcken rückwärts heraus, dabei nimmst du die Hilfsblöcke gleich mit. Die Stützsteine bleiben in der Luft stehen. Von der ersten Bahn aus pflanzt du nur die äußere Reihe, von der zweiten die beiden anderen. So stehst du nie zwischen Kakteen.",
       "layers": [
-        5
+        5,
+        6
       ]
     },
     {
       "text": "Gieße an beiden Enden in jede zweite Bahn einen Eimer Wasser, fünf auf jeder Seite, angefangen am Rand. Die Lücken dazwischen füllen sich von selbst, und das Wasser trifft sich über den Trichtern.",
       "layers": [
-        2
+        6
       ]
     }
   ],

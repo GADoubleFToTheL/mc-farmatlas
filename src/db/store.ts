@@ -78,6 +78,26 @@ function parseFarmStates(raw: readonly unknown[]): FarmState[] {
   return states;
 }
 
+/** Schreibt im Hintergrund. Klappt das nicht, steht in den Einstellungen, dass nichts dauerhaft gespeichert wird. */
+function persist(job: Promise<void>): void {
+  job.catch((e: unknown) => {
+    console.warn('Speichern fehlgeschlagen', e);
+    setState({ persistent: false });
+  });
+}
+
+/**
+ * Übernimmt, was ein zweites Fenster (etwa die installierte App neben dem Browser) inzwischen
+ * gespeichert hat. Sonst überschriebe der nächste Haken hier dessen Fortschritt.
+ */
+async function catchUp(): Promise<void> {
+  if (!state.ready || !state.persistent) return;
+  const [farmStates, userFarms] = await Promise.all([database.loadAllFarmStates(), database.loadUserFarms()]);
+  setState({ farmStates: new Map(mergeFarmStates([...state.farmStates.values()], parseFarmStates(farmStates)).map((s) => [s.farmId, s])) });
+  const added = parseLocalFarms(userFarms).filter((r) => !state.localFarms.has(r.id));
+  if (added.length > 0) setState({ localFarms: new Map([...state.localFarms, ...added.map((r) => [r.id, r] as const)]) });
+}
+
 let initPromise: Promise<void> | null = null;
 
 /** Lädt die gespeicherten Daten einmalig beim Start. */
@@ -99,6 +119,11 @@ export function initStore(): Promise<void> {
       farmStates: new Map(parseFarmStates(farmStates).map((s) => [s.farmId, s])),
       localFarms: new Map(parseLocalFarms(userFarms).map((r) => [r.id, r])),
     });
+    const onReturn = () => {
+      if (document.visibilityState === 'visible') catchUp().catch(() => undefined);
+    };
+    window.addEventListener('focus', onReturn);
+    document.addEventListener('visibilitychange', onReturn);
   })();
   return initPromise;
 }
@@ -150,15 +175,19 @@ export async function saveLocalFarm(record: LocalFarmRecord): Promise<void> {
 export async function deleteLocalFarm(id: string): Promise<void> {
   const localFarms = new Map(state.localFarms);
   localFarms.delete(id);
-  setState({ localFarms });
+  // Häkchen und Notizen einer eigenen Farm gehen mit. Bei einer Katalog-Farm (import:…) gehören sie zur Farm und bleiben.
+  const farmStates = new Map(state.farmStates);
+  farmStates.delete(id);
+  setState({ localFarms, farmStates });
   await database.deleteUserFarm(id);
+  await database.deleteFarmState(id);
 }
 
 export function updateSettings(patch: Partial<Settings>): void {
   const settings = { ...state.settings, ...patch };
   applyTheme(settings.theme);
   setState({ settings });
-  void database.saveSettings(settings);
+  persist(database.saveSettings(settings));
 }
 
 let persistRequested = false;
@@ -176,7 +205,7 @@ export function updateFarmState(farmId: string, patch: Partial<Omit<FarmState, '
   const farmStates = new Map(state.farmStates);
   farmStates.set(farmId, next);
   setState({ farmStates });
-  void database.saveFarmState(next);
+  persist(database.saveFarmState(next));
   requestPersistence();
 }
 
@@ -200,6 +229,7 @@ export interface BackupImportResult {
 
 /** Führt ein Backup mit den vorhandenen Daten zusammen (neuerer Stand gewinnt) oder ersetzt sie. */
 export async function importBackup(backup: Backup, mode: 'merge' | 'replace'): Promise<BackupImportResult> {
+  await catchUp();
   const incomingFarms = parseLocalFarms(backup.userFarms);
   const mergedStates =
     mode === 'replace' ? backup.farmStates : mergeFarmStates([...state.farmStates.values()], backup.farmStates);

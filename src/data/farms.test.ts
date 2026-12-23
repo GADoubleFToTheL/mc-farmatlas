@@ -7,12 +7,25 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { summarize } from '../lib/catalog';
 import { computeMaterials } from '../lib/materials';
+import type { LocalFarmRecord } from '../lib/localfarm';
 import { validateFarm } from '../lib/schema';
 import { blockAt, structureFromBlueprint } from '../lib/structure';
 import { isAir } from '../lib/blockstate';
+import { buildCatalog, REPO_FARMS } from './farms';
 
 const dir = fileURLToPath(new URL('../../data/farms/', import.meta.url));
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+
+it('Ein angehängter Import bleibt als eigene Farm erreichbar, wenn der Katalog später selbst einen Bauplan bekommt', () => {
+  const farm = REPO_FARMS.find((f) => f.blueprint)!;
+  const id = `import:${farm.id}`;
+  const info = { fileName: 'a.nbt', importedAt: 1, format: 'nbt', version: null, entities: [], notes: [] } as unknown as LocalFarmRecord['info'];
+  const { summaries } = buildCatalog([farm], new Map([[id, { id, attachedTo: farm.id, farm, info }]]));
+  expect(summaries.map((s) => [s.farm.id, s.farm.name, s.local?.kind])).toEqual([
+    [farm.id, farm.name, undefined],
+    [id, `${farm.name} (dein Import)`, 'eigen'],
+  ]);
+});
 
 describe('Farm-Dateien', () => {
   it('sind vorhanden', () => {

@@ -51,7 +51,7 @@ mehr Orten der Welt, und der Testspieler hat die kniffligen Teile selbst gesetzt
 | Lohenfarm am Spawner (Kolbentrichter) | 161 Lohenrute | 26.62 und 26.71 |
 | Mobturm (zwei Etagen, Dauerströmung) | 509 Verrottetes Fleisch, 237 Knochen, 229 Pfeil, 193 Schwarzpulver, 152 Faden | 26.62 und 26.71 |
 | Ofen-Automat (zwei Öfen mit Truhen) | Funktion geprüft | 26.62 und 26.71 |
-| Rinderfarm (Fleisch und Leder, halbautomatisch) | 103 Rohes Rindfleisch, 54 Leder | 26.62 und 26.71 |
+| Rinderfarm (Fleisch und Leder, halbautomatisch) | 96 Rohes Rindfleisch, 45 Leder | 26.62 und 26.71 |
 | Schleimfarm (im Schleim-Chunk, zwei Etagen) | 666 Schleimball | 26.62 und 26.71 |
 | Schneeballfarm (Schneegolem) | Funktion geprüft | 26.62 und 26.71 |
 | Seetangfarm (Beobachter und Kolben) | 85 Seetang | 26.62 und 26.71 |
@@ -78,6 +78,8 @@ Diese Anlagen stehen bewusst nicht mit Bauplan im Katalog:
 - **Ackerfeld mit Wasserspülung:** Rund ein Fünftel der Ernte ging verloren.
 - **Einreihige Seetangfarm** und mehrere **Kaktusfarmen** ohne Wasserbecken: zu viele Items blieben liegen.
 - **Rinderfarm mit offener Grube:** Alle zehn Kühe liefen um das Loch herum.
+- **Rinderfarm mit nur einer Falltür:** An manchen Orten blieben Kälber in der Zelle liegen. Im Katalog steht
+  deshalb die Fassung mit zwei Falltüren.
 - **Rinderfarm mit Wasserlauf:** Mehr als die Hälfte der Kälber ertrank. Schafe und Schweine blieben im
   selben Bau stehen oder vermehrten sich nicht.
 - **Hühnerkocher mit Lava:** An 12 von 20 Orten verbrannten alle Küken. Der Grund ist

@@ -45,7 +45,7 @@
   "principle": "Zwei Dorfbewohner wohnen oben im Turm, alle zehn Betten stehen unten im Zimmer. Haben die beiden genug zu essen und ist ein Bett frei, bekommen sie ein Kind. Vorn am Turm ist ein Spalt von einem Block Höhe: Kinder passen hindurch und fallen zwei Blöcke tief ins Zimmer, Erwachsene bleiben oben. Zurück kommt niemand, denn zwei Blöcke sind zum Springen zu hoch. Zwei Betten gehören den Eltern, die übrigen acht reichen für acht Kinder. Sind alle vergeben, hört es von selbst auf.",
   "steps": [
     {
-      "text": "Such dir einen ebenen Platz von 8 × 11 Blöcken. Ebene 1 ist der Boden, dort füllst du nur Löcher. Steht hinter dem Turm ein Hang von vier Blöcken Höhe, sparst du dir später die Rampe.",
+      "text": "Such dir einen ebenen Platz von 8 × 11 Blöcken und lass hinter dem Turm noch sieben Blöcke frei, dort steht später kurz eine Rampe. Ebene 1 ist der Boden, dort füllst du nur Löcher. Steht hinter dem Turm ein Hang von vier Blöcken Höhe, sparst du dir später die Rampe.",
       "layers": [
         1
       ]
@@ -88,23 +88,27 @@
       ]
     },
     {
-      "text": "Bring zwei Dorfbewohner mit zwei Loren über die Rückwand. Bau dafür hinter dem Turm eine Treppe aus Erde, 4, 3, 2 und 1 Block hoch, und leg Schienen darauf bis auf die Mauerkante. An den Fuß kommen zwei Antriebsschienen hintereinander: die erste flach mit einem Block dahinter, die zweite steigt schon an. Setz den Dorfbewohner in die Lore auf der flachen Schiene und stell eine Redstone-Fackel daneben, dann fährt sie los und fällt oben in den Turm. Bleibt die erste an der Kante hängen, schiebt die zweite sie hinein. Zerschlag drinnen beide Loren, ohne die Dorfbewohner zu treffen, und räum Schienen und Treppe weg.",
+      "text": "Zwei Dorfbewohner kommen mit zwei Loren über die Rückwand in den Turm. Bau dafür hinter dem Turm eine Treppe aus Erde, 4, 3, 2 und 1 Block hoch. Sie steht in einer Linie mit dem Innenraum, also zwischen den beiden Fackeln auf der Rückwand. Leg Schienen darauf bis auf die Mauerkante. An den Fuß kommen zwei Antriebsschienen hintereinander: die erste flach mit einem Block dahinter, die zweite steigt schon an.",
       "layers": [
-        4,
-        5,
+        6
+      ]
+    },
+    {
+      "text": "Bring den ersten Dorfbewohner an den Fuß der Treppe, zum Beispiel mit dem Boot. Stell eine Lore auf die flache Schiene und schieb ihn dagegen, dann steigt er ein. Stell eine Redstone-Fackel neben die Schiene: Die Lore fährt los und fällt oben in den Turm. Nimm die Fackel wieder weg, bevor du die zweite Lore aufstellst, sonst fährt sie leer los. Bleibt die erste an der Kante hängen, schiebt die zweite sie hinein. Zerschlag drinnen beide Loren, ohne die Dorfbewohner zu treffen, und räum Schienen und Treppe weg.",
+      "layers": [
         6
       ]
     },
     {
       "text": "Wirf am Vormittag 40 Brote oder 160 Karotten über die Wand zu den beiden. Im Test waren nach fünf bis acht Minuten alle acht Kinder da. Sie laufen oben herum und fallen nach und nach ins Zimmer, spätestens zur Nacht schlafen alle unten.",
       "layers": [
-        4
+        6
       ]
     },
     {
       "text": "Nach 20 Minuten ist jedes Kind erwachsen. Hol sie mit Boot oder Lore durch die Tore ab. Brich danach alle zehn Betten ab und stell sie wieder hin, erst dann sind sie frei. Mit dem nächsten Futter beginnt der nächste Durchgang.",
       "layers": [
-        2
+        6
       ]
     }
   ],

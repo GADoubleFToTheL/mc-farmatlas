@@ -48,8 +48,9 @@
   "principle": "In einer Kammer unter der Erde leben gut 20 Dorfbewohner mit Betten und Bognertischen. Das Spiel hält die Kammer für ein Dorf und lässt zu ihrem Schutz Eisengolems erscheinen. Die landen im Becken darüber, das 8 × 15 Blöcke groß ist und fast den ganzen Bereich abdeckt, in dem Golems auftauchen können. Das Wasser schiebt sie über eine Stufe in die vordere Ecke. Dort steckt ihr Kopf in der Lava, die drei Schilder an ihrem Platz halten. Eisen und Mohnblumen bleiben unten im Wasser, laufen in den Trichter und landen in der Doppeltruhe.",
   "steps": [
     {
-      "text": "Hebe das Becken aus. Der hintere Teil ist 8 Blöcke breit, 7 lang und 2 tief, der vordere 8 breit, 8 lang und 3 tief. Der Rand liegt auf Höhe des Bodens. Erde steht im Plan für jeden festen Block: Was schon da ist, lässt du stehen, nur Löcher stopfst du.",
+      "text": "Hebe das Becken aus. Der hintere Teil ist 8 Blöcke breit, 7 lang und 2 tief, der vordere 8 breit, 8 lang und 3 tief. Der Rand liegt auf Höhe des Bodens. Erde steht im Plan für jeden festen Block: Was schon da ist, lässt du stehen, nur Löcher stopfst du. Wasser, Schilder und Lava kommen erst ganz zum Schluss hinein.",
       "layers": [
+        1,
         5,
         6,
         7
@@ -72,14 +73,14 @@
       ]
     },
     {
-      "text": "Setze 24 Bognertische in die Wände, eine Reihe über dem Boden der Kammer. Lege dann den ganzen Boden mit 28 Betten aus. Wie herum sie liegen, zeigt der Plan. Lass keine Nische in der Wand frei, auch nicht für eine Fackel.",
+      "text": "Setze 24 Bognertische in die Wände, eine Reihe über dem Boden der Kammer. Lege dann den ganzen Boden mit 28 Betten aus. Wie herum sie liegen, spielt keine Rolle. Lass keine Nische in der Wand frei, auch nicht für eine Fackel.",
       "layers": [
         1,
         2
       ]
     },
     {
-      "text": "Grabe neben der Lavaecke den Gang zur Truhe: einen Schacht mit vier Leitern und daneben zwei Blöcke Platz zum Stehen. Setze die Doppeltruhe und darüber zwei Glasblöcke, damit sie aufgeht. Klicke dann geduckt mit dem Trichter auf die Truhe, damit er in sie hineinzeigt. Eine Fackel am Ende hält den Gang hell.",
+      "text": "Grabe neben der Lavaecke den Gang zur Truhe: einen Schacht mit vier Leitern und daneben zwei Blöcke Platz zum Stehen. Setze die Doppeltruhe und darüber zwei Glasblöcke, damit sie aufgeht. Eine Fackel am Ende hält den Gang hell. Steig dann ins Becken und nimm in der Lavaecke den Bodenblock heraus. An der Seite zum Gang siehst du jetzt die Rückseite der Truhe. Klick schleichend mit dem Trichter darauf, dann sitzt er im Boden und zeigt in sie hinein.",
       "layers": [
         3,
         4,
@@ -96,41 +97,39 @@
       ]
     },
     {
-      "text": "Verschließe die Decke der Kammer von oben mit vier Reihen Erde und lass über der Mitte ein Loch von 2 × 2 Blöcken. Nimm hinten zwei Blöcke aus der Mauer und fahr zwei Dorfbewohner nacheinander mit dem Boot ins Becken. Steig aus, schieb das Boot über das Loch, dann fällt es mitsamt dem Dorfbewohner in die Kammer. Zerschlag es dort. Sind beide unten, wirf 64 Brote hinterher. Mach das Loch bis auf einen Block zu, leg auch auf den einen Deckel und schließ die Mauer.",
+      "text": "Verschließe die Decke der Kammer von oben mit vier Reihen Erde. Lass in der Mitte der vordersten Reihen ein Loch von 2 × 2 Blöcken, dort grenzt es an die Wand der Kammer. Nimm hinten zwei Blöcke aus der Mauer und fahr zwei Dorfbewohner nacheinander mit dem Boot ins Becken. Steig aus, schieb das Boot über das Loch, dann fällt es mitsamt dem Dorfbewohner in die Kammer. Spring hinterher und zerschlag es. Hinaus kommst du über drei Leitern, die du unter dem Loch übereinander an die Wand hängst. Die unterste erreichst du von den Betten aus nur mit einem Sprung. Nimm danach von oben die unterste wieder weg, sonst kann dir der Dorfbewohner folgen. Beim zweiten machst du es genauso. Sind beide unten, wirf 64 Brote hinterher. Nimm die restlichen Leitern ab, füll das Loch mit vier Erdblöcken und schließ die Mauer.",
       "layers": [
-        4
+        9
       ]
     },
     {
-      "text": "Nimm am nächsten Morgen den Deckel ab, wirf noch 32 Brote hinein und leg ihn wieder auf. Im Test waren aus den beiden nach zehn Minuten 14 bis 17 Dorfbewohner geworden und nach einer halben Stunde 23 oder 24. Sind es bei dir weniger als 20, gib ein paar Brote nach. Wer nicht warten will, bringt gleich 20 Erwachsene hinein.",
+      "text": "Nimm am nächsten Morgen einen dieser vier Erdblöcke heraus, wirf noch 32 Brote hinein und setz ihn wieder ein. Im Test waren aus den beiden nach zehn Minuten 14 bis 17 Dorfbewohner geworden und nach einer halben Stunde 23 oder 24. Sind es bei dir weniger als 20, gib ein paar Brote nach. Wer nicht warten will, bringt gleich 20 Erwachsene hinein.",
       "layers": [
-        1
+        9
       ]
     },
     {
-      "text": "Warte, bis alle Kinder groß sind, das dauert vom ersten Brot an etwa eine Stunde. In dieser Zeit können schon Golems im trockenen Becken stehen, die tun dir nichts. Schließ dann das Loch in der Decke.",
+      "text": "Warte, bis alle Kinder groß sind, das dauert vom ersten Brot an etwa eine Stunde. In dieser Zeit können schon Golems im trockenen Becken stehen, die tun dir nichts. Prüf dann, dass die Decke überall zu ist.",
       "layers": [
-        4
+        9
       ]
     },
     {
       "text": "Steig ins trockene Becken. Über die Mauer hilft ein Block als Tritt, wieder heraus ein paar Leitern. Hänge die drei Schilder auf, zuerst das untere über dem Trichter. Sie müssen an der Wand hängen, nicht stehen.",
       "layers": [
-        6,
-        7
+        9
       ]
     },
     {
       "text": "Gieße das Wasser ein: im hinteren Becken in die hinterste Reihe, im vorderen an die Seite gegenüber der Truhe, dort ab der zweiten Reihe. Es genügt, jeden zweiten Block zu füllen und dazu den letzten der Reihe. Die Lücken werden von selbst zu Quellen.",
       "layers": [
-        5,
-        6
+        9
       ]
     },
     {
       "text": "Gieße zum Schluss die Lava in das Feld zwischen den oberen Schildern. Ziele dabei auf den Bruchstein und nicht auf ein Schild, sonst öffnet sich das Textfeld.",
       "layers": [
-        7
+        9
       ]
     }
   ],

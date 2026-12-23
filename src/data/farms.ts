@@ -28,8 +28,12 @@ export function buildCatalog(repoFarms: readonly Farm[], local: ReadonlyMap<stri
   }
   const summaries: FarmSummary[] = repoFarms.map((farm) => {
     const record = attached.get(farm.id);
-    // Hat die Katalog-Farm inzwischen einen eigenen Bauplan, gilt dieser.
-    if (!record || farm.blueprint) return summarize(farm);
+    if (!record) return summarize(farm);
+    if (farm.blueprint) {
+      // Die Katalog-Farm hat inzwischen einen eigenen Bauplan: Der Import steht als eigene Farm daneben.
+      own.push({ ...record, farm: { ...record.farm, id: record.id, name: `${farm.name} (dein Import)` } });
+      return summarize(farm);
+    }
     return summarize(attachBlueprint(farm, record), { kind: 'angehaengt', recordId: record.id, info: record.info });
   });
   const repoIds = new Set(repoFarms.map((f) => f.id));

@@ -51,13 +51,14 @@
   "principle": "Der Spawner setzt alle 10 bis 40 Sekunden bis zu vier Monster in den dunklen Raum, solange du nah genug bist. Wasser aus zwei Ecken schiebt sie zu einem Loch am anderen Ende. Dort fallen sie fast 16 Blöcke tief und verlieren 12 ihrer 20 Lebenspunkte, der Sturz allein tötet sie nicht. Unten stehen sie in einer engen Zelle mit einem niedrigen Schlitz: Du triffst ihre Beine, sie kommen nicht heraus. Eine umgedrehte Treppe über dem Schlitz lässt dich bis in die hinteren Ecken sehen. Mit einem passenden Schwert reicht ein Hieb. Zwei Trichter unter der Zelle bringen die Beute in die Doppeltruhe unter dir, die Erfahrung fliegt durch den Schlitz zu dir.",
   "steps": [
     {
-      "text": "Mach zuerst den Spawner aus: Steck Fackeln an alle Seiten und oben auf den Spawner und leuchte den ganzen Raum aus. Im Hellen entsteht nichts. Bau den Spawner auf keinen Fall ab, du bekommst ihn nicht zurück.",
+      "text": "Mach zuerst den Spawner aus: Steck Fackeln an alle Seiten und oben auf den Spawner und leuchte den ganzen Raum aus. Im Hellen entsteht nichts. Bau den Spawner auf keinen Fall ab, du bekommst ihn nicht zurück. Gebaut wird hier von oben nach unten: erst das Verlies, dann der Raum darunter.",
       "layers": [
+        1,
         19
       ]
     },
     {
-      "text": "Bring den Raum auf das Maß im Plan: innen 6 mal 7 Blöcke, mit dem Spawner als festem Punkt. Die Höhe eines Verlieses passt schon. Ist es innen nur 5 breit, grab die Wände zurück. Ist es 7 breit, mauer die Wand auf der Seite des Lochs einen Block weiter innen neu. Schließ alle Zugänge bis auf deinen eigenen. Vorhandener Stein darf überall stehen bleiben, wo der Plan Bruchstein zeigt.",
+      "text": "Bring den Raum auf das Maß im Plan: innen 6 mal 7 Blöcke. Zähl dafür vom Spawner aus: Auf der Seite, auf der im Plan das Loch im Boden liegt, bleiben zwei Blöcke frei, auf den drei anderen Seiten drei. Wo zu wenig Platz ist, grab die Wand zurück. Wo zu viel ist, mauer sie einen Block weiter innen neu. Die Höhe eines Verlieses passt schon. Räum die Truhen aus und bau sie ab. Schließ alle Zugänge bis auf deinen eigenen. Vorhandener Stein darf überall stehen bleiben, wo der Plan Bruchstein zeigt.",
       "layers": [
         18,
         19,
@@ -75,7 +76,7 @@
       ]
     },
     {
-      "text": "Zähl jetzt genau. Die Truhenhälfte direkt vor der Zelle ist der Startblock und liegt senkrecht unter dem Spawner, 18 Blöcke tiefer. Grab dir von der Seite einen Gang mit Treppe dorthin und höhl den kleinen Raum aus. Der offene Durchgang im Plan ist dein Eingang. Stell eine Fackel in die Ecke.",
+      "text": "Zähl jetzt genau. Die Truhenhälfte direkt vor der Zelle ist der Startblock und liegt senkrecht unter dem Spawner, 18 Blöcke tiefer. Grab dir von der Seite einen Gang mit Treppe dorthin. Höhl den kleinen Raum aus und dahinter die Zelle: zwei Blöcke lang, einen breit, zwei hoch. Der offene Durchgang im Plan ist dein Eingang. Stell eine Fackel in die Ecke.",
       "layers": [
         1,
         2,
@@ -84,21 +85,9 @@
       ]
     },
     {
-      "text": "Setz die Doppeltruhe in den Boden, die zweite Hälfte liegt laut Plan daneben. Über beiden Hälften bleibt Luft, sonst geht der Deckel nicht auf. Hinter die Truhe kommen zwei Trichter: Der erste zeigt in die Truhe, der zweite in den ersten. Beim Setzen schleichen, sonst öffnet sich nur die Truhe.",
+      "text": "Grab jetzt den Schacht, solange die Zelle noch offen ist. Stell dich in ihr hinteres Feld und grab senkrecht nach oben, einen Block breit, bis du im Loch des Beckens ankommst. Reicht dein Arm nicht mehr, spring und setz einen Block unter dich. Stößt du auf eine Höhle, mauer die Wand dort zu. Danach baust du deine Säule von oben nach unten wieder ab und stehst wieder in der Zelle. Im Schacht darf kein Wasser und kein Vorsprung sein.",
       "layers": [
-        1
-      ]
-    },
-    {
-      "text": "Leg auf beide Trichter eine Eisenfalltür, geschlossen und flach auf dem Boden. Über die vordere kommt eine umgedrehte Bruchsteintreppe: Schau von der Truhe aus zur Zelle und setz sie an die Decke, die hohe Seite zeigt dann zur Zelle. Der Schlitz ist dort so niedrig, dass auch kleine Zombies nicht durchpassen.",
-      "layers": [
-        2,
-        3
-      ]
-    },
-    {
-      "text": "Grab über der hinteren Falltür den Schacht nach oben, einen Block breit, bis er im Loch des Beckens endet. Stößt du auf eine Höhle, mauer die Wand dort zu. Im Schacht darf kein Wasser und kein Vorsprung sein.",
-      "layers": [
+        1,
         4,
         5,
         6,
@@ -116,28 +105,35 @@
       ]
     },
     {
-      "text": "Geh wieder nach oben und kipp in die beiden Ecken je einen Eimer Wasser. Es läuft von selbst bis an den Rand des Lochs und bleibt dort stehen.",
+      "text": "Setz die Doppeltruhe in den Boden, die zweite Hälfte liegt laut Plan daneben. Über beiden Hälften bleibt Luft, sonst geht der Deckel nicht auf. Hinter die Truhe kommen zwei Trichter in den Boden der Zelle. Grab erst das vordere Feld einen Block tief aus, stell dich auf das hintere und klick schleichend an die Rückseite der Truhe. Stell dich dann auf diesen Trichter, grab das hintere Feld aus, geh schleichend bis an die Kante und klick an die Rückseite des Trichters. So zeigt der erste in die Truhe und der zweite in den ersten.",
       "layers": [
-        18
+        1
+      ]
+    },
+    {
+      "text": "Leg schleichend auf beide Trichter eine Eisenfalltür, die hintere zuerst, geschlossen und flach auf dem Boden. Über die vordere kommt eine umgedrehte Bruchsteintreppe: Schau von der Truhe aus zur Zelle und setz sie an die Decke, die hohe Seite zeigt dann zur Zelle. Der Schlitz ist dort so niedrig, dass auch kleine Zombies nicht durchpassen.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Geh wieder nach oben und kipp in die beiden Ecken gegenüber der Seite mit dem Loch je einen Eimer Wasser. Es läuft von selbst bis an den Rand des Lochs und bleibt dort stehen. Halt ab jetzt Abstand zum Loch: Die Strömung zieht auch dich dorthin, und der Sturz kostet sechs Herzen.",
+      "layers": [
+        18,
+        23
       ]
     },
     {
       "text": "Nimm die Fackeln im Raum ab, die am Spawner zuletzt. Geh zügig hinaus und mauer deinen Eingang zu. Der Raum muss oben und an den Seiten ganz dicht und dunkel sein.",
       "layers": [
-        18,
-        19,
-        20,
-        21,
-        22,
         23
       ]
     },
     {
       "text": "Stell dich unten auf die vordere Truhe, dicht an die Treppe, und ziel schräg nach unten durch den Schlitz auf die Beine. Nach kurzer Zeit kommen die ersten Monster an.",
       "layers": [
-        1,
-        2,
-        3
+        23
       ]
     }
   ],
@@ -447,7 +443,7 @@
     {
       "item": "Schwert",
       "count": 1,
-      "note": "am besten mit Schärfe, siehe Stolperfallen"
+      "note": "am besten mit Schärfe, siehe Häufige Fehler"
     },
     {
       "item": "minecraft:torch",
@@ -485,6 +481,6 @@
         "perHour": 1900
       }
     ],
-    "conditions": "Je eine Spielstunde pro Version, einmal mit Zombie-Spawner und einmal mit Skelett-Spawner. Die 1.900 Erfahrungspunkte sind das Mittel aus allen vier Läufen. Im Einzelnen: Zombies 351 Tötungen, 1.977 Erfahrungspunkte und 349 verrottetes Fleisch pro Stunde. Skelette 344 Tötungen, 1.817 Erfahrungspunkte, 234 Knochen und 236 Pfeile pro Stunde. Bei den Skeletten war die Doppeltruhe am Ende voll, darum fehlt dort ein Teil der Beute. Der Testspieler stand die ganze Zeit auf der vorderen Truhe und schlug mit einem Diamantschwert mit Schärfe I zweimal pro Sekunde gezielt auf alles, was er durch den Schlitz sehen konnte. Er nahm keinen Schaden. Leere Welt, Schwierigkeit normal, Simulationsdistanz 4 Chunks. Deine Zahlen hängen davon ab, wie fleißig du zuschlägst."
+    "conditions": "Je eine Spielstunde pro Version, einmal mit Zombie-Spawner und einmal mit Skelett-Spawner. Die 1.900 Erfahrungspunkte sind das Mittel aus allen vier Läufen. Im Einzelnen: Zombies 351 Tötungen, 1.977 Erfahrungspunkte und 349 verrottetes Fleisch pro Stunde. Skelette 344 Tötungen, 1.817 Erfahrungspunkte, 234 Knochen und 236 Pfeile pro Stunde. Bei den Skeletten war die Doppeltruhe am Ende voll, darum fehlt dort ein Teil der Beute. Der Testspieler stand die ganze Zeit auf der vorderen Truhe und schlug mit einem Diamantschwert mit Schärfe I zweimal pro Sekunde gezielt auf alles, was er durch den Schlitz sehen konnte. Er nahm keinen Schaden. Sechs weitere Läufe am Skelett-Spawner, gedreht und gespiegelt, brachten 350 bis 362 Tötungen pro Stunde. Leere Welt, Schwierigkeit normal, Simulationsdistanz 4 Chunks. Deine Zahlen hängen davon ab, wie fleißig du zuschlägst."
   }
 }

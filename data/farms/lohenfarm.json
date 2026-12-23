@@ -47,41 +47,42 @@
     {
       "text": "Sichere zuerst den Spawner. Stelle rundherum mindestens zehn Kürbislaternen oder Leuchtsteine auf, bei so viel Licht entstehen keine Lohen. Der Spawner selbst ist schon da und bleibt stehen, er sitzt in Ebene 10 genau in der Mitte. Brich die Festung um ihn herum und darunter weg, bis der Bauplan Platz hat.",
       "layers": [
+        1,
         10
       ]
     },
     {
-      "text": "Zähle vom Spawner neun Blöcke gerade nach unten. Dort kommt der hintere Trichter hin, das ist der Startblock. Setze die Truhe und dahinter die beiden Trichter: Der hintere zeigt in den vorderen, der vordere in die Truhe. Lege rundherum den Boden aus unteren Stufen, darauf entstehen keine Monster.",
+      "text": "Zähle vom Spawner neun Blöcke gerade nach unten. Dort kommt der hintere Trichter hin, das ist der Startblock. Stell zwei Blöcke weiter südlich die Truhe auf, ihre Vorderseite zeigt vom Startblock weg. Klick schleichend auf die Rückseite der Truhe und setz den vorderen Trichter, klick schleichend auf ihn und setz den hinteren. So läuft der hintere in den vorderen und der vordere in die Truhe. Lege rundherum den Boden aus unteren Stufen, darauf entstehen keine Monster.",
       "layers": [
         1
       ]
     },
     {
-      "text": "Baue die Wände deines Raums und dahinter den Glasschacht. Lass den Schlitz von einem Block zwischen Schacht und Raum frei. Lege auf beide Trichter eine Eisenfalltür, geschlossen und in der unteren Hälfte. Auf der Seite gegenüber vom Schacht bleibt ein Eingang offen, ein Block breit und zwei Blöcke hoch.",
+      "text": "Baue die Wände deines Raums und dahinter den Glasschacht. Lass den Schlitz von einem Block zwischen Schacht und Raum frei. Lege schleichend auf beide Trichter eine Eisenfalltür, geschlossen und in der unteren Hälfte. Auf der Seite gegenüber vom Schacht bleibt ein Eingang offen, ein Block breit und zwei Blöcke hoch.",
       "layers": [
         2
       ]
     },
     {
-      "text": "Zieh die Wände einen Block höher. Hänge den Hebel innen an die linke Wand und leg ihn sofort um, dann steht der Takt still, bis alles fertig ist. Hinter denselben Wandblock (laut Plan auf der Nordseite) kommt die Redstone-Fackel, davor auf die Mauer ein Redstone-Staub.",
+      "text": "Zieh die Wände einen Block höher. Hänge den Hebel innen an die linke Wand, vom Eingang aus gesehen, und leg ihn sofort um. Dann steht der Takt still, bis alles fertig ist. An die Nordseite desselben Wandblocks kommt die Redstone-Fackel. Außen neben ihr schließt ein fester Block das Loch in der Wand. Auf die Mauer südlich vom Hebelblock kommt ein Redstone-Staub.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Setze die Decke deines Raums und führe den Schacht weiter. Der Repeater sitzt über dem Hebelblock, zeigt nach Süden und wird einmal angeklickt (zwei Ticks). Setze die oberen Stufen, sie tragen gleich den Redstone-Staub.",
+      "text": "Setze die Decke deines Raums und führe den Schacht weiter. Über die Redstone-Fackel und über den Redstone-Staub kommt je ein fester Block, ohne die beiden läuft der Takt nicht. Für den zweiten klickst du einfach auf den Staub. Dazwischen sitzt der Repeater auf dem Hebelblock. Schau beim Setzen nach Süden, dann zeigt er richtig, und klick ihn einmal an (zwei Ticks). Setze die oberen Stufen, sie tragen gleich den Redstone-Staub.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Baue den kleinsten Kolbenring um das Feld von 3 × 3 Blöcken. Alle Kolben zeigen nach innen. Setz sie von innen, dann zeigen sie von selbst zu dir. Lege außen herum den Redstone-Staub.",
+      "text": "Baue den kleinsten Kolbenring um das Feld von 3 × 3 Blöcken. Alle Kolben zeigen nach innen. Setz sie von innen, dann zeigen sie von selbst zu dir. Weiter außen kommen vier Reihen oberer Stufen, sie tragen den nächsten Staubring und hängen frei in der Luft. Stell für jede Reihe einen Hilfsblock dorthin, wo gleich der Staub liegt. Geh schleichend bis an die Außenkante und klick außen auf die obere Hälfte seiner Seite. An die erste Stufe setzt du die übrigen. Nimm den Hilfsblock weg und lege außen um die Kolben den Redstone-Staub.",
       "layers": [
         5
       ]
     },
     {
-      "text": "Darüber kommt der mittlere Ring um 5 × 5 Blöcke, wieder mit Staub außen herum. Der Staub klettert über die oberen Stufen von Ebene zu Ebene. Setz daneben keine zusätzlichen Blöcke, sonst reißt die Leitung ab.",
+      "text": "Darüber kommt der mittlere Ring um 5 × 5 Blöcke, wieder mit freien Stufenreihen und Staub außen herum. Der Staub klettert über die oberen Stufen von Ebene zu Ebene. Lass keinen Hilfsblock stehen, sonst reißt die Leitung ab.",
       "layers": [
         6
       ]
@@ -111,8 +112,7 @@
     {
       "text": "Geh in den Raum unten, schließe den Eingang hinter dir und leg den Hebel zurück. Die Kolben fangen an zu arbeiten. Stell dich dicht vor den Schlitz und schlag mit dem Schwert auf die Beine der Lohen.",
       "layers": [
-        2,
-        3
+        13
       ]
     }
   ],
@@ -344,6 +344,16 @@
       "item": "Trank der Feuerresistenz",
       "count": 2,
       "note": "für das Öffnen und Schließen des Spawner-Raums"
+    },
+    {
+      "item": "Hilfsblock",
+      "count": 1,
+      "note": "hält die frei hängenden Stufenreihen beim Setzen, kommt wieder weg"
+    },
+    {
+      "item": "Tür",
+      "count": 1,
+      "note": "für den Eingang unten; zwei feste Blöcke gehen auch"
     }
   ],
   "sources": [

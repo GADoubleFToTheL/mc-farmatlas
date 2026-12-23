@@ -52,7 +52,7 @@
   "principle": "Zombifizierte Piglins entstehen im Nether-Ödland auf jedem festen Boden. Über dem Lavasee gibt es fast keinen, deshalb landen sie auf deiner Plattform. Die Seelenfackeln am Rand vertreiben die normalen Piglins, die sonst den Platz blockieren. Offene Falltüren halten alle für festen Boden: Sie treten darauf, fallen in die Grube und von dort 21 Blöcke tief durch den Schacht. Danach haben sie fast keine Lebenspunkte mehr, und ein Hieb genügt. Unter dem niedrigen Dach passen weder Ghasts noch große Magmawürfel auf die Plattform. Du stehst unten in einer zugemauerten Kabine und schlägst durch einen flachen Spalt zu. Das Gold rutscht durch Stufen in vier Trichter und weiter in die Doppeltruhe.",
   "steps": [
     {
-      "text": "Such im Nether-Ödland einen großen Lavasee mit viel Luft darüber. Setz einen Goldhelm auf, dann lassen dich normale Piglins in Ruhe, und nimm Tränke der Feuerresistenz mit. Bau den Weg zum Bauplatz aus unteren Stufen, auf ihnen entsteht nichts. Dreh den Plan in der App so, dass die Rückwand der Kabine zu deinem Weg zeigt.",
+      "text": "Such im Nether-Ödland einen großen Lavasee mit viel Luft darüber. Setz einen Goldhelm auf, dann lassen dich normale Piglins in Ruhe, und nimm Tränke der Feuerresistenz mit. Bau den Weg zum Bauplatz aus unteren Stufen, auf ihnen entsteht nichts. Dreh den Plan in der App so, dass die Vorderseite der Truhe zu deinem Weg zeigt.",
       "layers": [
         1
       ]
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "text": "Zieh die Wände hoch. Über Truhe und Stehplatz kommt das Dach. Zwischen Truhe und Dach bleibt ein Spalt von einem Block offen, durch ihn schlägst du später zu. In der Rückwand lässt du vorerst zwei Blöcke übereinander weg, das ist dein Eingang.",
+      "text": "Zieh die Wände hoch. Über Truhe und Stehplatz kommt das Dach aus vier Blöcken. Es berührt keine Wand. Setz darum neben der Truhe einen Hilfsblock oben auf die Seitenwand, klick an seine Innenseite und bau das Dach von dort aus. Nimm den Hilfsblock danach weg. Zwischen Truhe und Dach bleibt ein Spalt von einem Block offen, durch ihn schlägst du später zu. In der Wand gegenüber der Truhe, direkt hinter deinem Stehplatz, lässt du vorerst zwei Blöcke übereinander weg. Das ist dein Eingang.",
       "layers": [
         2,
         3,
@@ -119,23 +119,23 @@
       ]
     },
     {
-      "text": "Spring in die Grube. An alle vier Seiten der großen Öffnung kommen Falltüren, 20 Stück: Ziel von innen auf die obere Hälfte der Kante und klapp jede danach auf. An das Schachtloch kommen vier, zwei an die Nordseite und zwei an die Südseite. Für die letzte brich dein Gerüst in der Grube weg.",
+      "text": "Klettere an deinem Gerüst in die Grube. Spring nicht: Das Schachtloch in der Mitte ist noch offen, und der Boden darum ist nur zwei Blöcke breit. An alle vier Seiten der großen Öffnung kommen Falltüren, 20 Stück: Ziel von innen auf die obere Hälfte der Kante und klapp jede danach auf. Den Platz, an dem dein Gerüst steht, lässt du noch frei. An das Schachtloch kommen vier, zwei an die Nordseite und zwei an die Südseite. Brich dann das Gerüst in der Grube weg und setz oben die letzte Falltür.",
       "layers": [
         24,
-        27
+        27,
+        30
       ]
     },
     {
       "text": "Klettere im Gerüst drei Blöcke hinunter und brich es über dir weg. Schau durch das Loch nach oben, ziel auf eine der Innenseiten und setz dort den fehlenden Block in den Grubenboden. Klettere ganz hinunter und brich den untersten Gerüstblock ab, dann fällt der Rest von selbst.",
       "layers": [
-        24
+        30
       ]
     },
     {
       "text": "Geh in die Kabine und mauer den Eingang hinter dir mit zwei Blöcken zu. Schau durch den Spalt schräg auf die Beine der Piglins und schlag mit einem Schwert zu.",
       "layers": [
-        2,
-        3
+        30
       ]
     },
     {
@@ -183,6 +183,11 @@
       "item": "Schwert",
       "count": 1,
       "note": "Eisen reicht. Mit Plünderung III gibt es fast doppelt so viele Goldklumpen."
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 3,
+      "note": "für das Dach der Kabine und für die erste Stufe des großen Dachs, kommen wieder weg"
     }
   ],
   "sources": [
@@ -235,7 +240,7 @@
         "perHour": 139
       }
     ],
-    "conditions": "Vier Stunden am Stück an vier Lavaseen in natürlichem Gelände, zwei auf 26.62 und zwei auf 26.71, Simulationsdistanz 4. Der Testspieler stand eingemauert in der Kabine und schlug zweimal pro Sekunde mit einem Eisenschwert ohne Verzauberung zu. Im Mittel waren es 275 Piglins pro Stunde. Die beiden Plätze auf Y 72 und 75 brachten 172 und 151 Goldklumpen, die beiden auf Y 45 nur 97 und 133. Mit Plünderung III stieg der Ertrag in einer Stunde von 163 auf 297 Klumpen. Dem Testspieler ist nichts passiert. Er hat auf beiden Versionen auch alle Falltüren, einen Teil der Fackeln und Dachstufen, den letzten Block im Grubenboden und den Eingang selbst gesetzt, und alles saß richtig."
+    "conditions": "Vier Stunden am Stück an vier Lavaseen in natürlichem Gelände, zwei auf 26.62 und zwei auf 26.71, Simulationsdistanz 4. Der Testspieler stand eingemauert in der Kabine und schlug zweimal pro Sekunde mit einem Eisenschwert ohne Verzauberung zu. Im Mittel waren es 275 Piglins pro Stunde. Die beiden Plätze auf Y 72 und 75 brachten 172 und 151 Goldklumpen, die beiden auf Y 45 nur 97 und 133. Mit Plünderung III stieg der Ertrag in einer Stunde von 163 auf 297 Klumpen. Dem Testspieler ist dabei nichts passiert. In acht weiteren Läufen von je einer Stunde, gedreht und gespiegelt, waren es 220 bis 330 Piglins, 113 bis 166 Klumpen und 1.143 bis 1.724 Erfahrungspunkte. Einmal verlor er dort dreieinhalb Herzen. Er hat auf beiden Versionen auch alle Falltüren, einen Teil der Fackeln und Dachstufen, den letzten Block im Grubenboden und den Eingang selbst gesetzt, und alles saß richtig."
   },
   "rate": null,
   "status": "ungeprueft",

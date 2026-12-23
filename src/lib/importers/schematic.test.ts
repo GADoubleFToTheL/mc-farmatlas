@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { decompress, gzip } from '../nbt';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { formatBlockState } from '../blockstate';
@@ -108,5 +109,11 @@ describe('importSchematic – Fehlerfälle', () => {
     const zip = await fails(new Uint8Array([0x50, 0x4b, 3, 4, 0, 0]), 'welt.mcworld');
     expect(zip).toBeInstanceOf(SchematicError);
     expect((zip as Error).message).toContain('ZIP');
+  });
+
+  it('bricht das Entpacken ab, bevor eine präparierte Datei den Speicher füllt', async () => {
+    const packed = await gzip(new Uint8Array(1000));
+    await expect(decompress(packed, 'gzip', 999)).rejects.toThrow(RangeError);
+    expect(await decompress(packed, 'gzip', 1000)).toHaveLength(1000);
   });
 });

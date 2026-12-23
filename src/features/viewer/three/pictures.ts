@@ -57,8 +57,9 @@ function frame(camera: OrthographicCamera, direction: Vector3, min: Vector3, max
   camera.updateProjectionMatrix();
 }
 
-async function drawFarm(farm: Farm, index: PackIndex | null, width: number): Promise<Blob | null> {
-  if (!farm.blueprint) return null;
+/** `complete` ist false, wenn Texturen fehlten: Das Bild taugt für jetzt, gehört aber nicht in den Speicher. */
+async function drawFarm(farm: Farm, index: PackIndex | null, width: number): Promise<{ blob: Blob | null; complete: boolean }> {
+  if (!farm.blueprint) return { blob: null, complete: true };
   const structure = withoutRoof(structureFromBlueprint(farm.blueprint));
   const { structure: plate, margin, y: plateY } = groundPlate(structure, farm.requirements.dimension[0]!);
   const resolver = new ModelResolver(structure, buildVisuals(structure), index);
@@ -79,7 +80,8 @@ async function drawFarm(farm: Farm, index: PackIndex | null, width: number): Pro
     frame(camera, new Vector3(corner[0] * 0.62, 0.6, corner[1] * 0.78), new Vector3(-margin, Math.min(0, plateY), -margin), new Vector3(x + margin, y, z + margin), width / height, 1.1);
     const renderer = rendererFor(width, height);
     renderer.render(scene, camera);
-    return await new Promise((resolve) => renderer.domElement.toBlob(resolve, 'image/webp', 0.9));
+    const blob = await new Promise<Blob | null>((resolve) => renderer.domElement.toBlob(resolve, 'image/webp', 0.9));
+    return { blob, complete: !blocks.materials.incomplete && !ground.materials.incomplete };
   } finally {
     await Promise.all([blocks.dispose(scene), ground.dispose(base)]);
   }
@@ -98,15 +100,18 @@ export function farmPicture(farm: Farm, index: PackIndex | null, size: PictureSi
   const width = PICTURE_WIDTH[size];
   const prefix = `${import.meta.env.BASE_URL}__bilder/${farm.id}/${width}/`;
   // Die Zahl steigt, wenn dieselbe Farm anders gezeichnet wird – sonst bliebe das alte Bild im Speicher des Geräts.
-  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-3-${hash(JSON.stringify(farm.blueprint))}`;
+  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-4-${hash(JSON.stringify(farm.blueprint))}`;
   let picture = farmPictures.get(key);
   if (!picture) {
     picture = (async () => {
       const cache = 'caches' in globalThis ? await caches.open(PICTURE_CACHE).catch(() => null) : null;
       let blob: Blob | null = (await (await cache?.match(key))?.blob()) ?? null;
       if (!blob) {
-        blob = await inTurn(() => drawFarm(farm, index, width));
-        if (blob && cache) {
+        const drawn = await inTurn(() => drawFarm(farm, index, width));
+        blob = drawn.blob;
+        if (!drawn.complete) {
+          farmPictures.delete(key);
+        } else if (blob && cache) {
           // Ältere Bilder derselben Farm (anderer Bauplan, andere Darstellung) braucht niemand mehr.
           for (const old of await cache.keys()) if (new URL(old.url).pathname.startsWith(prefix)) await cache.delete(old);
           await cache.put(key, new Response(blob)).catch(() => undefined);
@@ -139,13 +144,16 @@ export function itemPicture(id: string, index: PackIndex): Promise<string | null
         frame(camera, new Vector3(1, 0.82, 1), new Vector3(0, 0, 0), new Vector3(1, 1, 1), 1, 1.02);
         const renderer = rendererFor(96, 96);
         renderer.render(scene, camera);
-        const url = renderer.domElement.toDataURL();
+        const url = materials.incomplete ? null : renderer.domElement.toDataURL();
         built.geometry.dispose();
         await materials.dispose();
         return url;
       });
     })().catch(() => null);
     itemPictures.set(id, picture);
+    void picture.then((url) => {
+      if (!url) itemPictures.delete(id);
+    });
   }
   return picture;
 }

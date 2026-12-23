@@ -5,6 +5,7 @@ import {
   importBackup,
   updateSettings,
   useAllFarmStates,
+  useLocalFarms,
   usePersistent,
   useSettings,
 } from '../../db/store';
@@ -23,6 +24,8 @@ import { Icon } from '../../ui/Icon';
 function VersionField({ edition }: { edition: Edition }) {
   const settings = useSettings();
   const [value, setValue] = useState(settings.versions[edition]);
+  // Ein eingespieltes Backup ändert die Version von außen.
+  useEffect(() => setValue(settings.versions[edition]), [settings.versions, edition]);
   const valid = isValidVersion(value);
   return (
     <label className="block">
@@ -33,10 +36,10 @@ function VersionField({ edition }: { edition: Edition }) {
         autoComplete="off"
         aria-invalid={!valid}
         onChange={(e) => {
-          setValue(e.target.value);
-          if (isValidVersion(e.target.value)) {
-            updateSettings({ versions: { ...settings.versions, [edition]: e.target.value.trim() } });
-          }
+          // Deutsche Zifferntastaturen haben auf dem Handy oft nur ein Komma.
+          const next = e.target.value.replaceAll(',', '.');
+          setValue(next);
+          if (isValidVersion(next)) updateSettings({ versions: { ...settings.versions, [edition]: next.trim() } });
         }}
         className="mt-1 h-11 w-full rounded-lg bg-surface px-3 aria-invalid:outline-2 aria-invalid:outline-danger"
       />
@@ -67,7 +70,8 @@ function TextureCard() {
         (done, total) => setProgress({ done, total }),
       );
       if (!result.ok) {
-        setMessage({ tone: 'error', text: 'Das Texturpaket war nicht erreichbar. Bitte prüfe deine Internetverbindung und versuche es noch einmal.' });
+        const what = result.total ? `Erst ${result.found} von ${result.total} Texturen sind geladen.` : 'Das Texturpaket war nicht erreichbar.';
+        setMessage({ tone: 'error', text: `${what} Bitte prüfe deine Internetverbindung und versuche es noch einmal.` });
         return;
       }
       setInstalled(true);
@@ -161,11 +165,16 @@ export function SettingsPage() {
   const settings = useSettings();
   const persistent = usePersistent();
   const farmStates = useAllFarmStates();
+  const localFarms = useLocalFarms();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Backup | null>(null);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
 
-  const entries = [...farmStates.values()].filter((s) => !isEmptyFarmState(s)).length;
+  // Importe zählen mit, sie stecken auch im Backup.
+  const entries = new Set([
+    ...[...farmStates.values()].filter((s) => !isEmptyFarmState(s)).map((s) => s.farmId),
+    ...[...localFarms.values()].map((r) => r.attachedTo ?? r.farm.id),
+  ]).size;
 
   const download = async () => {
     const backup = await exportBackup();

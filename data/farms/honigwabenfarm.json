@@ -53,8 +53,9 @@
       ]
     },
     {
-      "text": "Fang mit den Werfern an, denn sie müssen nach unten zeigen. Setz den festen Block an das Ende, an dem die Erde noch steht. Leg von ihm aus eine Ebene darüber eine Reihe aus vier Hilfsblöcken, sodass über jedem Werfer-Platz einer liegt. Stell dich unten in die leere Rinne, schau nach oben und setz die drei Werfer von unten an die Hilfsblöcke. Nimm die Hilfsblöcke danach weg. Über den Weg der Trichter und den flacheren Graben kommst du wieder heraus.",
+      "text": "Fang mit den Werfern an (im Plan Ebene 3), denn sie müssen nach unten zeigen. Setz den festen Block an das Ende, an dem die Erde noch steht. Leg von ihm aus eine Ebene darüber eine Reihe aus vier Hilfsblöcken, sodass über jedem Werfer-Platz einer liegt. Stell dich unten in die leere Rinne, schau nach oben und setz die drei Werfer von unten an die Hilfsblöcke. Nimm die Hilfsblöcke danach weg. Über den Weg der Trichter und den flacheren Graben kommst du wieder heraus.",
       "layers": [
+        1,
         3
       ]
     },
@@ -91,13 +92,16 @@
       ]
     },
     {
-      "text": "Bring Bienen neben die Farm, mit einer Blume in der Hand oder an der Leine. Sie suchen sich selbst einen freien Stock. Warte, bis es ganz dunkel ist und keine Biene mehr fliegt. Dann sind alle in den Stöcken, und du schließt das Glasdach.",
+      "text": "Voll besetzt ist die Farm mit neun Bienen, drei je Stock. Hast du weniger, vermehre sie, bevor du das Glasdach schließt: Gib zwei Bienen je eine Blume, dann bekommen sie ein Junges. Mit einem Werkzeug mit Behutsamkeit kannst du auch nachts ein wildes Nest samt Bienen abbauen und an den Platz eines Stocks setzen.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Hast du weniger als neun Bienen, vermehre sie vorher: Gib zwei Bienen je eine Blume, dann bekommen sie ein Junges. In jeden Stock passen drei. Mit einem Werkzeug mit Behutsamkeit kannst du auch nachts ein wildes Nest samt Bienen abbauen und an den Platz eines Stocks setzen."
+      "text": "Bring Bienen neben die Farm, mit einer Blume in der Hand oder an der Leine. Sie suchen sich selbst einen freien Stock. Warte, bis es ganz dunkel ist und keine Biene mehr fliegt. Dann sind alle in den Stöcken, und du schließt das Glasdach.",
+      "layers": [
+        4
+      ]
     }
   ],
   "pitfalls": [

@@ -82,8 +82,6 @@ const ID_ALIASES: Record<string, string> = {
   wooden_pressure_plate: 'oak_pressure_plate',
   standing_sign: 'oak_sign',
   wall_sign: 'oak_wall_sign',
-  sea_pickle: 'sea_pickle',
-  seagrass: 'seagrass',
   portal: 'nether_portal',
   concrete_powder: 'white_concrete_powder',
   frame: 'item_frame',
@@ -127,6 +125,10 @@ const WALL_TORCH: Record<string, string> = {
   copper_torch: 'copper_wall_torch',
 };
 
+/** An welchen Seiten Ranken und Leuchtflechten hängen: je Seite ein Bit, vom kleinsten an (gegen die GeyserMC-Tabelle geprüft). */
+const VINE_SIDES = ['south', 'west', 'north', 'east'];
+const LICHEN_SIDES = ['down', 'up', ...VINE_SIDES];
+
 /** Eigenschaften ohne Bedeutung für Bauplan und Material. */
 const IGNORED = new Set([
   'update_bit', 'infiniburn_bit', 'allow_underwater_bit', 'explode_bit', 'color_bit', 'persistent_bit',
@@ -134,16 +136,16 @@ const IGNORED = new Set([
   'item_frame_map_bit', 'item_frame_photo_bit', 'honey_level', 'bite_counter', 'wall_post_bit',
   'wall_connection_type_east', 'wall_connection_type_north', 'wall_connection_type_south',
   'wall_connection_type_west', 'minecraft:corner', 'minecraft:connection_east', 'minecraft:connection_north',
-  'minecraft:connection_south', 'minecraft:connection_west', 'minecraft:connection_up', 'coral_direction',
+  'minecraft:connection_south', 'minecraft:connection_west', 'minecraft:connection_up',
   'coral_fan_direction', 'coral_hang_type_bit', 'dead_bit', 'covered_bit', 'drag_down', 'stability',
-  'stability_check', 'multi_face_direction_bits', 'vine_direction_bits', 'growing_plant_age',
+  'stability_check', 'growing_plant_age',
   'propagule_stage', 'big_dripleaf_head', 'big_dripleaf_tilt', 'bamboo_leaf_size', 'bamboo_stalk_thickness',
   'age_bit', 'brushed_progress', 'ominous', 'vault_state', 'trial_spawner_state', 'crafting',
   'rehydration_level', 'natural', 'tip', 'head_piece_bit', 'end_portal_eye_bit', 'books_stored',
-  'sculk_sensor_phase', 'bloom', 'active', 'can_summon', 'cracked_state', 'turtle_egg_count',
+  'sculk_sensor_phase', 'bloom', 'active', 'can_summon', 'cracked_state',
   'redstone_east', 'redstone_north', 'redstone_south', 'redstone_west', 'powered_shelf_type',
   'structure_void_type', 'pale_moss_carpet_side_east', 'pale_moss_carpet_side_north',
-  'pale_moss_carpet_side_south', 'pale_moss_carpet_side_west', 'upper_block_bit_placeholder',
+  'pale_moss_carpet_side_south', 'pale_moss_carpet_side_west',
   'creaking_heart_state', 'respawn_anchor_charge', 'bedrock_block_type', 'chemistry_table_type',
 ]);
 
@@ -156,7 +158,7 @@ function bool(v: BedrockValue): string {
 }
 
 function num(v: BedrockValue): number {
-  return typeof v === 'boolean' ? Number(v) : Number(v);
+  return Number(v);
 }
 
 export function bedrockToJava(name: string, states: Record<string, BedrockValue> = {}): BedrockConversion {
@@ -171,10 +173,8 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
   // --- Besonderheiten, die an der ID hängen ---
   // Ältere Strukturen führen neben der neuen Richtungsangabe noch die alte Zahl mit.
   if (states['minecraft:cardinal_direction'] !== undefined) skip.add('direction').add('facing_direction');
-  if (original === 'bed') {
-    id = 'white_bed'; // Die Farbe steht in Bedrock beim Block-Objekt, nicht im Zustand (siehe BED_COLORS)
-    props.part = truthy(states.head_piece_bit ?? 0) ? 'head' : 'foot';
-  }
+  if (original === 'bed') id = 'white_bed'; // Die Farbe steht in Bedrock beim Block-Objekt, nicht im Zustand (siehe BED_COLORS)
+  if (id.endsWith('_bed')) props.part = truthy(states.head_piece_bit ?? 0) ? 'head' : 'foot';
   if (original === 'powered_repeater' || original === 'powered_comparator') props.powered = 'true';
   if (original === 'unpowered_repeater') props.powered = 'false';
   if (original.startsWith('lit_') && id !== 'jack_o_lantern') props.lit = 'true';
@@ -344,6 +344,13 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
       case 'cluster_count':
         props.pickles = String(num(value) + 1);
         break;
+      case 'turtle_egg_count':
+        props.eggs = String(['one_egg', 'two_egg', 'three_egg', 'four_egg'].indexOf(String(value)) + 1);
+        break;
+      case 'vine_direction_bits':
+      case 'multi_face_direction_bits':
+        (key === 'vine_direction_bits' ? VINE_SIDES : LICHEN_SIDES).forEach((side, i) => (props[side] = bool((num(value) >> i) & 1)));
+        break;
       case 'height':
         props.layers = String(num(value) + 1);
         break;
@@ -506,6 +513,9 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
     str('minecraft:cardinal_direction', take('facing') ?? 'north');
     bit('output_subtract_bit', take('mode') === 'subtract');
     bit('output_lit_bit', powered);
+  } else if (id === 'straw_bed') {
+    str('minecraft:cardinal_direction', take('facing') ?? 'north');
+    bit('head_piece_bit', take('part') === 'head');
   } else if (id.endsWith('_bed')) {
     name = 'bed';
     bedColor = Math.max(0, BED_COLORS.indexOf(id.slice(0, -4)));
@@ -652,6 +662,12 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
     int('facing_direction', index6(PISTON6, take('facing')));
   } else if (id === 'ladder' || id.endsWith('_glazed_terracotta') || id.endsWith('lightning_rod') || id.endsWith('item_frame')) {
     int('facing_direction', index6(FACING6, take('facing')));
+  } else if (id === 'vine' || id === 'glow_lichen' || id === 'sculk_vein') {
+    const sides = id === 'vine' ? VINE_SIDES : LICHEN_SIDES;
+    int(id === 'vine' ? 'vine_direction_bits' : 'multi_face_direction_bits', sides.reduce((sum, side, i) => sum + (isTrue(side) ? 1 << i : 0), 0));
+  } else if (id.endsWith('copper_bulb')) {
+    bit('lit', isTrue('lit'));
+    bit('powered_bit', isTrue('powered'));
   } else if (id === 'lantern' || id === 'soul_lantern') {
     bit('hanging', isTrue('hanging'));
   } else if (id === 'composter') {

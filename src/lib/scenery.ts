@@ -65,7 +65,7 @@ export function withoutRoof(s: Structure): Structure {
   for (const y of [top, top - 1]) {
     // Was ganz im Boden liegt, hat Erde statt Wände um sich.
     if (y >= 3 && filled(y, top) >= 0.85 && (s.ground === s.size.y || filled(y - 1, y - 1, rim) > 0.9 || filled(y - 3, y - 3) >= 0.85)) {
-      return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
+      return { ...s, ground: s.ground && Math.min(s.ground, y), size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
     }
   }
   return s;

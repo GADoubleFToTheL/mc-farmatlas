@@ -145,14 +145,14 @@ export async function gzip(bytes: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-/** Entpackt zlib-Daten und bricht ab, sobald mehr als `limit` Bytes herauskommen – sonst sprengt eine präparierte Datei den Speicher. */
-export async function unzlib(bytes: ArrayBufferView, limit: number): Promise<Uint8Array> {
-  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+/** Entpackt und bricht ab, sobald mehr als `limit` Bytes herauskommen – sonst sprengt eine präparierte Datei den Speicher. */
+export async function decompress(bytes: ArrayBufferView, format: 'deflate' | 'gzip', limit: number): Promise<Uint8Array> {
+  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream(format)).getReader();
   const parts: BlobPart[] = [];
   let size = 0;
   for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
     size += chunk.value.length;
-    if (size > limit) throw new Error('Die entpackten Daten sind zu groß.');
+    if (size > limit) throw new RangeError('Die entpackten Daten sind zu groß.');
     parts.push(chunk.value as BlobPart);
   }
   return new Uint8Array(await new Blob(parts).arrayBuffer());
