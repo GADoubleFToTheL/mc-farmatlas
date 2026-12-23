@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "huehnerfarm",
+  "name": "Hühnerfarm (Fleisch und Federn, ohne Lava)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:chicken",
+    "minecraft:feather"
+  ],
+  "tags": [
+    "Huhn",
+    "Hühnerfarm",
+    "Hühnchen",
+    "Hühnerkocher",
+    "Federn",
+    "Fleisch",
+    "Essen",
+    "Eier",
+    "chicken farm",
+    "chicken cooker"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Hühner legen nur Eier, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
+    },
+    "mobs": [
+      "Hühner: zwei zum Anfangen, gemessen mit 40"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Oben sitzen ausgewachsene Hühner auf einem Trichter und legen Eier. Der Trichter gibt jedes Ei an den Werfer darunter weiter. Komparator und Beobachter merken das, und der Werfer wirft das Ei sofort in die Kammer daneben. Aus etwa jedem achten schlüpft ein Küken. Die Kammer ist nur einen halben Block hoch: Unten liegt eine Stufe, darüber ein fester Stein. Ein Küken passt genau hinein. Nach 20 Minuten ist es ausgewachsen, steckt mit dem Kopf im Stein und erstickt. Fleisch und Federn saugt der Trichter durch die Stufe hindurch in die Truhe.",
+  "steps": [
+    {
+      "text": "Stell die Truhe auf. Setz den Trichter an ihre Rückseite: schleichen und auf die Truhe klicken, dann zeigt sein Auslauf zu ihr. Leg die fünf Blöcke Bruchstein laut Plan dahinter und daneben.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Stell dich auf die Seite der Truhe und setz von dort den Beobachter, dann den Werfer davor. So schaut der Werfer zu dir und der Beobachter von dir weg. Hinter den Beobachter kommt ein Redstone-Staub.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Leg die Stufe schleichend auf den unteren Trichter, in die untere Hälfte des Blocks. Stell dann Glas um die Stufe und auf die Truhe. Unter Glas geht die Truhe weiter auf.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Steig auf das Glas über der Truhe und setz von dort den Komparator auf den Beobachter. Seine zwei hinteren Fackeln zeigen zu dir. Erst danach kommt der zweite Trichter: Klick schleichend von oben auf den Werfer, der Auslauf zeigt nach unten. Auf die Stufe setzt du einen Bruchstein, er ist die Decke der Kammer. Der letzte Bruchstein kommt hinter den Komparator, auf den Redstone-Staub.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Setz schleichend einen Hilfsblock auf den oberen Trichter. Daran kommen ringsum vier Glasblöcke und auf jeden davon noch einer. Nimm den Hilfsblock dann von oben wieder heraus. Der Schacht muss zwei Blöcke hoch sein, sonst springen die Hühner heraus.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Bau aus Hilfsblöcken eine Treppe bis zum oberen Glasrand und auf der anderen Seite einen genauso hohen Turm. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Zwei reichen für den Anfang.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Es geht auch ohne Locken: Wirf vom Glasrand aus Eier in den Schacht. Die Küken bleiben drin, werden groß und legen dann selbst Eier.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Je mehr Hühner oben sitzen, desto mehr landet in der Truhe.",
+      "layers": [
+        5
+      ]
+    }
+  ],
+  "pitfalls": [
+    "In den ersten 20 Minuten bleibt die Truhe leer. Die ersten Küken müssen erst wachsen.",
+    "Der Werfer klickt nicht, obwohl Eier gelegt werden: Dann ist meist der Komparator oder der Beobachter verkehrt herum gesetzt.",
+    "Setz den Komparator vor dem oberen Trichter. Andersherum verdeckt dir der Trichter die Stelle.",
+    "Locke jedes Huhn einmal mit Samen. Hühner, die nie Futter gesehen haben, verschwinden, wenn du dich weit entfernst. Im Test waren sie bei 40 Blöcken Abstand nach kurzer Zeit alle weg. Gelockte und aus Eiern geschlüpfte Hühner sind geblieben.",
+    "Wenige Hühner bringen wenig. Im Test kam je Huhn etwa ein Hühnchen pro Stunde zusammen.",
+    "Das Fleisch ist roh, brate es vor dem Essen. Dafür passt der Ofen-Automat."
+  ],
+  "editionNotes": {
+    "bedrock": "Die bekannte Variante mit Lava, der Hühnerkocher, fehlt hier mit Absicht. Auf 26.71 verbrannten im Test an 12 von 20 Stellen der Welt alle Küken, sobald das erste groß wurde. Es hing nur von den Koordinaten ab. Diese Farm hat an allen zwölf Testorten funktioniert.",
+    "java": "Nur auf Bedrock geprüft. In Java verletzen sich Tiere, wenn mehr als 24 auf einem Block stehen."
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung nach dem verbreiteten Hühnerkocher. Stufe über dem Trichter, Werfer und Komparator mit Beobachter beschreibt das Minecraft Wiki. Statt der Lava sitzt über den Küken ein fester Stein. Anordnung und Maße sind von uns und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "Huhn",
+      "count": 2,
+      "note": "zum Anfangen, gemessen haben wir mit 40"
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "count": 32,
+      "note": "zum Locken und Füttern, zwei je Küken"
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 21,
+      "note": "für Treppe, Turm und das Glas oben, kommen wieder weg"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Egg farming – Chicken farming and cooking",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Egg_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "MCPE-238865: Eier schleudern Küken in Hühnerkochern",
+      "author": "Mojang Bug Tracker",
+      "url": "https://mojira.dev/MCPE-238865"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 2.7,
+    "measured": [
+      {
+        "item": "minecraft:chicken",
+        "perHour": 41
+      },
+      {
+        "item": "minecraft:feather",
+        "perHour": 39
+      }
+    ],
+    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit 40 ausgewachsenen Hühnern. Der Wert ist das Mittel der Stunde ab der 20. Minute, wenn die ersten Küken groß sind: 32 bis 50 Hühnchen und 28 bis 49 Federn. Acht weitere Läufe mit einem um eine Lage höheren Glasschacht brachten genauso viel. Kein Huhn ging verloren, und nichts blieb liegen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, ohne Abweichung vom Plan."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "c": "minecraft:chest[facing=west]",
+      "h": "minecraft:hopper[facing=west]",
+      "B": "minecraft:cobblestone",
+      "g": "minecraft:glass",
+      "s": "minecraft:cobblestone_slab[type=bottom]",
+      "D": "minecraft:dispenser[facing=west]",
+      "o": "minecraft:observer[facing=east]",
+      "r": "minecraft:redstone_wire",
+      "H": "minecraft:hopper[facing=down]",
+      "C": "minecraft:comparator[facing=west]"
+    },
+    "layers": [
+      [
+        ".B...",
+        "chBBB",
+        ".B..."
+      ],
+      [
+        ".g...",
+        "gsDor",
+        ".g..."
+      ],
+      [
+        ".....",
+        ".BHCB",
+        "....."
+      ],
+      [
+        "..g..",
+        ".g.g.",
+        "..g.."
+      ],
+      [
+        "..g..",
+        ".g.g.",
+        "..g.."
+      ]
+    ]
+  }
+}
