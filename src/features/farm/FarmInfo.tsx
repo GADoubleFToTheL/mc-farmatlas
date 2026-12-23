@@ -140,9 +140,11 @@ export function FarmInfo({
               {size ? (
                 <>
                   {formatSize(size)} <span className="text-muted">Blöcke breit, hoch, tief{!summary.sizeFromBlueprint && ' (laut Quelle)'}</span>
-                  {farm.blueprint?.ground && (
+                  {farm.blueprint?.ground !== undefined && (
                     <span className="block text-muted">
-                      {farm.blueprint.ground === 1 ? 'Die unterste Ebene liegt' : `Die unteren ${farm.blueprint.ground} Ebenen liegen`} im Boden
+                      {farm.blueprint.ground === 0
+                        ? 'Schwebt frei, ohne Boden darunter'
+                        : `${farm.blueprint.ground === 1 ? 'Die unterste Ebene liegt' : `Die unteren ${farm.blueprint.ground} Ebenen liegen`} im Boden`}
                     </span>
                   )}
                 </>

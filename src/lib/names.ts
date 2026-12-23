@@ -226,6 +226,8 @@ const NAMES: Record<string, string> = {
   trial_key: 'Prüfungsschlüssel',
   enchanted_book: 'Verzaubertes Buch',
   iron_sword: 'Eisenschwert',
+  golden_sword: 'Goldschwert',
+  golden_helmet: 'Goldhelm',
   iron_pickaxe: 'Eisenspitzhacke',
   shears: 'Schere',
   flint_and_steel: 'Feuerzeug',

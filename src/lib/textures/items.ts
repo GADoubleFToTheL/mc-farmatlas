@@ -44,6 +44,8 @@ const FILES: Record<string, string> = {
   enchanted_book: 'book_enchanted',
   golden_carrot: 'carrot_golden',
   golden_apple: 'apple_golden',
+  golden_sword: 'gold_sword',
+  golden_helmet: 'gold_helmet',
   minecart: 'minecart_normal',
   hopper_minecart: 'minecart_hopper',
   chest_minecart: 'minecart_chest',

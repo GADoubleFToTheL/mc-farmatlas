@@ -19,6 +19,7 @@
     "Creeper",
     "Spinne",
     "Schwarzpulver",
+    "Feuerwerksrakete",
     "mob tower",
     "mob farm",
     "mob grinder"
@@ -131,7 +132,7 @@
       ]
     },
     {
-      "text": "Geh hinunter und warte vor der Truhe. Bau dir dort eine kleine Hütte mit Tür und Licht, denn nachts laufen auch Monster aus der Umgebung herum. Ein paar Spinnen und Zombiekinder bleiben immer oben, sie sind so klein, dass das Wasser sie nicht erreicht. Leere die Truhe etwa alle zwei Stunden.",
+      "text": "Geh hinunter und warte vor der Truhe. Bau dir dort eine kleine Hütte mit Tür und Licht, denn nachts laufen auch Monster aus der Umgebung herum. Ein paar Spinnen und Zombiekinder bleiben immer oben, sie sind so klein, dass das Wasser sie nicht erreicht. Leere die Truhe etwa alle zwei Stunden. Das Schwarzpulver taugt für Elytren: Eins davon und ein Papier ergeben drei Feuerwerksraketen.",
       "layers": [
         1
       ]

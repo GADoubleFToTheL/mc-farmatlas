@@ -75,9 +75,10 @@ Wichtige Zusammenhänge:
 - `catalog.ts` teilt die Übersicht in Gruppen (`groupFarms`: im Bau, mit Bauplan, Anleitung, andere
   Version) und liefert die Erträge (`yieldsOf`: gemessen vor „laut Quelle“). Der Teil des Namens in
   Klammern wird zur Unterzeile (`splitName`).
-- `scenery.ts` legt den Boden unter die Farm und wählt die Ecke, aus der man am meisten sieht;
-  `viewer/three/pictures.ts` rendert daraus die Bilder für Übersicht und Detailseite (nur mit
-  geladenen Texturen, Ablage in der Cache-API).
+- `scenery.ts` legt den Boden unter die Farm (nicht im End und nicht bei `ground: 0`), nimmt fürs Bild
+  geschlossene Dächer ab und wählt die Ecke, aus der man am meisten sieht; `viewer/three/pictures.ts`
+  rendert daraus die Bilder für Übersicht und Detailseite (nur mit geladenen Texturen, Ablage in der
+  Cache-API). Sehen fertige Bilder danach anders aus, die Nummer im Cache-Schlüssel dort erhöhen.
 - Neue Blöcke: deutschen Namen in `names.ts`, Farbe in `blockstyle.ts` ergänzen.
   `npm run validate` gibt einen Hinweis, wenn einer Farm ein deutscher Name fehlt.
 
@@ -122,6 +123,13 @@ der EULA muss der Nutzer zustimmen):
 - `libfaketime` lässt die Server-Uhr schneller laufen: Pflanzen und Redstone bis 60-fach, alles mit Mobs
   oder Dorfbewohnern höchstens 40-fach, sonst finden sie ihre Wege nicht mehr.
 - Eisengolems und Monster erscheinen nur mit Testspieler in 24 bis 44 Blöcken Entfernung.
+- Jede Farm mit Tieren, Monstern oder fließenden Items an mindestens vier Orten der Welt messen und dabei
+  auch die Höhe wechseln: Bedrock rundet Positionen je nach Koordinate anders. Pläne, die an einem Ort
+  perfekt liefen, fielen am nächsten ganz aus. Testfarmen mindestens 100 Blöcke auseinander stellen.
+- Farmen im Nether in echtem Gelände messen, nicht nur im leeren Raum: Höhlen, Ufer und Lava in der Nähe
+  belegen die Obergrenze von 16 Monstern.
+- Zusätzlich setzt der Testspieler die kniffligen Teile selbst (Blickstrahl und Klick auf die Fläche). So
+  fällt auf, wenn ein Bauschritt gar nicht erreichbar ist.
 - In Bedrock wachsen Pflanzen langsamer als in Java (Zufallstakt 1 statt 3). Java-Raten nie übernehmen.
 
 ### Texturen („Wie im Spiel“)
@@ -160,7 +168,7 @@ Quelle der Wahrheit ist `src/lib/schema.ts` (zod). Kurzfassung:
   - zweites Format `"format": "indexed"` für große Importe: `size`, `palette` als Liste
     (Index 0 = Luft) und `runs` (Paare aus Palettenindex und Anzahl, Reihenfolge y → z → x)
   - optional `containers`: Inhalt von Behältern je Position (z. B. Filter-Items)
-  - optional `ground`: so viele der untersten Ebenen liegen im Boden (nur für Bild und Hinweis)
+  - optional `ground`: so viele der untersten Ebenen liegen im Boden, 0 = schwebt frei (nur für Bild und Hinweis)
 - `blueprintOrigin` (Pflicht bei Bauplan): `quelle` (aus der Quelle übernommen),
   `standarddesign` (eigene Umsetzung eines Standarddesigns) oder `import`, jeweils mit Erklärung
 - `test` (nur mit Bauplan): `edition`, `versions`, `date`, `hours` (Laufzeit je Version mal Anzahl der

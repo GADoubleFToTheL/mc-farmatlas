@@ -18,7 +18,7 @@ Das Projekt entsteht in Phasen:
 | R | Recherche weiterer Farmen für Bedrock und Java ([Bericht](docs/recherche-bericht.md)) | fertig |
 | 3 | 3D-Vorschau, Drehen/Spiegeln, Export, Notizen | fertig |
 | 4 | Blöcke wie im Spiel (Original-Texturen aufs Gerät laden), 3D-Ansicht im Bau-Modus | fertig |
-| 5 | Neue Gestaltung, viele neue Farmen, Baupläne im echten Spiel geprüft | läuft |
+| 5 | Neue Gestaltung, viele neue Farmen, Baupläne im echten Spiel geprüft | fertig |
 
 ## Was die App kann
 

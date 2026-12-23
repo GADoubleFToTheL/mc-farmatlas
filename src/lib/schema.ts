@@ -103,7 +103,7 @@ const blueprintCommon = {
   stateSyntax: z.enum(['java', 'bedrock']),
   /** Startblock, nullbasiert: x = Spalte (West→Ost), y = Ebene, z = Zeile (Nord→Süd). */
   start: startBlock,
-  /** So viele Ebenen liegen unter der Erdoberfläche (0 = steht obendrauf). Nur für die Darstellung. */
+  /** So viele Ebenen liegen unter der Erdoberfläche. 0 = schwebt frei, ohne Angabe = steht obendrauf (im End: schwebt). Nur für die Darstellung. */
   ground: z.number().int().min(0).optional(),
   /** Was in Behältern liegen muss (z. B. Filter-Items eines Sortierers). */
   containers: z.array(container).optional(),

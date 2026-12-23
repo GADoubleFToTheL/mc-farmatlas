@@ -117,6 +117,8 @@ const EXACT: Record<string, string> = {
   iron_nugget: '#d5d8da',
   gold_ingot: '#f0c43a',
   gold_nugget: '#f0c43a',
+  golden_sword: '#f0c43a',
+  golden_helmet: '#f0c43a',
   copper_ingot: '#d07a4e',
   emerald: '#2fc067',
   redstone: '#d02a1e',

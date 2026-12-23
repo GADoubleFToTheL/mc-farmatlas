@@ -14,13 +14,14 @@ const GROUND: Record<Dimension, string> = {
 /**
  * Eine Schicht Boden, ringsum etwas größer als die Farm. Gehört nicht zum Bauplan.
  * Liegt ein Teil der Farm im Boden, umschließt die Schicht sie auf Höhe der Oberfläche.
+ * Schwebende Farmen (`ground` 0, im End alle ohne Angabe) bekommen keinen Boden.
  */
 export function groundPlate(
-  { size, blocks: farm, ground = 0 }: Pick<Structure, 'size' | 'blocks' | 'ground'>,
+  { size, blocks: farm, ground: buried }: Pick<Structure, 'size' | 'blocks' | 'ground'>,
   dimension: Dimension,
 ): { structure: Structure; margin: number; y: number } {
-  // Im End schweben Farmen über dem Leeren, solange der Plan keinen Boden verlangt.
-  if (dimension === 'end' && ground === 0) {
+  const ground = buried ?? 0;
+  if (buried === 0 || (dimension === 'end' && !buried)) {
     return { margin: 0, y: 0, structure: { size: { ...size, y: 1 }, syntax: 'java', palette: [AIR], blocks: new Uint16Array(size.x * size.z) } };
   }
   const margin = Math.max(1, Math.round(Math.max(size.x, size.z) / 10));
@@ -47,7 +48,8 @@ export function groundPlate(
 /**
  * Fürs Schaubild: ohne geschlossenes Dach (und ohne die Fackeln darauf), sonst sähe man
  * von dunklen Etagen nur einen Kasten. Ein Dach darf auf zwei Ebenen verteilt sein, etwa mit
- * erhöhtem Glasgang. Kleine Farmen und freie Plattformen bleiben ganz.
+ * erhöhtem Glasgang. Ohne Wände zählt es als Dach, wenn drei Ebenen tiefer eine ebenso große
+ * Plattform liegt. Kleine Farmen und freie Plattformen bleiben ganz.
  */
 export function withoutRoof(s: Structure): Structure {
   const { x: w, z: d } = s.size;
@@ -62,7 +64,7 @@ export function withoutRoof(s: Structure): Structure {
   if (area < 60) return s;
   for (const y of [top, top - 1]) {
     // Was ganz im Boden liegt, hat Erde statt Wände um sich.
-    if (y >= 3 && filled(y, top) >= 0.85 && (s.ground === s.size.y || filled(y - 1, y - 1, rim) > 0.9)) {
+    if (y >= 3 && filled(y, top) >= 0.85 && (s.ground === s.size.y || filled(y - 1, y - 1, rim) > 0.9 || filled(y - 3, y - 3) >= 0.85)) {
       return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
     }
   }

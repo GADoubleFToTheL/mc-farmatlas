@@ -12,9 +12,11 @@ describe('Kulisse', () => {
     expect(y).toBe(-1);
   });
 
-  it('lässt Farmen im End über dem Leeren schweben, außer der Plan verlangt Boden', () => {
+  it('lässt Farmen im End und mit ground 0 schweben, außer der Plan verlangt Boden', () => {
     const farm = { size: { x: 3, y: 1, z: 3 }, blocks: new Uint16Array(9).fill(1) };
     expect(groundPlate(farm, 'end').structure.blocks.every((b) => b === 0)).toBe(true);
+    expect(groundPlate({ ...farm, ground: 0 }, 'nether').structure.blocks.every((b) => b === 0)).toBe(true);
+    expect(groundPlate(farm, 'nether').structure.blocks.every((b) => b === 1)).toBe(true);
     expect(groundPlate({ ...farm, ground: 1 }, 'end').structure.palette[1]!.id).toBe('minecraft:end_stone');
   });
 
@@ -47,9 +49,17 @@ describe('Kulisse', () => {
     expect(closed.blocks).toHaveLength(3 * 144);
     expect(withoutRoof(farm(5, 'S')).size.y).toBe(5);
     expect(withoutRoof(farm(12, '.')).size.y).toBe(5);
-    // Ohne Wände darunter ist es eine freie Plattform, ganz im Boden die Erdoberfläche
-    expect(withoutRoof(farm(12, 'S', '.')).size.y).toBe(5);
+    // Ganz im Boden ist es die Erdoberfläche
     expect(withoutRoof(farm(12, 'S', '.', 5)).size.y).toBe(3);
+  });
+
+  it('lässt freie Plattformen ganz, nimmt aber ein Dach ohne Wände darüber weg', () => {
+    const plate = Array.from({ length: 9 }, () => 'S'.repeat(9));
+    const column = plate.map((row, z) => (z === 4 ? '....S....' : '.'.repeat(row.length)));
+    const farm = (...layers: string[][]) =>
+      structureFromBlueprint({ format: 'grid', stateSyntax: 'java', start: { x: 4, y: 0, z: 4 }, palette: { S: 'minecraft:stone' }, layers });
+    expect(withoutRoof(farm(column, column, column, plate)).size.y).toBe(4);
+    expect(withoutRoof(farm(column, plate, column, column, plate)).size.y).toBe(4);
   });
 
   it('erkennt ein Dach, das sich auf zwei Ebenen verteilt', () => {
