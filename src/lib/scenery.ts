@@ -19,6 +19,10 @@ export function groundPlate(
   { size, blocks: farm, ground = 0 }: Pick<Structure, 'size' | 'blocks' | 'ground'>,
   dimension: Dimension,
 ): { structure: Structure; margin: number; y: number } {
+  // Im End schweben Farmen über dem Leeren, solange der Plan keinen Boden verlangt.
+  if (dimension === 'end' && ground === 0) {
+    return { margin: 0, y: 0, structure: { size: { ...size, y: 1 }, syntax: 'java', palette: [AIR], blocks: new Uint16Array(size.x * size.z) } };
+  }
   const margin = Math.max(1, Math.round(Math.max(size.x, size.z) / 10));
   const plate: Size3 = { x: size.x + 2 * margin, y: 1, z: size.z + 2 * margin };
   const blocks = new Uint16Array(plate.x * plate.z).fill(1);
@@ -42,14 +46,21 @@ export function groundPlate(
 
 /**
  * Fürs Schaubild: ohne geschlossenes Dach (und ohne die Fackeln darauf), sonst sähe man
- * von dunklen Etagen nur einen Kasten. Kleine Farmen bleiben ganz.
+ * von dunklen Etagen nur einen Kasten. Kleine Farmen und freie Plattformen bleiben ganz.
  */
 export function withoutRoof(s: Structure): Structure {
-  const area = s.size.x * s.size.z;
-  const filled = (y: number) => s.blocks.subarray(y * area, (y + 1) * area).filter((b) => b !== 0).length / area;
+  const { x: w, z: d } = s.size;
+  const area = w * d;
+  const share = (y: number, counts: (x: number, z: number) => boolean) => {
+    const layer = [...s.blocks.subarray(y * area, (y + 1) * area)].filter((_, i) => counts(i % w, Math.floor(i / w)));
+    return layer.filter((b) => b !== 0).length / layer.length;
+  };
+  const filled = (y: number) => share(y, () => true);
   let y = s.size.y - 1;
   while (y > 0 && filled(y) < 0.1) y--;
-  if (area < 60 || y < 3 || filled(y) < 0.85) return s;
+  // Was ganz im Boden liegt, hat Erde statt Wände um sich.
+  const walled = () => s.ground === s.size.y || share(y - 1, (x, z) => x === 0 || z === 0 || x === w - 1 || z === d - 1) > 0.9;
+  if (area < 60 || y < 3 || filled(y) < 0.85 || !walled()) return s;
   return { ...s, size: { ...s.size, y }, blocks: s.blocks.subarray(0, y * area) };
 }
 

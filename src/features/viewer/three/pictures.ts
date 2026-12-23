@@ -98,7 +98,7 @@ export function farmPicture(farm: Farm, index: PackIndex | null, size: PictureSi
   const width = PICTURE_WIDTH[size];
   const prefix = `${import.meta.env.BASE_URL}__bilder/${farm.id}/${width}/`;
   // Die Zahl steigt, wenn dieselbe Farm anders gezeichnet wird – sonst bliebe das alte Bild im Speicher des Geräts.
-  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-2-${hash(JSON.stringify(farm.blueprint))}`;
+  const key = `${prefix}${index ? PACK_VERSION : 'farben'}-3-${hash(JSON.stringify(farm.blueprint))}`;
   let picture = farmPictures.get(key);
   if (!picture) {
     picture = (async () => {

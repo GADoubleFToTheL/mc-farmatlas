@@ -12,6 +12,12 @@ describe('Kulisse', () => {
     expect(y).toBe(-1);
   });
 
+  it('lässt Farmen im End über dem Leeren schweben, außer der Plan verlangt Boden', () => {
+    const farm = { size: { x: 3, y: 1, z: 3 }, blocks: new Uint16Array(9).fill(1) };
+    expect(groundPlate(farm, 'end').structure.blocks.every((b) => b === 0)).toBe(true);
+    expect(groundPlate({ ...farm, ground: 1 }, 'end').structure.palette[1]!.id).toBe('minecraft:end_stone');
+  });
+
   it('umrahmt eine Farm im Boden auf Höhe der Oberfläche', () => {
     // Zwei Ebenen, die untere liegt im Boden: links ein Ring um eine Grube, rechts zwei Spalten frei
     const farm = [1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0];
@@ -23,19 +29,27 @@ describe('Kulisse', () => {
   });
 
   it('zeigt große geschlossene Farmen ohne Dach, kleine und offene ganz', () => {
-    const farm = (width: number, roof: string, top: string) =>
-      structureFromBlueprint({
+    const farm = (width: number, roof: string, wall = 'S', ground?: number) => {
+      const full = (c: string) => Array.from({ length: width }, () => c.repeat(width));
+      const room = [wall.repeat(width), ...Array.from({ length: width - 2 }, () => `${wall}${'.'.repeat(width - 2)}${wall}`), wall.repeat(width)];
+      const torches = ['t'.repeat(width), ...full('.').slice(1)];
+      return structureFromBlueprint({
         format: 'grid',
         stateSyntax: 'java',
         start: { x: 0, y: 0, z: 0 },
         palette: { S: 'minecraft:stone', t: 'minecraft:torch' },
-        layers: ['S', '.', '.', roof, top].map((c, y) => Array.from({ length: width }, (_, z) => (y === 4 && z > 0 ? '.' : c).repeat(width))),
+        layers: [full('S'), room, room, full(roof), torches],
+        ...(ground ? { ground } : {}),
       });
-    const closed = withoutRoof(farm(12, 'S', 't'));
+    };
+    const closed = withoutRoof(farm(12, 'S'));
     expect(closed.size.y).toBe(3);
     expect(closed.blocks).toHaveLength(3 * 144);
-    expect(withoutRoof(farm(5, 'S', 't')).size.y).toBe(5);
-    expect(withoutRoof(farm(12, '.', 't')).size.y).toBe(5);
+    expect(withoutRoof(farm(5, 'S')).size.y).toBe(5);
+    expect(withoutRoof(farm(12, '.')).size.y).toBe(5);
+    // Ohne Wände darunter ist es eine freie Plattform, ganz im Boden die Erdoberfläche
+    expect(withoutRoof(farm(12, 'S', '.')).size.y).toBe(5);
+    expect(withoutRoof(farm(12, 'S', '.', 5)).size.y).toBe(3);
   });
 
   it('schaut von der Seite, auf der die Technik zu sehen ist', () => {
