@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "id": "rinderfarm",
+  "name": "Rinderfarm (Fleisch und Leder, halbautomatisch)",
+  "category": "nahrung",
+  "outputs": [
+    "minecraft:beef",
+    "minecraft:leather"
+  ],
+  "tags": [
+    "Kuh",
+    "Kühe",
+    "Rind",
+    "Kuhfarm",
+    "Rindfleisch",
+    "Steak",
+    "Leder",
+    "Bücher",
+    "Essen",
+    "cow farm",
+    "cow crusher",
+    "leather"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": "Eine ebene Wiese, unter der drei Blöcke tief Erde liegt.",
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Du fütterst alle fünf Minuten, der Rest läuft von selbst. Die Kälber wachsen nur, solange du in der Nähe bist."
+    },
+    "mobs": [
+      "Kühe: zwei zum Anfangen, gemessen mit zehn"
+    ],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Eine ausgewachsene Kuh ist breiter als eine offene Falltür, ein Kalb nicht. Du fütterst die großen Kühe in der Zelle, und jedes neue Kalb fällt durch die Klappe in einen Gang darunter. Der ist nur einen Block hoch. Nach 20 Minuten ist das Kalb ausgewachsen, steckt mit dem Kopf in der Decke und erstickt. Rindfleisch und Leder fallen auf die Trichter im Boden und landen in der Truhe. Die Kühe in der Zelle bleiben am Leben.",
+  "steps": [
+    {
+      "text": "Heb einen Graben aus: einen Block breit, 16 Blöcke lang und drei tief. Er beginnt unter der späteren Weide und läuft unter der Zelle durch. Neben dem Platz für die Falltür kommt noch ein kleines Loch für den Hebel, einen Block tief. Der Erdblock dazwischen bleibt stehen.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Stell die Truhe an das Ende des Grabens, ganz unten. Häng dann 15 Trichter daran und geh dabei rückwärts: schleichen und immer an die Rückseite des letzten klicken, so zeigt jeder zur Truhe. Die letzten zwei setzt du von oben.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Häng über der Truhe zwei Leitern an die Wand. Deck den Graben dann in der obersten Lage wieder mit Erde zu. Offen bleiben nur der Platz über der Truhe und der für die Falltür. Darunter bleibt ein Gang, der überall genau einen Block hoch ist.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Klick mit der Falltür in dem offenen Loch auf die obere Hälfte der Wand, und zwar auf der Seite der Weide. Geschlossen liegt sie dann auf einer Höhe mit dem Boden. Der Hebel kommt in das kleine Loch an den Erdblock, der zwischen ihm und der Falltür steht. Leg ihn noch nicht um.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Bau die Zelle aus Glas. Auf der Seite ohne Hebel bleibt oben ein Spalt frei, durch den fütterst du später. Die beiden Stufen als Dach liegen in der oberen Hälfte: Klick dafür oben an das Glas.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Zieh den Zaun um die Weide und setz das Tor ein. Der Eingang von der Weide in die Zelle ist zwei Glasblöcke hoch. Lass ihn vorerst offen.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Halte Weizen in der Hand, führ die erste Kuh durch das Tor in die Weide und mach es zu. Stell dich dann außen hinter die Zelle, gegenüber der Weide: Die Kuh läuft zu dir in die Zelle. Steck den Weizen weg und setz die beiden Glasblöcke in den Eingang.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Hol die zweite Kuh genauso in die Weide. Nimm erst dann das Glas heraus, lock noch einmal von hinten und mach den Eingang endgültig zu.",
+      "layers": [
+        4,
+        5
+      ]
+    },
+    {
+      "text": "Füttere die Kühe durch den Spalt mit Weizen. Je zwei bekommen ein Kalb, nach fünf Minuten geht es wieder. Lass die Falltür zu, bis rund zehn große Kühe in der Zelle stehen. Im Test dauerte das etwa eine Stunde.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Leg jetzt den Hebel um. Die Falltür klappt auf, und ab da fällt jedes Kalb in den Gang. Füttere weiter alle fünf Minuten jede Kuh einmal. Nach 20 Minuten liegt das erste Fleisch in der Truhe.",
+      "layers": [
+        3
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Lock die Kühe einzeln. Zwei auf einmal verklemmten sich im Test oft im Eingang oder liefen außen herum. Nacheinander klappte es in 16 von 16 Versuchen.",
+    "Der Gang darf nirgends höher als ein Block sein. Sonst werden die Kühe dort groß, ohne zu ersticken.",
+    "Leite kein Wasser durch den Gang. Im Test ertrank dann über die Hälfte der Kälber, und tote Kälber bringen nichts.",
+    "Mit der Zeit werden ein paar Kühe genau unter der Falltür groß und bleiben dort stehen. Das stört nicht: Nach fünf Stunden waren es sechs und sieben, und der Ertrag blieb gleich.",
+    "Ohne Weizen kein Fleisch. Zehn Kühe fressen rund 120 Stück pro Stunde."
+  ],
+  "editionNotes": {
+    "java": "Nur auf Bedrock geprüft. In Java verletzen sich Tiere, wenn mehr als 24 auf einem Block stehen."
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung. Dass Kälber durch eine offene Falltür fallen und große Kühe nicht, ist unter Spielern lange bekannt. Wachstum und Ersticken beschreibt das Minecraft Wiki. Anordnung und Maße sind von uns und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "Kuh",
+      "count": 2,
+      "note": "zum Anfangen"
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 64,
+      "note": "zum Locken und für die erste Stunde Füttern"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Animal farming (Zucht)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Animal_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Cow (Vermehrung und Wachstum)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Cow",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Damage: Suffocation (Ersticken)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Damage#Suffocation",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 7.7,
+    "measured": [
+      {
+        "item": "minecraft:beef",
+        "perHour": 103
+      },
+      {
+        "item": "minecraft:leather",
+        "perHour": 54
+      }
+    ],
+    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit zehn großen Kühen, die alle fünf Minuten gefüttert wurden. Der Wert ist das Mittel der Stunde ab der 20. Minute: 97 bis 111 Rindfleisch und 49 bis 62 Leder. In einem Langzeittest über fünf Spielstunden auf 26.71 waren es an zwei Orten 118 und 144 Rindfleisch pro Stunde. Kein Kalb starb zu früh, und nichts blieb liegen. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut und die Kühe hineingelockt. Simulationsdistanz 4, Testspieler direkt neben der Zelle."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 3,
+      "y": 0,
+      "z": 17
+    },
+    "palette": {
+      "D": "minecraft:dirt",
+      "h": "minecraft:hopper[facing=south]",
+      "C": "minecraft:chest[facing=south]",
+      "o": "minecraft:oak_trapdoor[facing=south,half=top,open=false]",
+      "L": "minecraft:ladder[facing=north]",
+      "G": "minecraft:glass",
+      "s": "minecraft:smooth_stone_slab[type=top]",
+      "H": "minecraft:lever[face=wall,facing=east,powered=false]",
+      "f": "minecraft:oak_fence",
+      "T": "minecraft:oak_fence_gate[facing=north,open=false]"
+    },
+    "layers": [
+      [
+        ".......",
+        ".......",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...h...",
+        "...C...",
+        "......."
+      ],
+      [
+        ".......",
+        "...D...",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "..D.D..",
+        "...D...",
+        "...L...",
+        "...D..."
+      ],
+      [
+        ".......",
+        ".......",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "..DoDH.",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...D...",
+        "...L...",
+        "...D..."
+      ],
+      [
+        "fffTfff",
+        "f.....f",
+        "f.....f",
+        "f.....f",
+        "f.....f",
+        "f.....f",
+        "fffGfff",
+        "..G.G..",
+        "..G.G..",
+        "...G...",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "...G...",
+        "...sG..",
+        "...sG..",
+        "...G...",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ]
+    ],
+    "ground": 3
+  }
+}
