@@ -215,14 +215,14 @@
       "26.71"
     ],
     "date": "2026-12-22",
-    "hours": 2,
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:cactus",
-        "perHour": 34
+        "perHour": 32
       }
     ],
-    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 68 (26.62) und 67 (26.71) Kakteen. In einem zweiten Lauf mit Boden ringsum haben wir nur die zehn Wasserquellen gesetzt: Das Wasser verteilte sich wie im Plan, und neben dem Becken blieb nichts liegen."
+    "conditions": "Leerer Server, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4, frisch gepflanzt. Der Wert ist das Mittel aus 14 Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Je Stunde kamen 25 bis 34 Kakteen in die Truhe. Zusätzlich hat ein Testspieler die Farm Schritt für Schritt gebaut und das Wasser mit zehn Eimern eingefüllt: Es verteilte sich wie im Plan."
   },
   "extras": [
     {

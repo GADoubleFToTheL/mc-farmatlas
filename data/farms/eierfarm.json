@@ -70,13 +70,19 @@
       ]
     },
     {
-      "text": "Bau aus ein paar Blöcken eine kleine Treppe bis zum oberen Glasrand. Halte Samen in der Hand: Die Hühner folgen dir hinauf und fallen in den Schacht. Hast du noch keine Hühner in der Nähe, wirf Eier hinein. Aus etwa jedem achten schlüpft ein Küken.",
+      "text": "Bau aus Hilfsblöcken eine kleine Treppe bis zum oberen Glasrand und auf der anderen Seite, vor der Truhe, einen Turm aus drei Blöcken. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Zwei reichen für den Anfang.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Bei rund 20 Hühnern kannst du aufhören. Nimm danach die Treppe weg.",
+      "text": "Es geht auch ohne Locken: Wirf vom Glasrand aus Eier in den Schacht. Aus etwa jedem achten schlüpft ein Küken, und die Küken bleiben drin.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Bei rund 20 Hühnern kannst du aufhören. Nimm danach Treppe und Turm weg.",
       "layers": [
         3
       ]
@@ -140,6 +146,11 @@
       "item": "minecraft:wheat_seeds",
       "count": 40,
       "note": "zum Locken und Füttern, zwei je Küken"
+    },
+    {
+      "item": "Hilfsblöcke",
+      "count": 9,
+      "note": "für Treppe und Turm beim Locken, kommen wieder weg"
     }
   ],
   "sources": [

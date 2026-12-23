@@ -100,6 +100,7 @@ const EXACT: Record<string, string> = {
   furnace: '#6a6a6e',
   blast_furnace: '#5a5c64',
   smoker: '#6e5a48',
+  brewing_stand: '#8a7a4a',
   composter: '#7a5a34',
   cauldron: '#4a4c52',
   lava_cauldron: '#a0481e',

@@ -42,7 +42,7 @@
     "simulationDistance": null,
     "chunkAligned": false
   },
-  "principle": "Aus der oberen Truhe läuft das Material Stück für Stück in den Werker. Ein Komparator misst, wie viele der neun Felder belegt sind, und ein zweiter zieht davon einen festen Wert ab. Der kommt aus einem Trichter mit genau 60 Steinen. Übrig bleibt ein schwaches Signal, das über den Redstone-Staub nur dann bis zum Werker reicht, wenn alle neun Felder belegt sind. Dann stellt er einen Block her und wirft ihn in die untere Truhe.",
+  "principle": "Aus der oberen Truhe läuft das Material Stück für Stück in den Werker. Ein Komparator misst, wie viele der neun Felder belegt sind, und ein zweiter zieht davon einen festen Wert ab. Der kommt aus einem Trichter mit 60 Stück Bruchstein. Übrig bleibt ein schwaches Signal, das über den Redstone-Staub nur dann bis zum Werker reicht, wenn alle neun Felder belegt sind. Dann stellt er einen Block her und wirft ihn in die untere Truhe.",
   "steps": [
     {
       "text": "Such dir eine ebene Stelle von vier mal vier Blöcken. Die unterste Ebene liegt im Boden: Unter dem Redstone-Staub muss ein fester Block sein, auf gewachsenem Boden ist er schon da.",
@@ -57,25 +57,25 @@
       ]
     },
     {
-      "text": "Stell die Ausgabetruhe auf den vordersten Stein. Setz dahinter den Werker so, dass seine Öffnung zur Truhe zeigt. Rechts neben den Werker kommt ein Komparator, der vom Werker weg zeigt. Klick ihn einmal an, bis seine vordere Fackel leuchtet. Rechts davon liegt auf dem Stein noch ein Stück Redstone-Staub.",
+      "text": "Setz zuerst den Werker, und zwar von vorn: Stell dich ein paar Schritte vor den vordersten Stein und klick auf den Stein dahinter. Seine Öffnung zeigt dann zu dir. Stell danach die Ausgabetruhe auf den vordersten Stein. Rechts neben den Werker kommt ein Komparator, der vom Werker weg zeigt. Stell dich dazu auf den Werker und schau nach rechts. Klick den Komparator danach einmal an, bis seine vordere Fackel leuchtet. Rechts davon liegt auf dem Stein noch ein Stück Redstone-Staub.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Der zweite Komparator steht dahinter und zeigt auf den ersten. Setz an seine Stelle erst einen Hilfsblock, klick schleichend mit dem Trichter an dessen Rückseite und tausch den Hilfsblock dann gegen den Komparator. Wohin der Trichter zeigt, spielt keine Rolle. Dieser Komparator bleibt, wie er ist, seine vordere Fackel ist aus.",
+      "text": "Der zweite Komparator steht dahinter und zeigt auf den ersten. Setz an seine Stelle erst einen Hilfsblock, klick schleichend mit dem Trichter an dessen Rückseite und tausch den Hilfsblock dann gegen den Komparator. Stell dich dazu auf den Trichter und schau zum ersten Komparator. Wohin der Trichter zeigt, spielt keine Rolle. Dieser Komparator bleibt, wie er ist, seine vordere Fackel ist aus.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Leg 60 Stück Bruchstein in diesen hinteren Trichter. Es müssen genau 60 sein.",
+      "text": "Leg 60 Stück Bruchstein in diesen hinteren Trichter. Ein voller Stapel von 64 geht auch.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Klick schleichend mit dem zweiten Trichter links an den Werker, dann zeigt er hinein. Stell die Eingangstruhe darauf und leg das Material hinein.",
+      "text": "Klick schleichend mit dem zweiten Trichter links an den Werker, dann zeigt er hinein. Steig auf den Werker, stell schleichend die Eingangstruhe auf den Trichter und leg das Material hinein.",
       "layers": [
         3,
         4
@@ -85,7 +85,7 @@
   "pitfalls": [
     "Es geht nur mit Rezepten aus einer einzigen Zutat, die alle neun Felder füllen: Klumpen zu Barren, Barren zu Blöcken, Weizen zu Heuballen, Bambus zu Bambusblöcken.",
     "Leg immer nur eine Sorte hinein und eine Menge, die durch neun teilbar ist. Ein Rest bleibt im Werker liegen, und die nächste Sorte mischt sich dazu.",
-    "Liegen im hinteren Trichter mehr oder weniger als 60 Stück, stimmt der Vergleich nicht mehr. Der Trichter darf auch keine Items von oben bekommen, also stell nichts Fallendes darüber.",
+    "Im hinteren Trichter müssen 46 bis 68 Stück liegen. Mit 45 und mit 69 stellte der Werker im Test nichts her. Der Trichter darf auch keine Items von oben bekommen, sonst wird er zu voll.",
     "Ist die Ausgabetruhe voll, wirft der Werker die Blöcke davor auf den Boden."
   ],
   "blueprintOrigin": {

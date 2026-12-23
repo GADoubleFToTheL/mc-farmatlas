@@ -54,19 +54,19 @@
       ]
     },
     {
-      "text": "Setze die Kolben. Stell dich dafür ins Becken und schau nach außen, dann zeigt jede Stoßfläche nach innen. Dahinter kommt außen je eine Reihe Bruchstein. Fülle danach auch diese Lage mit Wasser, wieder jedes zweite Feld.",
+      "text": "Setze die Kolben. Stell dich dafür ins Becken und schau nach außen, dann zeigt jede Stoßfläche nach innen. Dahinter kommt außen je eine Reihe Bruchstein, und an beiden Enden wachsen die Wände mit. In diese Lage kommen nur zwei Eimer Wasser: Klick am geschlossenen Ende auf die Wand, einmal je Reihe. Den Rest füllt der Strom von selbst. Klick mit dem vollen Eimer nicht auf die Kolben.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Setze auf jeden Kolben einen Beobachter mit dem Gesicht zum Becken. Bau dir dafür draußen einen zwei Blöcke hohen Hilfsturm und schau von dort zum Becken. Fülle die Lage mit Wasser.",
+      "text": "Setze auf jeden Kolben einen Beobachter mit dem Gesicht zum Becken. Bau dir dafür draußen einen zwei Blöcke hohen Hilfsturm und schau von dort zum Becken. Ziehe die Wände an beiden Enden hoch. Fülle dann jedes zweite Feld mit Wasser, indem du auf die Beobachter und die Wand am geschlossenen Ende klickst.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Ziehe die Wände höher und fülle auch hier alles mit Wasser. Hänge dann über jede Pflanze ein Schild an die Wand, mitten in das Wasser hinein.",
+      "text": "Ziehe die Wände höher und fülle auch hier jedes zweite Feld mit Wasser. Hänge dann über jede Pflanze ein Schild an die Wand, mitten in das Wasser hinein.",
       "layers": [
         5
       ]
@@ -85,6 +85,7 @@
     }
   ],
   "pitfalls": [
+    "Kolben nehmen in Bedrock selbst Wasser auf. Klickst du mit dem vollen Eimer auf einen Kolben, steckt das Wasser im Kolben und nicht im Becken, und außen kann es herauslaufen.",
     "Die Schilder sind nötig. Sie tragen den Strom und halten den Seetang klein. Über blankem Wasser blieb der Strom im Test nach einem Block stehen.",
     "Der Schacht über den Trichtern muss von oben bis unten offen sein. Mit einer Schwelle am Ende des Beckens blieb im Test gut ein Viertel der Ernte hängen.",
     "Das Feld am geschlossenen Ende bekommt weder Seetang noch Kolben. Von dort füllt sich das Becken nach jedem Kolbenstoß wieder auf.",
@@ -188,19 +189,19 @@
       "26.71"
     ],
     "date": "2026-12-22",
-    "hours": 2,
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:kelp",
-        "perHour": 79
+        "perHour": 85
       }
     ],
-    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 148 (26.62) und 167 (26.71) Seetang, daneben lag nichts. Zwei Farmen direkt nebeneinander brachten zusammen 327 und 308. Das Becken haben wir zusätzlich wie von Hand mit Eimern gefüllt, auch so lief die Farm."
+    "conditions": "Leerer Server, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4, frisch gepflanzt. Der Wert ist das Mittel aus zehn Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Je Stunde kamen 67 bis 94 Stück in die Truhe, einmal schwammen am Schluss noch sechs im Becken. Zwei Farmen direkt nebeneinander brachten zusammen 327 (26.62) und 308 (26.71) in zwei Stunden. Zusätzlich hat ein Testspieler die Farm Schritt für Schritt mit Eimern gefüllt und gebaut: Sie brachte in der ersten Stunde 80 bis 106 Stück."
   },
   "extras": [
     {
       "item": "minecraft:water_bucket",
-      "count": 29,
+      "count": 24,
       "note": "So viele Füllungen brauchst du mindestens. Leg dir dafür neben der Farm eine unendliche Wasserquelle an."
     },
     {

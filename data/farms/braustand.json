@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "braustand",
+  "name": "Braustand mit zwei Hebeln (halbautomatisch)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:brewing_stand",
+  "tags": [
+    "Trank",
+    "Tränke",
+    "brauen",
+    "Braustand",
+    "Netherwarze",
+    "Lohenstaub",
+    "halbautomatisch",
+    "brewing stand",
+    "potion"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld",
+      "nether",
+      "end"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Der Braustand arbeitet, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "Der obere Trichter reicht die Zutaten der Reihe nach in den Braustand, der linke die Wasserflaschen. So wird ein Trank mit mehreren Stufen fertig, ohne dass du danebenstehst. Unten zieht ein dritter Trichter die Tränke in die Truhe. Er würde auch halbfertige nehmen, deshalb sperrt ihn der rechte Hebel. Der linke Hebel sperrt die Flaschen, damit beim Leeren keine neuen durchrutschen.",
+  "steps": [
+    {
+      "text": "Stell die Truhe für die fertigen Tränke auf und setz dahinter einen Trichter, der in sie zeigt. Rechts neben den Trichter kommt ein Stein mit einem Hebel an der Vorderseite. Leg den Hebel um, damit ist der Trichter gesperrt.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Auf den Trichter kommt der Braustand. Klick schleichend an seine linke Seite und setz dort einen Trichter, der in ihn zeigt. Links davon folgt ein Stein mit dem zweiten Hebel, der bleibt aus. Der Stein ganz unten links ist nur eine Stütze.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Stell die Truhe für die Flaschen auf den linken Trichter. Über den Braustand kommt der dritte Trichter, der nach unten zeigt, und darauf die Truhe für die Zutaten.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Öffne den Braustand und leg Lohenstaub in das Feld für den Brennstoff. Ein Stück reicht für 20 Zutaten.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Leg Wasserflaschen in die linke Truhe. In die obere kommen die Zutaten für einen Durchgang, von jeder ein Stück und in der richtigen Reihenfolge. Für einen langen Trank der Schnelligkeit sind das Netherwarze, Zucker und Redstone.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Sind alle Zutaten verbraucht, schalte erst den linken Hebel an und dann den rechten aus. Die drei Tränke fallen in die Truhe. Danach kommt der rechte wieder an und der linke wieder aus, und die nächsten drei Flaschen rutschen nach.",
+      "layers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Leg immer nur die Zutaten für einen Durchgang ein. Bei mehreren legt der Trichter gleiche Zutaten zusammen, und die Reihenfolge stimmt nicht mehr.",
+    "Leg den Lohenstaub direkt in den Braustand und nicht zu den Flaschen. Im Test blieb er hinter ihnen im Trichter stecken, und es wurde nichts gebraut.",
+    "Schalte den rechten Hebel erst aus, wenn die letzte Zutat verbraucht ist. Jede braucht 20 Sekunden. Sonst holst du halbfertige Tränke heraus.",
+    "Schalte beim Leeren zuerst den linken Hebel an. Sonst laufen die nächsten Wasserflaschen ungebraut in die Truhe."
+  ],
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Üblicher Aufbau mit Trichtern von oben, von der Seite und von unten. Den zweiten Hebel für die Flaschen haben wir ergänzt, weil im Test sonst Wasserflaschen mit in die Truhe liefen."
+  },
+  "extras": [
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1,
+      "note": "Brennstoff, reicht für 20 Zutaten"
+    },
+    {
+      "item": "Wasserflaschen",
+      "count": 3,
+      "note": "für jeden Durchgang drei"
+    },
+    {
+      "item": "Zutaten",
+      "count": 1,
+      "note": "je Durchgang ein Stück von jeder, fast immer zuerst Netherwarze"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Brewing (Rezepte und Dauer)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Brewing",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Brewing Stand (Trichter und Brennstoff)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Brewing_Stand",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 0.2,
+    "measured": [],
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Sechs Durchgänge mit zwei bis vier Zutaten ergaben jeweils drei richtige Tränke: Schnelligkeit, Feuerresistenz, Unsichtbarkeit und Schwäche in der langen Fassung, Stärke II und einen Wurftrank der Heilung II."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 2,
+      "y": 0,
+      "z": 1
+    },
+    "palette": {
+      "h": "minecraft:hopper[facing=south,enabled=false]",
+      "C": "minecraft:chest[facing=south]",
+      "S": "minecraft:stone",
+      "H": "minecraft:lever[face=wall,facing=south,powered=true]",
+      "A": "minecraft:lever[face=wall,facing=south,powered=false]",
+      "B": "minecraft:brewing_stand",
+      "e": "minecraft:hopper[facing=east]",
+      "d": "minecraft:hopper[facing=down]"
+    },
+    "layers": [
+      [
+        "S.hS",
+        "..CH"
+      ],
+      [
+        "SeB.",
+        "A..."
+      ],
+      [
+        ".Cd.",
+        "...."
+      ],
+      [
+        "..C.",
+        "...."
+      ]
+    ]
+  }
+}

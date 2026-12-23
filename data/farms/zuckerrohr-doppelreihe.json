@@ -88,7 +88,7 @@
   ],
   "pitfalls": [
     "Das mittlere Rohr jeder Reihe ist der Auslöser. Fehlt es vor dem Beobachter, bleibt die ganze Reihe stehen.",
-    "Die Kolben klacken im Schnitt alle anderthalb Minuten, auch wenn noch nichts gewachsen ist. Das ist richtig so, denn der Beobachter meldet jede Wachstumsstufe.",
+    "Die Kolben jeder Reihe klacken im Schnitt alle anderthalb Minuten, auch wenn noch nichts gewachsen ist. Das ist richtig so, denn der Beobachter meldet jede Wachstumsstufe.",
     "Mach die Reihen nicht länger als 15 Pflanzen. Das Wasser reicht von beiden Enden genau bis zu den Trichtern in der Mitte. Für mehr Ertrag baust du eine zweite Farm daneben.",
     "Der Kanal muss zwei Blöcke breit sein. In einem Vorversuch mit nur einem Block Wasser kam rund ein Fünftel weniger in der Truhe an, der Rest blieb auf der Erde liegen.",
     "Unter dem Redstone-Staub und hinter den Beobachtern müssen feste, undurchsichtige Blöcke liegen. Glas leitet den Impuls nicht weiter."
@@ -179,14 +179,14 @@
       "26.71"
     ],
     "date": "2026-12-22",
-    "hours": 2,
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:sugar_cane",
-        "perHour": 71
+        "perHour": 68
       }
     ],
-    "conditions": "Zwei Spielstunden auf einem leeren Server mit normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4, frisch gepflanzt. In der Truhe lagen danach 143 (26.62) und 142 (26.71) Zuckerrohr. Liegen blieben dabei höchstens drei Stück."
+    "conditions": "Leerer Server, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4, frisch gepflanzt. Der Wert ist das Mittel aus 14 Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Über zwei Stunden kamen 67 bis 72 Stück je Stunde in die Truhe. In der ersten Stunde sind es weniger, meist rund 60 und einmal nur 43."
   },
   "extras": [
     {

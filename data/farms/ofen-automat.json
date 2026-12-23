@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "ofen-automat",
+  "name": "Ofen-Automat (zwei Öfen mit Truhen)",
+  "category": "sonstiges",
+  "outputs": [],
+  "icon": "minecraft:furnace",
+  "tags": [
+    "Ofen",
+    "schmelzen",
+    "Schmelze",
+    "Superofen",
+    "Eisen schmelzen",
+    "Glas",
+    "Anfänger",
+    "auto smelter",
+    "furnace"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 1,
+  "requirements": {
+    "dimension": [
+      "overworld",
+      "nether",
+      "end"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Öfen arbeiten, solange du in der Nähe bist."
+    },
+    "mobs": [],
+    "simulationDistance": null,
+    "chunkAligned": false
+  },
+  "principle": "In die obere Truhe kommt, was geschmolzen werden soll, in die mittlere der Brennstoff. Die Trichter von oben füllen das Schmelzfeld, die von der Seite das Brennstofffeld. Unten ziehen zwei weitere Trichter die fertigen Items heraus und legen sie in die untere Truhe. Beide Öfen teilen sich alle drei Doppeltruhen. Die Erfahrung sammelt sich dabei im Ofen.",
+  "steps": [
+    {
+      "text": "Stell die untere Doppeltruhe auf und setz dahinter zwei Trichter. Klick dafür schleichend an die Rückseite der Truhe, dann zeigen sie hinein.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Auf jeden der beiden Trichter kommt ein Ofen. Seine Vorderseite zeigt nach hinten, weg von den Truhen. Geh dann auf die andere Seite, klick schleichend an die Rückseite jedes Ofens und setz dort einen Trichter, der in ihn zeigt. Er sitzt genau über der unteren Truhe.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Stell die mittlere Doppeltruhe auf diese beiden Trichter. Oben auf jeden Ofen kommt ein Trichter, der nach unten zeigt, und darauf die obere Doppeltruhe.",
+      "layers": [
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Leg Brennstoff in die mittlere Truhe und in die obere, was du schmelzen willst. Fertiges liegt in der unteren.",
+      "layers": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Hol dir ab und zu die Erfahrung: Bau beide Öfen mit einer Spitzhacke ab und setz sie gleich wieder ein. Was sich angesammelt hat, fällt dabei als Kugeln heraus.",
+      "layers": [
+        2
+      ]
+    }
+  ],
+  "pitfalls": [
+    "In die mittlere Truhe gehört nur Brennstoff. Alles andere bleibt im Trichter stecken und blockiert ihn.",
+    "Klick beim Setzen von Trichtern und Öfen immer schleichend. Sonst öffnest du nur die Truhe oder den Ofen.",
+    "Nimm für Erze statt der Öfen Schmelzöfen und für Essen Räucheröfen, wenn es schneller gehen soll. Laut Wiki sind beide doppelt so schnell. Gemessen haben wir nur mit normalen Öfen."
+  ],
+  "blueprintOrigin": {
+    "kind": "quelle",
+    "note": "Nach dem freien Plan „Basic auto smelter“ im Minecraft Wiki, zweimal nebeneinander gesetzt. Die Truhen sind zu Doppeltruhen verbunden."
+  },
+  "extras": [
+    {
+      "item": "Brennstoff",
+      "count": 1,
+      "note": "eine Kohle reicht für 8 Items, ein getrockneter Seetangblock für 20"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Hopper – Basic auto smelter",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Hopper",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Smelting (Dauer, Brennstoff, Erfahrung)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Smelting",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 2,
+    "measured": [],
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis: Aus Roheisen, Kartoffeln und Sand wurden in einer Stunde jeweils 718 fertige Items. Das ist das volle Tempo zweier Öfen. Verbraucht waren danach rund 90 Kohle oder 36 getrocknete Seetangblöcke. Auch die Erfahrung war noch da: Beim Abbau der Öfen fiel sie heraus."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "palette": {
+      "r": "minecraft:chest[facing=west,type=right]",
+      "l": "minecraft:chest[facing=west,type=left]",
+      "d": "minecraft:hopper[facing=down]",
+      "e": "minecraft:hopper[facing=east]",
+      "w": "minecraft:hopper[facing=west]",
+      "F": "minecraft:furnace[facing=east]"
+    },
+    "layers": [
+      [
+        "rw",
+        "lw"
+      ],
+      [
+        "eF",
+        "eF"
+      ],
+      [
+        "rd",
+        "ld"
+      ],
+      [
+        ".r",
+        ".l"
+      ]
+    ]
+  }
+}

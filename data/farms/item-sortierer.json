@@ -61,7 +61,7 @@
       ]
     },
     {
-      "text": "Jetzt die Filtertrichter: Sie sitzen auf den unteren Trichtern und zeigen nach hinten, nicht nach unten. Setz dafür an die Stelle des Komparators erst einen Hilfsblock, klick mit dem Trichter an seine Vorderseite und tausch den Hilfsblock dann gegen den Komparator. Den Komparator setzt du von vorn, dann liest er den Filtertrichter. Dahinter kommen zwei Reihen Redstone-Staub.",
+      "text": "Jetzt die Filtertrichter: Sie sitzen auf den unteren Trichtern und zeigen nach hinten, nicht nach unten. Setz dafür an die Stelle des Komparators erst einen Hilfsblock, klick mit dem Trichter an seine Vorderseite und tausch den Hilfsblock dann gegen den Komparator. Den Komparator setzt du von vorn, dann liest er den Filtertrichter. Stell dich dazu auf den Filtertrichter, vom Fass aus verdeckt er dir die Stelle. Dahinter kommen zwei Reihen Redstone-Staub.",
       "layers": [
         4
       ]
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "text": "Stell die Restkiste auf ihren Stein. Häng dann sechs Trichter von rechts nach links aneinander, jeder zeigt zum nächsten und der erste in die Kiste. Auf die Platte kommen Komparator und Repeater, beide von vorn gesetzt, dahinter ein Stein. Links daneben liegen zwei Redstone-Staub, und der Stein davor berührt den ersten Trichter der Reihe.",
+      "text": "Stell die Restkiste auf ihren Stein. Häng dann schleichend sechs Trichter von rechts nach links aneinander, jeder zeigt zum nächsten und der erste in die Kiste. Auf die Platte kommen Komparator und Repeater, beide von vorn gesetzt, dahinter ein Stein. Links daneben liegen zwei Redstone-Staub, und der Stein davor berührt den ersten Trichter der Reihe.",
       "layers": [
         5
       ]
@@ -85,13 +85,13 @@
       ]
     },
     {
-      "text": "Stell zuletzt die Eingangstruhe auf den linken Trichter und leg zum Testen von jeder Sorte drei Stück hinein. Eines bleibt im unteren Trichter hängen, die anderen liegen kurz darauf im richtigen Fass.",
+      "text": "Stell zuletzt schleichend die Eingangstruhe auf den linken Trichter und leg zum Testen von jeder Sorte drei Stück hinein. Eines bleibt im unteren Trichter hängen, die anderen liegen kurz darauf im richtigen Fass.",
       "layers": [
         6
       ]
     },
     {
-      "text": "Für mehr Sorten setzt du rechts vor der Restkiste beliebig viele gleiche Module an und verlängerst die obere Trichterreihe.",
+      "text": "Für mehr Sorten setzt du zwischen dem letzten Modul und der Restkiste weitere gleiche Module ein und verlängerst die obere Trichterreihe.",
       "layers": [
         2,
         3,

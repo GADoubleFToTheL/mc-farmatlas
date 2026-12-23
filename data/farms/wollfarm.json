@@ -83,13 +83,13 @@
       ]
     },
     {
-      "text": "Stell dich zwei Blöcke vor die Mitte und setz den Werfer auf den Beobachter, seine Öffnung zeigt zum Platz des Schafs. Leg neun Scheren hinein, für den Anfang reicht auch eine. Stell die Fackel auf: Gras wächst nur bei Licht nach, ohne sie steht die Farm nachts still.",
+      "text": "Stell dich auf den Block zwischen Leiter und Mitte und setz den Werfer auf den Beobachter, seine Öffnung zeigt zum Platz des Schafs. Leg neun Scheren hinein, für den Anfang reicht auch eine. Stell die Fackel auf: Gras wächst nur bei Licht nach, ohne sie steht die Farm nachts still.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Jetzt kommt das Schaf. Bau das Glas zuerst nur gegenüber vom Werfer und lass die beiden Seiten offen. Geh mit Weizen in der Hand durch die Lücke, das Schaf läuft dir nach. Steht es auf dem mittleren Block, schließ beide Seiten zwei Lagen hoch. Mit einer Leine geht es noch leichter.",
+      "text": "Jetzt kommt das Schaf. Bau das Glas zuerst nur gegenüber vom Werfer und lass die beiden Seiten offen. Geh mit Weizen in der Hand durch die Lücke, das Schaf läuft dir nach. Bleib zwei Blöcke hinter dem mittleren Block stehen, dann hält es genau darauf. Schließ jetzt beide Seiten zwei Lagen hoch und leg den Weizen weg. Mit einer Leine geht es noch leichter.",
       "layers": [
         4,
         5
@@ -101,6 +101,7 @@
   ],
   "pitfalls": [
     "Die Trichterlore muss genau unter dem Schaf stehen. Ein normaler Trichter saugt nicht durch einen vollen Block hindurch, dann bleibt die Wolle liegen.",
+    "Steh nicht mit Weizen in der Hand neben der Farm. Das Schaf schaut dann nur zu dir und frisst nicht. Im Test kam so in 20 Minuten eine Wolle an, ohne Weizen waren es 17.",
     "Lass rundherum Gras stehen. Mit drei statt sieben Grasblöcken als Nachbarn kam im Test nur ein Drittel der Wolle an, weil die Erde viel langsamer zuwächst.",
     "Eine Schere hält 238 Schuren. Neun Scheren reichen damit für rund 100 Spielstunden. Danach steht die Farm still, bis du neue in den Werfer legst.",
     "Zeigt der Beobachter in die falsche Richtung, passiert nichts. Sein Gesicht schaut zum mittleren Block, der rote Punkt nach hinten.",
@@ -220,6 +221,11 @@
     {
       "item": "minecraft:hopper_minecart",
       "count": 1
+    },
+    {
+      "item": "minecraft:shears",
+      "count": 9,
+      "note": "in den Werfer; eine reicht für den Anfang"
     },
     {
       "item": "minecraft:wheat",

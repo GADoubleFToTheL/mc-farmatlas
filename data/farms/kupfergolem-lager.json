@@ -50,28 +50,28 @@
       ]
     },
     {
-      "text": "Stell an beiden langen Seiten je zwei Doppeltruhen auf, die Vorderseiten zeigen in den Raum. Dazwischen und in die Ecken kommen Fichtenstämme. Darüber folgt dieselbe Reihe noch einmal. Höher darf keine Truhe stehen, dort kommt der Golem nicht mehr heran.",
+      "text": "Stell an beiden langen Seiten je zwei Doppeltruhen auf, die Vorderseiten zeigen in den Raum. Dazwischen und in die Ecken kommen Fichtenstämme. Darüber folgt dieselbe Reihe noch einmal. Halte dabei Schleichen gedrückt, sonst öffnest du die untere Truhe. Höher darf keine Truhe stehen, dort kommt der Golem nicht mehr heran.",
       "layers": [
         2,
         3
       ]
     },
     {
-      "text": "Schließ die beiden schmalen Seiten mit Glas. In die Mitte der einen kommt das Zauntor, das kann der Golem nicht öffnen. In der Mitte der anderen bleibt der Platz für die Kupfertruhe frei, und auch das Feld darüber.",
+      "text": "Schließ die beiden schmalen Seiten mit Glas. In die Mitte der einen kommt das Zauntor, das kann der Golem nicht öffnen. In die Mitte der anderen kommt oben Glas und unten vorerst irgendein Block. Dort steht später die Kupfertruhe.",
       "layers": [
         2,
         3
       ]
     },
     {
-      "text": "Bau den Golem genau dort: Setz einen Kupferblock hin und von innen einen geschnitzten Kürbis obendrauf. Der Kürbis wird zum Golem, und aus dem Kupferblock wird die Kupfertruhe. Klick den Golem mit einer Honigwabe an, damit er nicht erstarrt. Danach kommt das Glas über die Truhe.",
+      "text": "Bau den Golem mitten im geschlossenen Raum: Setz einen Kupferblock hin und einen geschnitzten Kürbis obendrauf. Der Kürbis wird zum Golem, und aus dem Kupferblock wird die Kupfertruhe. Klick den Golem mit einer Honigwabe an, damit er nicht erstarrt. Ist er heruntergesprungen, brich die Kupfertruhe mit einer Spitzhacke aus Stein oder besser ab und stell sie anstelle des Blocks in die Glaswand, Vorderseite nach innen.",
       "layers": [
         2,
         3
       ]
     },
     {
-      "text": "Leg in jede Doppeltruhe ein Stück der Sorte, die dort hinein soll. Danach füllst du die Kupfertruhe mit allem, was sortiert werden muss.",
+      "text": "Leg in jede Doppeltruhe ein Stück der Sorte, die dort hinein soll. Danach füllst du die Kupfertruhe mit allem, was sortiert werden muss, gehst hinaus und machst das Tor zu.",
       "layers": [
         2,
         3
@@ -79,9 +79,11 @@
     }
   ],
   "pitfalls": [
+    "Bau den Golem nicht direkt in der Lücke der Glaswand. Im Test blieb er dort lange auf der Truhe stehen und sprang zweimal nach draußen.",
+    "Bleib nicht im Raum stehen, während er arbeitet. Stand der Testspieler neben der Kupfertruhe, kam der Golem nicht an ihm vorbei und lieferte nichts mehr ab.",
     "Jede Sorte braucht eine Truhe, in der sie schon liegt, oder eine leere. Im Test genügte ein einziger Block Erde ohne passenden Platz: Der Golem trug ihn eine Viertelstunde herum und sortierte nichts mehr. Klick ihn dann mit leerer Hand an, und er lässt das Item fallen.",
     "Ohne Wachs läuft der Golem grün an und erstarrt laut Wiki nach gut 21 Stunden zur Statue. Eine Honigwabe verhindert das. Die Kupfertruhe wird auch grün, der Golem benutzt sie trotzdem weiter.",
-    "Reicht dir das Tempo nicht, bau weitere Golems in denselben Raum. Im Test schafften zwei rund 4.900 Items pro Stunde und vier rund 8.200. Die Kupfertruhen, die dabei entstehen, kannst du wieder abbauen.",
+    "Reicht dir das Tempo nicht, bau weitere Golems in denselben Raum. Im Test schafften zwei rund 4.900 Items pro Stunde und vier rund 8.000. Die Kupfertruhen, die dabei entstehen, kannst du wieder abbauen.",
     "Der Golem füllt nur normale Truhen und Redstone-Truhen. Fässer, Endertruhen und Shulker-Kisten beachtet er nicht.",
     "Leg in Bedrock keine Stufen oder Falltüren über die Truhen, sonst bleibt der Golem stehen (MCPE-228987). Dach und Licht sind im Plan nicht eingezeichnet."
   ],
@@ -123,7 +125,7 @@
     "date": "2026-12-22",
     "hours": 1,
     "measured": [],
-    "conditions": "Geprüft wurde die Funktion. In die Kupfertruhe kamen 1.536 Items aus acht Sorten. Nach einer halben Stunde hatte ein einzelner Golem auf beiden Versionen 1.376 davon verteilt, das sind rund 2.750 pro Stunde. Kein einziges lag in der falschen Truhe. Auch der Bau aus Kupferblock und Kürbis lief auf beiden Versionen wie beschrieben."
+    "conditions": "Geprüft wurde die Funktion. In die Kupfertruhe kamen 1.536 Items aus acht Sorten. Nach einer halben Stunde hatte ein einzelner Golem auf beiden Versionen 1.360 davon verteilt, das sind rund 2.700 pro Stunde. Kein einziges lag in der falschen Truhe. Auch der Bau aus Kupferblock und Kürbis und das Umsetzen der Kupfertruhe liefen auf beiden Versionen wie beschrieben."
   },
   "rate": null,
   "status": "ungeprueft",

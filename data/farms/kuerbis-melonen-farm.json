@@ -56,7 +56,7 @@
       ]
     },
     {
-      "text": "Lege auf jeden zweiten Trichter einen Block Erde, angefangen direkt neben der Truhe: schleichen und auf den Trichter klicken. In die vier Lücken dazwischen kommt je ein Eimer Wasser. Der Platz direkt über der Truhe bleibt leer, sonst geht sie nicht auf.",
+      "text": "Lege auf jeden zweiten Trichter einen Block Erde, angefangen direkt neben der Truhe: schleichen und auf den Trichter klicken. In die vier Lücken dazwischen kommt je ein Eimer Wasser. Klick dafür auf die Seite der Erde daneben, nicht auf den Trichter. Der Platz direkt über der Truhe bleibt leer, sonst geht sie nicht auf.",
       "layers": [
         2
       ]
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "text": "Decke das Beet mit Glas ab. Lege Redstone-Staub auf die äußeren Mauern und die Querwand. Setze den Beobachter so, dass sein Gesicht zum Detektor zeigt, und als Letztes den Tageslicht-Detektor.",
+      "text": "Setze zuerst den Beobachter auf den vorderen der beiden Blöcke an der Querwand. Stell dich dafür auf die Querwand und schau vom Beet weg, dann zeigt sein Gesicht zum Platz für den Detektor. Decke danach das Beet mit Glas ab. Lege Redstone-Staub auf die äußeren Mauern und die Querwand. Als Letztes kommt der Tageslicht-Detektor auf den hinteren Block.",
       "layers": [
         4
       ]
@@ -96,6 +96,7 @@
     "Der Tageslicht-Detektor braucht freien Himmel. In einer Höhle oder unter einem Dach kommt nie ein Impuls.",
     "Nachts macht der Takt gut sieben Minuten Pause. Was dann reif wird, holen die Kolben am Morgen.",
     "Lauf und spring nicht auf dem Ackerboden herum, sonst wird er wieder zu Erde. Hacke und pflanze deshalb von den Mauern aus.",
+    "Ein Trichter nimmt in Bedrock selbst Wasser auf, wenn du ihn beim Schleichen mit dem Eimer anklickst. Dann bleibt das Feld darüber trocken.",
     "Die ersten Früchte lassen auf sich warten, denn die Pflanzen müssen erst auswachsen. Knochenmehl hilft dabei, auf die Früchte selbst wirkt es nicht.",
     "Beide Sorten landen in derselben Truhe. Leere sie ab und zu, sonst stauen sich die Trichter."
   ],
@@ -187,18 +188,18 @@
       "26.71"
     ],
     "date": "2026-12-22",
-    "hours": 2,
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:melon_slice",
-        "perHour": 153
+        "perHour": 150
       },
       {
         "item": "minecraft:pumpkin",
-        "perHour": 24
+        "perHour": 20
       }
     ],
-    "conditions": "Zwei Spielstunden auf einem leeren Server mit Tag und Nacht, klarem Wetter, normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4. Die Pflanzen waren zu Beginn schon ausgewachsen. In der Truhe lagen danach 298 Melonenscheiben und 53 Kürbisse (26.62) sowie 313 und 44 (26.71)."
+    "conditions": "Leerer Server mit Tag und Nacht, klarem Wetter, normaler Wachstumsgeschwindigkeit und Simulationsdistanz 4. Die Pflanzen waren zu Beginn schon ausgewachsen. Der Wert ist das Mittel aus zehn Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Je Stunde waren es 122 bis 164 Melonenscheiben und 17 bis 27 Kürbisse. Mit frisch gesäten Kernen kamen in der ersten Stunde nur rund 40 Scheiben und 7 Kürbisse zusammen."
   },
   "extras": [
     {

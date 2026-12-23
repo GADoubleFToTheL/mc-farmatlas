@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "id": "spawner-xp-farm",
+  "name": "XP-Farm am Zombie- oder Skelett-Spawner (Fallschacht)",
+  "category": "mobs-xp",
+  "outputs": [
+    "farmatlas:xp",
+    "minecraft:rotten_flesh",
+    "minecraft:bone",
+    "minecraft:arrow"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "tags": [
+    "Spawner",
+    "Verlies",
+    "Dungeon",
+    "Zombie",
+    "Skelett",
+    "XP",
+    "Erfahrung",
+    "Knochen",
+    "Pfeile",
+    "mob spawner",
+    "xp farm",
+    "skeleton",
+    "zombie",
+    "grinder"
+  ],
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": "Der Spawner muss mindestens 20 Blöcke über dem Grundgestein liegen, so tief reicht die Farm.",
+    "specialLocation": "Ein Zombie- oder Skelett-Spawner in einem Verlies. Für Spinnen ist der Schacht zu schmal.",
+    "afk": {
+      "required": true,
+      "distance": "auf der vorderen Truhe, dicht vor der Treppe, 17 Blöcke unter dem Spawner",
+      "note": "Du schlägst selbst zu. Erfahrung gibt es nur, wenn der Treffer von dir kommt."
+    },
+    "mobs": [],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "Der Spawner setzt alle 10 bis 40 Sekunden bis zu vier Monster in den dunklen Raum, solange du nah genug bist. Wasser aus zwei Ecken schiebt sie zu einem Loch am anderen Ende. Dort fallen sie fast 16 Blöcke tief und verlieren 12 ihrer 20 Lebenspunkte, der Sturz allein tötet sie nicht. Unten stehen sie in einer engen Zelle mit einem niedrigen Schlitz: Du triffst ihre Beine, sie kommen nicht heraus. Eine umgedrehte Treppe über dem Schlitz lässt dich bis in die hinteren Ecken sehen. Mit einem passenden Schwert reicht ein Hieb. Zwei Trichter unter der Zelle bringen die Beute in die Doppeltruhe unter dir, die Erfahrung fliegt durch den Schlitz zu dir.",
+  "steps": [
+    {
+      "text": "Mach zuerst den Spawner aus: Steck Fackeln an alle Seiten und oben auf den Spawner und leuchte den ganzen Raum aus. Im Hellen entsteht nichts. Bau den Spawner auf keinen Fall ab, du bekommst ihn nicht zurück.",
+      "layers": [
+        19
+      ]
+    },
+    {
+      "text": "Bring den Raum auf das Maß im Plan: innen 6 mal 7 Blöcke, mit dem Spawner als festem Punkt. Die Höhe eines Verlieses passt schon. Ist es innen nur 5 breit, grab die Wände zurück. Ist es 7 breit, mauer die Wand auf der Seite des Lochs einen Block weiter innen neu. Schließ alle Zugänge bis auf deinen eigenen. Vorhandener Stein darf überall stehen bleiben, wo der Plan Bruchstein zeigt.",
+      "layers": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "text": "Nimm den Boden des Verlieses eine Ebene tief heraus, das wird das Wasserbecken. Nur der Block unter dem Spawner bleibt stehen. Die Ebene darunter muss bis auf das Loch dicht sein.",
+      "layers": [
+        17,
+        18
+      ]
+    },
+    {
+      "text": "Zähl jetzt genau. Die Truhenhälfte direkt vor der Zelle ist der Startblock und liegt senkrecht unter dem Spawner, 18 Blöcke tiefer. Grab dir von der Seite einen Gang mit Treppe dorthin und höhl den kleinen Raum aus. Der offene Durchgang im Plan ist dein Eingang. Stell eine Fackel in die Ecke.",
+      "layers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Setz die Doppeltruhe in den Boden, die zweite Hälfte liegt laut Plan daneben. Über beiden Hälften bleibt Luft, sonst geht der Deckel nicht auf. Hinter die Truhe kommen zwei Trichter: Der erste zeigt in die Truhe, der zweite in den ersten. Beim Setzen schleichen, sonst öffnet sich nur die Truhe.",
+      "layers": [
+        1
+      ]
+    },
+    {
+      "text": "Leg auf beide Trichter eine Eisenfalltür, geschlossen und flach auf dem Boden. Über die vordere kommt eine umgedrehte Bruchsteintreppe: Schau von der Truhe aus zur Zelle und setz sie an die Decke, die hohe Seite zeigt dann zur Zelle. Der Schlitz ist dort so niedrig, dass auch kleine Zombies nicht durchpassen.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Grab über der hinteren Falltür den Schacht nach oben, einen Block breit, bis er im Loch des Beckens endet. Stößt du auf eine Höhle, mauer die Wand dort zu. Im Schacht darf kein Wasser und kein Vorsprung sein.",
+      "layers": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "text": "Geh wieder nach oben und kipp in die beiden Ecken je einen Eimer Wasser. Es läuft von selbst bis an den Rand des Lochs und bleibt dort stehen.",
+      "layers": [
+        18
+      ]
+    },
+    {
+      "text": "Nimm die Fackeln im Raum ab, die am Spawner zuletzt. Geh zügig hinaus und mauer deinen Eingang zu. Der Raum muss oben und an den Seiten ganz dicht und dunkel sein.",
+      "layers": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "text": "Stell dich unten auf die vordere Truhe, dicht an die Treppe, und ziel schräg nach unten durch den Schlitz auf die Beine. Nach kurzer Zeit kommen die ersten Monster an.",
+      "layers": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Die Tiefe entscheidet. Mit den Füßen 17 Blöcke unter dem Spawner lief er im Test, mit 18 Blöcken kam kein einziges Monster mehr.",
+    "Ein Hieb reicht nur mit dem richtigen Schwert. Bei Zombies ging es im Test mit Netherit, Diamant mit Schärfe I, Eisen mit Schärfe II und Stein mit Schärfe III. Skelette sterben schon mit Diamant oder mit Eisen und Schärfe I. Mit einem einfachen Eisenschwert brauchst du zwei Hiebe, bei Zombies mit Rüstung auch mal mehr.",
+    "Lass die Eisenfalltür in der Zelle nicht weg. Ohne sie fallen die Erfahrungskugeln in die Mulde des Trichters und bleiben dort liegen, im Test kam nur etwa ein Viertel der Erfahrung an.",
+    "Kleine Zombies stehen gern in einer hinteren Ecke der Zelle. Ziel dort tief und schräg hinein. Wer waagerecht in die Mitte schlägt, trifft sie nicht, im Test sammelten sich so nach und nach ein Dutzend an. Vom Boden vor der Truhe aus sind die Ecken knapp außer Reichweite, von der Truhe aus nicht.",
+    "Eine vergessene Fackel oder ein Spalt zum Tageslicht im Spawner-Raum bremst die Farm oder hält sie ganz an. Auf friedlich entstehen gar keine Monster.",
+    "Am Skelett-Spawner füllen Bögen und Rüstungsteile die Truhe schnell, denn sie lassen sich nicht stapeln. Im Test war die Doppeltruhe vor Ablauf einer Stunde voll, danach blieb Beute in der Zelle liegen. Räum sie jede halbe Stunde aus."
+  ],
+  "editionNotes": {
+    "bedrock": "In Bedrock läuft der Spawner noch, wenn deine Füße 17 Blöcke unter ihm sind. In Java wird ab den Füßen gerechnet, dort stehst du an dieser Stelle zu tief. Deshalb ist der Plan nur für Bedrock eingetragen."
+  },
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 4,
+      "y": 0,
+      "z": 4
+    },
+    "palette": {
+      "#": "minecraft:cobblestone",
+      "c": "minecraft:chest[facing=west,type=right]",
+      "h": "minecraft:hopper[facing=west]",
+      "d": "minecraft:chest[facing=west,type=left]",
+      "t": "minecraft:torch",
+      "k": "minecraft:iron_trapdoor[facing=west,half=bottom,open=false]",
+      "v": "minecraft:cobblestone_stairs[facing=east,half=top]",
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "5": "minecraft:water[level=5]",
+      "6": "minecraft:water[level=6]",
+      "7": "minecraft:water[level=7]",
+      "x": "minecraft:spawner"
+    },
+    "layers": [
+      [
+        "........",
+        "........",
+        "########",
+        "########",
+        "####chh#",
+        "####d###",
+        "########",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "########",
+        "#t..####",
+        ".....kk#",
+        "#....###",
+        "########",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "########",
+        "#...####",
+        ".....v.#",
+        "#....###",
+        "########",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "######..",
+        "#######.",
+        "######.#",
+        "#######.",
+        "######..",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "........",
+        "........",
+        "........",
+        "......#.",
+        ".....#.#",
+        "......#.",
+        "........",
+        "........",
+        "........"
+      ],
+      [
+        "########",
+        "########",
+        "########",
+        "########",
+        "######.#",
+        "########",
+        "########",
+        "########",
+        "########"
+      ],
+      [
+        "########",
+        "#W12345#",
+        "#123456#",
+        "#234567#",
+        "#345#7.#",
+        "#234567#",
+        "#123456#",
+        "#W12345#",
+        "########"
+      ],
+      [
+        "########",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#...x..#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "########"
+      ],
+      [
+        "########",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "########"
+      ],
+      [
+        "########",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "########"
+      ],
+      [
+        "########",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "#......#",
+        "########"
+      ],
+      [
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########",
+        "########"
+      ]
+    ]
+  },
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung der bekannten Fallschacht-Farm am Spawner. Das Minecraft Wiki beschreibt das Prinzip (Wasser aus zwei Ecken, Fallschacht, Schlitz zum Zuschlagen), aber ohne Schichtplan. Maße, Schlitz und Trichter sind selbst entworfen und im Spiel geprüft. Der Schacht ist kürzer als die 22 Blöcke im Wiki, weil du sonst zu weit vom Spawner weg stehst."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 2,
+      "note": "für die beiden Quellen"
+    },
+    {
+      "item": "Schwert",
+      "count": 1,
+      "note": "am besten mit Schärfe, siehe Stolperfallen"
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 16,
+      "note": "nur während des Bauens, damit der Spawner still bleibt"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Monster spawner traps (Flow trap, Experience trap)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Monster_spawner_traps",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Monster Spawner (Reichweite und Spawnregeln)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Monster_Spawner",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "status": "ungeprueft",
+  "rate": null,
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-22",
+    "hours": 2,
+    "measured": [
+      {
+        "item": "farmatlas:xp",
+        "perHour": 1900
+      }
+    ],
+    "conditions": "Je eine Spielstunde pro Version, einmal mit Zombie-Spawner und einmal mit Skelett-Spawner. Die 1.900 Erfahrungspunkte sind das Mittel aus allen vier Läufen. Im Einzelnen: Zombies 351 Tötungen, 1.977 Erfahrungspunkte und 349 verrottetes Fleisch pro Stunde. Skelette 344 Tötungen, 1.817 Erfahrungspunkte, 234 Knochen und 236 Pfeile pro Stunde. Bei den Skeletten war die Doppeltruhe am Ende voll, darum fehlt dort ein Teil der Beute. Der Testspieler stand die ganze Zeit auf der vorderen Truhe und schlug mit einem Diamantschwert mit Schärfe I zweimal pro Sekunde gezielt auf alles, was er durch den Schlitz sehen konnte. Er nahm keinen Schaden. Leere Welt, Schwierigkeit normal, Simulationsdistanz 4 Chunks. Deine Zahlen hängen davon ab, wie fleißig du zuschlägst."
+  }
+}

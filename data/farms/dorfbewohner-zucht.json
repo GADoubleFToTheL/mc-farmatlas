@@ -45,7 +45,7 @@
   "principle": "Zwei Dorfbewohner wohnen oben im Turm, alle zehn Betten stehen unten im Zimmer. Haben die beiden genug zu essen und ist ein Bett frei, bekommen sie ein Kind. Vorn am Turm ist ein Spalt von einem Block Höhe: Kinder passen hindurch und fallen zwei Blöcke tief ins Zimmer, Erwachsene bleiben oben. Zurück kommt niemand, denn zwei Blöcke sind zum Springen zu hoch. Zwei Betten gehören den Eltern, die übrigen acht reichen für acht Kinder. Sind alle vergeben, hört es von selbst auf.",
   "steps": [
     {
-      "text": "Such dir einen ebenen Platz von 8 × 11 Blöcken. Ebene 1 ist der Boden, dort füllst du nur Löcher. Steht hinter dem Turm ein Hang von zwei Blöcken Höhe, kannst du die Eltern später einfach hineinschieben.",
+      "text": "Such dir einen ebenen Platz von 8 × 11 Blöcken. Ebene 1 ist der Boden, dort füllst du nur Löcher. Steht hinter dem Turm ein Hang von vier Blöcken Höhe, sparst du dir später die Rampe.",
       "layers": [
         1
       ]
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "text": "Setze die Turmwände auf den Sockel, innen bleiben 2 × 2 Blöcke. Die Vorderwand sitzt nur in der oberen Reihe und hängt zwischen den Pfeilern, einen Block vor der Kante des Sockels. Darunter bleibt der Spalt. Lass die Rückwand zunächst offen.",
+      "text": "Setze die Turmwände auf den Sockel, innen bleiben 2 × 2 Blöcke. Die Vorderwand sitzt nur in der oberen Reihe und hängt zwischen den Pfeilern, einen Block vor der Kante des Sockels. Darunter bleibt der Spalt.",
       "layers": [
         4,
         5
@@ -88,10 +88,11 @@
       ]
     },
     {
-      "text": "Hole zwei Dorfbewohner auf den Turm. Am einfachsten geht es mit einer Lore: Leg hinter den Turm eine Rampe aus zwei Stufen Erde mit Schienen und einer Antriebsschiene, fahr jeden einzeln hinauf und zerschlag oben die Lore. Schließ dann die Rückwand und räum die Rampe weg.",
+      "text": "Bring zwei Dorfbewohner mit zwei Loren über die Rückwand. Bau dafür hinter dem Turm eine Treppe aus Erde, 4, 3, 2 und 1 Block hoch, und leg Schienen darauf bis auf die Mauerkante. An den Fuß kommen zwei Antriebsschienen hintereinander: die erste flach mit einem Block dahinter, die zweite steigt schon an. Setz den Dorfbewohner in die Lore auf der flachen Schiene und stell eine Redstone-Fackel daneben, dann fährt sie los und fällt oben in den Turm. Bleibt die erste an der Kante hängen, schiebt die zweite sie hinein. Zerschlag drinnen beide Loren, ohne die Dorfbewohner zu treffen, und räum Schienen und Treppe weg.",
       "layers": [
         4,
-        5
+        5,
+        6
       ]
     },
     {
@@ -108,6 +109,7 @@
     }
   ],
   "pitfalls": [
+    "Brich für die Eltern kein Loch in die Rückwand. Im Test lief dort jedes Mal einer der beiden wieder hinaus, bevor die Lücke zu war. Über die Mauer hat es mit beiden geklappt.",
     "Abgeholte Dorfbewohner behalten ihr Bett, solange sie geladen sind. Im Test standen acht von ihnen 55 Blöcke entfernt, und in acht Minuten Tageslicht kam trotz Futter kein einziges neues Kind. Nach dem Abbrechen und Aufstellen der Betten ging es sofort weiter.",
     "Der Sockel darf nicht bis unter die Vorderwand reichen. Im ersten Versuch gab es dort eine Stufe im Spalt: Auf beiden Versionen blieb ein Kind darauf stehen und erstickte, als es erwachsen wurde.",
     "Stell kein Bett in den Turm. Ein Kind könnte dort sein Bett finden, oben bleiben und als Erwachsener nicht mehr durch den Spalt passen.",
@@ -237,8 +239,28 @@
     },
     {
       "item": "minecraft:minecart",
+      "count": 2,
+      "note": "für die Eltern"
+    },
+    {
+      "item": "minecraft:rail",
+      "count": 5,
+      "note": "für die Rampe, du bekommst sie zurück"
+    },
+    {
+      "item": "Antriebsschienen",
+      "count": 2,
+      "note": "für die Rampe, eine allein war im Test zu schwach"
+    },
+    {
+      "item": "minecraft:redstone_torch",
       "count": 1,
-      "note": "mit einigen Schienen, um die Eltern hochzubringen"
+      "note": "schaltet die Antriebsschienen ein"
+    },
+    {
+      "item": "minecraft:dirt",
+      "count": 11,
+      "note": "für die Rampe, zusätzlich zum Plan"
     },
     {
       "item": "Boot",
@@ -269,6 +291,6 @@
     "date": "2026-12-22",
     "hours": 2,
     "measured": [],
-    "conditions": "Je eine Spielstunde auf beiden Versionen, jedes Mal 16 Kinder in zwei Durchgängen zu 8, der erste mit 40 Broten, der zweite mit 160 Karotten. Alle landeten unten im Zimmer, keines starb. Nach 27 und 50 Minuten wurden die Dorfbewohner im Zimmer per Befehl 55 Blöcke weit weggesetzt und die Betten neu aufgestellt. Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt."
+    "conditions": "Je eine Spielstunde auf beiden Versionen, jedes Mal 16 Kinder in zwei Durchgängen zu 8, der erste mit 40 Broten, der zweite mit 160 Karotten. Alle landeten unten im Zimmer, keines starb. Nach 27 und 50 Minuten wurden die Dorfbewohner im Zimmer per Befehl 55 Blöcke weit weggesetzt und die Betten neu aufgestellt. Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt. Der Weg der Eltern über die Rampe lief auf jeder Version zweimal, danach kamen jeweils acht Kinder."
   }
 }

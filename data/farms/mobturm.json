@@ -63,7 +63,7 @@
       ]
     },
     {
-      "text": "Zieh den Schacht hoch bis Ebene 30. Ein Teil der Gerüstbau-Blöcke, die du später oben einbaust, dient dir außen als Aufstieg. Spar nicht an der Höhe: Hexen halten mehr aus als andere Monster und sterben erst bei etwa 29 Blöcken Fall.",
+      "text": "Zieh den Schacht hoch bis Ebene 30. Ein Teil der Gerüstbau-Blöcke, die du später oben einbaust, dient dir außen als Aufstieg. Für die Etagen brauchst du dann eine zweite Säule, die außen an ihrem Rand vorbeiführt. Spar nicht an der Höhe: Hexen halten mehr aus als andere Monster und sterben erst bei etwa 29 Blöcken Fall.",
       "layers": [
         3,
         4,
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "text": "Gieß das Wasser von der Mauer aus, dann spült es dich nicht in den Schacht. Entlang der beiden Mauern, die parallel zur Rinne laufen, kommt je eine Reihe von 18 Quellen oben auf das Gerüst. In die Rinne kommen an beiden Enden zwei Quellen auf den Boden. Kurz vor dem Loch hört das Wasser von selbst auf.",
+      "text": "Deck das Loch zuerst mit vier Blöcken ab, sonst spült dich das Wasser in den Schacht. Entlang der beiden Mauern, die parallel zur Rinne laufen, kommt je eine Reihe von 18 Quellen oben auf das Gerüst. Stell dich dafür auf das Gerüst, schau zur Mauer und klick mit dem Eimer an die Innenseite ihrer oberen Reihe. Klick nicht auf das Gerüst selbst, denn dann läuft das Wasser in den Gerüstblock statt darauf. Nimm jetzt die vier Blöcke aus der noch trockenen Rinne wieder weg. Gieß zuletzt vom Gerüst aus an beiden Enden der Rinne je zwei Quellen auf den Boden. Kurz vor dem Loch hört das Wasser von selbst auf.",
       "layers": [
         32,
         33
@@ -141,7 +141,7 @@
     "Leuchte alles im Umkreis von 44 Blöcken um deinen Warteplatz aus, auch die Höhlen. Das Spiel zählt alle Monster zusammen, und jedes in einer dunklen Ecke fehlt dir im Turm. Gemessen wurde in einer leeren Welt ohne Höhlen, bei dir kommt also weniger an.",
     "Lass das Gerüst nicht weg. Ohne Gerüst fällt das Wasser auf den Boden, und im Test entstand kein einziges Monster. Mit Steinschaltflächen statt Gerüst war es genauso.",
     "Näher als 24 Blöcke an den Etagen entsteht nichts. Darum bleibt die Truhe leer, solange du noch oben baust.",
-    "Pass oben auf das Loch auf. Wer beim Bauen ins Wasser gerät, landet im Schacht und fällt 30 Blöcke tief.",
+    "Pass oben auf das Loch auf. Wer beim Bauen ins Wasser gerät, landet im Schacht und fällt 30 Blöcke tief. Im Test ist der Testspieler genau so gestorben.",
     "Erfahrung gibt es hier keine, denn die Monster sterben durch den Sturz und nicht durch dich.",
     "Schon eine Lücke in Mauer oder Dach lässt Tageslicht hinein, dann bleibt es in dieser Ecke leer."
   ],

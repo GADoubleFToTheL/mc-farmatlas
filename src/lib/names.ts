@@ -190,6 +190,7 @@ const NAMES: Record<string, string> = {
   ender_pearl: 'Enderperle',
   slime_ball: 'Schleimball',
   blaze_rod: 'Lohenrute',
+  blaze_powder: 'Lohenstaub',
   prismarine_shard: 'Prismarinscherbe',
   prismarine_crystals: 'Prismarinkristalle',
   wither_skeleton_skull: 'Wither-Skelettschädel',

@@ -46,23 +46,24 @@
   "principle": "In drei Bienenstöcken leben je drei Bienen. Sie sammeln an den Blumen davor Nektar und füllen die Stöcke mit Honig. Über jedem Stock sitzt ein Werfer mit einer Schere. Ein Beobachter schaut auf einen Tageslicht-Detektor, dessen Wert sich rund 30-mal am Tag ändert, und löst jedes Mal alle Werfer aus. Ist ein Stock voll, springen drei Waben heraus. Ist er noch nicht voll, passiert nichts, auch die Schere nutzt sich dabei nicht ab. Die Waben landen vorn in der Trichterrinne oder hinten im Wassergraben, der sie in denselben Trichterweg spült. Weil ein Werfer schert, werden die Bienen nicht wütend.",
   "steps": [
     {
-      "text": "Such dir eine Wiese. Die unteren zwei Ebenen liegen in der Erde: Erde und Gras im Plan sind schon da und bleiben stehen. Grab die Rinne auf der Blumenseite zwei Blöcke tief aus, ebenso den Weg der Trichter bis zur Truhe. Der Graben auf der anderen Seite der Stöcke ist nur einen Block tief.",
+      "text": "Such dir eine Wiese. Die unteren zwei Ebenen liegen in der Erde: Erde und Gras im Plan sind schon da und bleiben stehen. Grab die Rinne auf der Blumenseite zwei Blöcke tief aus, ebenso den Weg der Trichter bis zur Truhe. Der Graben auf der anderen Seite der Stöcke ist nur einen Block tief, ebenso die drei Plätze der Stöcke dazwischen.",
       "layers": [
         1,
         2
       ]
     },
     {
-      "text": "Fang mit den Werfern an, denn sie müssen nach unten zeigen. Setz die zwei festen Blöcke an die Enden und leg eine Ebene darüber eine Reihe Hilfsblöcke von einem Ende zum anderen. Stell dich unten in die leere Rinne, schau nach oben und setz die drei Werfer von unten an die Hilfsblöcke. Nimm die Hilfsblöcke danach weg. Über den flacheren Graben kommst du wieder heraus.",
+      "text": "Fang mit den Werfern an, denn sie müssen nach unten zeigen. Setz den festen Block an das Ende, an dem die Erde noch steht. Leg von ihm aus eine Ebene darüber eine Reihe aus vier Hilfsblöcken, sodass über jedem Werfer-Platz einer liegt. Stell dich unten in die leere Rinne, schau nach oben und setz die drei Werfer von unten an die Hilfsblöcke. Nimm die Hilfsblöcke danach weg. Über den Weg der Trichter und den flacheren Graben kommst du wieder heraus.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Jetzt die Truhe und die Trichter, von der Truhe aus rückwärts: Klick schleichend auf die Truhe und setz den ersten Trichter, klick auf ihn und setz den nächsten. So zeigt jeder Auslauf zum vorigen Teil. Das Loch über der Truhe bleibt offen, durch das öffnest du sie. Die Löcher über den zwei Trichtern zwischen Rinne und Wassergraben füllst du wieder mit Erde, sonst fliegen die Bienen hinaus.",
+      "text": "Jetzt die Truhe und die Trichter, von der Truhe aus rückwärts: Klick schleichend auf die Truhe und setz den ersten Trichter, klick auf ihn und setz den nächsten. So zeigt jeder Auslauf zum vorigen Teil. Das Loch über der Truhe bleibt offen, durch das öffnest du sie. Die Löcher über den zwei Trichtern zwischen Rinne und Wassergraben füllst du wieder mit Erde, sonst fliegen die Bienen hinaus. Auf diese Erde kommt der zweite feste Block, ans andere Ende der Werfer.",
       "layers": [
         1,
-        2
+        2,
+        3
       ]
     },
     {
@@ -230,13 +231,18 @@
       "count": 1
     },
     {
+      "item": "minecraft:shears",
+      "count": 3,
+      "note": "eine je Werfer"
+    },
+    {
       "item": "Blume",
       "count": 8,
       "note": "zum Anlocken und Vermehren, jede kleine Blume geht"
     },
     {
       "item": "Hilfsblöcke",
-      "count": 5,
+      "count": 4,
       "note": "nur zum Setzen der Werfer, kommen wieder weg"
     },
     {

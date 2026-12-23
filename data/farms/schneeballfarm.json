@@ -56,13 +56,14 @@
       ]
     },
     {
-      "text": "Setz auf Kopfhöhe in die Kammer einen Hilfsblock und häng die Falltür außen auf deiner Seite daran. Öffne sie und nimm den Hilfsblock wieder weg. Sie steht jetzt senkrecht vor der Kammer.",
+      "text": "Stell in der Kammer zwei Schneeblöcke übereinander. Häng die Falltür außen auf deiner Seite an den oberen und öffne sie. Sie steht jetzt senkrecht vor der Kammer.",
       "layers": [
+        2,
         3
       ]
     },
     {
-      "text": "Bau den Golem in der Kammer: zwei Schneeblöcke übereinander und von oben einen geschnitzten Kürbis darauf.",
+      "text": "Steig hinten auf das Glas und setz von oben einen geschnitzten Kürbis auf die Schneeblöcke. Damit entsteht der Golem in der Kammer, und die Falltür bleibt stehen.",
       "layers": [
         2,
         3
@@ -100,11 +101,6 @@
       "item": "Schaufel",
       "count": 1,
       "note": "Eisen hält 250 Schichten, Diamant deutlich länger"
-    },
-    {
-      "item": "Hilfsblock",
-      "count": 1,
-      "note": "nur zum Setzen der Falltür"
     }
   ],
   "sources": [
@@ -128,9 +124,9 @@
       "26.71"
     ],
     "date": "2026-12-22",
-    "hours": 0.1,
+    "hours": 1.2,
     "measured": [],
-    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Der Testspieler räumte viermal pro Sekunde eine Schicht weg und bekam in einer Minute 238 Schneebälle. Eine Eisenschaufel war nach 250 Schichten verbraucht."
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis. Der Testspieler räumte viermal pro Sekunde eine Schicht weg und bekam in einer Minute 238 Schneebälle. Eine Eisenschaufel war nach 250 Schichten verbraucht. Bei einer halben Stunde Dauerregen blieb der Golem unter dem Dach am Leben, ohne Dach starb er."
   },
   "rate": null,
   "status": "ungeprueft",

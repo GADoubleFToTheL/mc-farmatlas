@@ -36,7 +36,7 @@
     "specialLocation": "Mindestens 97 Blöcke Abstand zum nächsten Dorf, sonst verschmelzen beide (Minecraft Wiki, Village mechanics). Mit 120 Blöcken bist du auf der sicheren Seite, denn Dörfer wachsen. Auch dein eigenes Bett zählt.",
     "afk": {
       "required": true,
-      "distance": "höchstens etwa 60 Blöcke entfernt",
+      "distance": "höchstens etwa 55 Blöcke entfernt (so gemessen), einen Mindestabstand gibt es nicht",
       "note": "Du musst nichts tun, aber in der Nähe bleiben: Golems erscheinen nur, solange das Dorf geladen ist."
     },
     "mobs": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "text": "Grabe von den ersten vier Reihen des vorderen Beckens aus vier Blöcke nach unten. Von dort höhlst du die Kammer noch drei Reihen weit unter die Stufe aus, über ihr bleiben zwei Schichten Erde stehen. Fertig ist sie 8 × 7 Blöcke groß und drei Blöcke hoch. Stell eine Leiter hinein, damit du wieder herauskommst.",
+      "text": "Grabe von den ersten vier Reihen des vorderen Beckens aus vier Blöcke nach unten. Von dort höhlst du die Kammer noch drei Reihen weit unter die Stufe aus, über ihr bleiben zwei Schichten Erde stehen. Fertig ist sie 8 × 7 Blöcke groß und drei Blöcke hoch. Lehn dir Leitern an die Wand, damit du wieder herauskommst, und nimm sie mit, bevor die Dorfbewohner einziehen.",
       "layers": [
         1,
         2,
@@ -96,13 +96,13 @@
       ]
     },
     {
-      "text": "Verschließe die Decke der Kammer von oben mit vier Reihen Erde und lass über der Mitte ein Loch von einem Block. Bring mit Boot oder Lore zwei Dorfbewohner her und lass sie durch das Loch fallen. Wirf 64 Brote hinterher und leg danach einen Block auf das Loch.",
+      "text": "Verschließe die Decke der Kammer von oben mit vier Reihen Erde und lass über der Mitte ein Loch von 2 × 2 Blöcken. Nimm hinten zwei Blöcke aus der Mauer und fahr zwei Dorfbewohner nacheinander mit dem Boot ins Becken. Steig aus, schieb das Boot über das Loch, dann fällt es mitsamt dem Dorfbewohner in die Kammer. Zerschlag es dort. Sind beide unten, wirf 64 Brote hinterher. Mach das Loch bis auf einen Block zu, leg auch auf den einen Deckel und schließ die Mauer.",
       "layers": [
         4
       ]
     },
     {
-      "text": "Wirf am nächsten Morgen noch 32 Brote hinein. Im Test waren aus den beiden nach zehn Minuten 14 bis 17 Dorfbewohner geworden und nach einer halben Stunde 23 oder 24. Sind es bei dir weniger als 20, gib ein paar Brote nach. Wer nicht warten will, bringt gleich 20 Erwachsene hinein.",
+      "text": "Nimm am nächsten Morgen den Deckel ab, wirf noch 32 Brote hinein und leg ihn wieder auf. Im Test waren aus den beiden nach zehn Minuten 14 bis 17 Dorfbewohner geworden und nach einer halben Stunde 23 oder 24. Sind es bei dir weniger als 20, gib ein paar Brote nach. Wer nicht warten will, bringt gleich 20 Erwachsene hinein.",
       "layers": [
         1
       ]
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "text": "Hänge die drei Schilder auf, zuerst das untere über dem Trichter. Sie müssen an der Wand hängen, nicht stehen.",
+      "text": "Steig ins trockene Becken. Über die Mauer hilft ein Block als Tritt, wieder heraus ein paar Leitern. Hänge die drei Schilder auf, zuerst das untere über dem Trichter. Sie müssen an der Wand hängen, nicht stehen.",
       "layers": [
         6,
         7
@@ -365,7 +365,17 @@
     {
       "item": "Dorfbewohner",
       "count": 2,
-      "note": "zum Anfangen, am leichtesten mit Boot oder Lore"
+      "note": "zum Anfangen, am leichtesten mit dem Boot"
+    },
+    {
+      "item": "Boot",
+      "count": 1,
+      "note": "für die Dorfbewohner"
+    },
+    {
+      "item": "minecraft:ladder",
+      "count": 8,
+      "note": "zusätzlich zum Plan, um aus Kammer und Becken zu steigen"
     },
     {
       "item": "minecraft:bread",
