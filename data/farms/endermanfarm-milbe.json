@@ -64,7 +64,7 @@
       ]
     },
     {
-      "text": "Zieh die Wände hoch und setz die Tür in die Rückwand. Über Truhe und Stehplatz kommt das Dach. Zwischen Truhe und Dach bleibt ein Spalt von einem Block offen, durch ihn schlägst du später zu.",
+      "text": "Zieh die Wände hoch und setz die Tür in die Rückwand. Über Truhe und Stehplatz kommt das Dach. Es berührt keine Wand. Setz darum neben der Truhe einen Hilfsblock oben auf die Seitenwand, klick an seine Innenseite und bau das Dach von dort aus. Nimm den Hilfsblock danach weg. Zwischen Truhe und Dach bleibt ein Spalt von einem Block offen, durch ihn schlägst du später zu.",
       "layers": [
         2,
         3,

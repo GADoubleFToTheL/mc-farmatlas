@@ -122,7 +122,7 @@
     "date": "2026-12-22",
     "hours": 0.5,
     "measured": [],
-    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis: Aus 576 Eisenklumpen wurden 64 Barren, aus 63 Eisenbarren sieben Blöcke, aus 576 Bambus 64 Bambusblöcke und aus 315 Roheisen 35 Blöcke. Nichts blieb übrig. Ein Block dauert knapp vier Sekunden, das sind rund 990 pro Stunde."
+    "conditions": "Geprüft wurde die Funktion, auf beiden Versionen mit gleichem Ergebnis: Aus 576 Eisenklumpen wurden 64 Barren, aus 63 Eisenbarren sieben Blöcke, aus 576 Bambus 64 Bambusblöcke und aus 315 Roheisen 35 Blöcke. Nichts blieb übrig. In allen acht Ausrichtungen kam dasselbe heraus. Ein Block dauert knapp vier Sekunden, das sind rund 990 pro Stunde."
   },
   "rate": null,
   "status": "ungeprueft",

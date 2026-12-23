@@ -18,6 +18,8 @@ export async function installTextures(
   if (!index) return { ok: false, found: 0, total: 0 };
   const { preloadForFarms } = await import('./preload');
   const { found, total } = await preloadForFarms(farms, index, onProgress);
-  updateSettings({ textures: 'original' });
-  return { ok: found === total, found, total };
+  const ok = found === total;
+  // Erst wenn alles da ist: Bis dahin wären die fehlenden Blöcke rosa.
+  if (ok) updateSettings({ textures: 'original' });
+  return { ok, found, total };
 }

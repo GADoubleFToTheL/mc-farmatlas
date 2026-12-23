@@ -58,16 +58,17 @@
       ]
     },
     {
-      "text": "Ziehe die Wände des Zimmers hoch: unten Bruchstein, darüber Glas, in den vier Ecken Bruchstein für die Fackeln. In die Mitte der Vorderseite kommen zwei Zauntore nebeneinander, so passt auch ein Boot hindurch. Türen taugen hier nicht, die öffnen Dorfbewohner selbst.",
+      "text": "Ziehe die Wände des Zimmers hoch: unten Bruchstein, darüber Glas, in den vier Ecken Bruchstein für die Fackeln. Die vier Blöcke in der Mitte der Vorderseite, zwei breit und zwei hoch, sind dein Eingang. Lass sie noch weg.",
       "layers": [
         2,
         3
       ]
     },
     {
-      "text": "Stelle zehn Betten auf, fünf an jede Seite, mit dem Kopfende zur Wand. Die Reihe vor den Toren bleibt frei. Über jedem Bett müssen zwei Blöcke Luft sein, also kein Dach.",
+      "text": "Stelle zehn Betten auf, fünf an jede Seite, mit dem Kopfende zur Wand. Die Reihe vor dem Eingang bleibt frei. Über jedem Bett müssen zwei Blöcke Luft sein, also kein Dach. Geh dann hinaus und mach den Eingang mit vier Blöcken Bruchstein zu.",
       "layers": [
-        2
+        2,
+        3
       ]
     },
     {
@@ -106,15 +107,29 @@
       ]
     },
     {
-      "text": "Nach 20 Minuten ist jedes Kind erwachsen. Hol sie mit Boot oder Lore durch die Tore ab. Brich danach alle zehn Betten ab und stell sie wieder hin, erst dann sind sie frei. Mit dem nächsten Futter beginnt der nächste Durchgang.",
+      "text": "Nach 20 Minuten ist jedes Kind erwachsen. Stell am neuen Ort zuerst ein Bett auf, eins für alle reicht. Der Ort muss mindestens 97 Blöcke entfernt sein. Erst wenn dort ein Bett steht, geben die Abgeholten ihre Betten hier frei.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Hol sie am Tag ab, nachts liegen alle im Bett. Brich nur die unteren zwei Blöcke des Eingangs heraus: Durch den niedrigen Spalt läuft kein Erwachsener davon, ein Boot passt aber hindurch. Geh zwei Blöcke zurück und setz das Boot durch den Spalt auf den Boden im Zimmer. Klappt es nicht, warte kurz und versuch es noch einmal. Oft sitzen nach einer halben Minute zwei darin, bei den letzten dauert es länger. Nimm das Boot an die Leine, zieh es hinaus und bring es zum neuen Ort.",
+      "layers": [
+        6
+      ]
+    },
+    {
+      "text": "Nach vier bis sechs Fahrten ist das Zimmer leer. Mach den Eingang wieder zu, sonst laufen die nächsten Kinder hinaus. Wirf dann wieder Futter in den Turm, und der nächste Durchgang beginnt.",
       "layers": [
         6
       ]
     }
   ],
   "pitfalls": [
+    "Bau in die Wand keine Tür und kein Zauntor. Türen öffnen Dorfbewohner selbst. In der offenen Hälfte eines Zauntors bleiben Kinder stehen, und beim Erwachsenwerden schiebt das Spiel sie nach draußen. Im Test waren so je nach Ausrichtung bis zu vier von acht weg.",
     "Brich für die Eltern kein Loch in die Rückwand. Im Test lief dort jedes Mal einer der beiden wieder hinaus, bevor die Lücke zu war. Über die Mauer hat es mit beiden geklappt.",
-    "Abgeholte Dorfbewohner behalten ihr Bett, solange sie geladen sind. Im Test standen acht von ihnen 55 Blöcke entfernt, und in acht Minuten Tageslicht kam trotz Futter kein einziges neues Kind. Nach dem Abbrechen und Aufstellen der Betten ging es sofort weiter.",
+    "Brich zum Abholen nie den ganzen Eingang heraus. Im Test waren dann nach spätestens anderthalb Minuten alle acht davongelaufen. Durch den niedrigen Spalt lief in 31 Versuchen keiner weg.",
+    "Ohne Bett am neuen Ort geht es hier nicht weiter. Die Abgeholten behalten dann ihren Schlafplatz in der Zucht, auch wenn sie 300 Blöcke weit weg sind. In 24 Versuchen kam trotz Futter insgesamt ein einziges neues Kind. Die zehn Betten hier abzubrechen und neu aufzustellen, half nur in gut der Hälfte der Versuche.",
     "Der Sockel darf nicht bis unter die Vorderwand reichen. Im ersten Versuch gab es dort eine Stufe im Spalt: Auf beiden Versionen blieb ein Kind darauf stehen und erstickte, als es erwachsen wurde.",
     "Stell kein Bett in den Turm. Ein Kind könnte dort sein Bett finden, oben bleiben und als Erwachsener nicht mehr durch den Spalt passen.",
     "Nachts schlafen alle, dann kommt auch bei vollem Bauch kein Kind. Wirf das Futter am Vormittag hinein, sonst verteilt sich der Durchgang auf zwei Tage.",
@@ -141,7 +156,6 @@
       "k": "minecraft:red_bed[facing=west,part=foot]",
       "m": "minecraft:red_bed[facing=east,part=foot]",
       "M": "minecraft:red_bed[facing=east,part=head]",
-      "T": "minecraft:oak_fence_gate[facing=south,open=false]",
       "g": "minecraft:glass",
       "t": "minecraft:torch"
     },
@@ -170,7 +184,7 @@
         "bKk..mMb",
         "bKk..mMb",
         "b......b",
-        "bbbTTbbb"
+        "bbbbbbbb"
       ],
       [
         "..bbbb..",
@@ -183,7 +197,7 @@
         "g......g",
         "g......g",
         "g......g",
-        "bgg..ggb"
+        "bggbbggb"
       ],
       [
         "..bbbb..",
@@ -269,7 +283,17 @@
     {
       "item": "Boot",
       "count": 1,
-      "note": "zum Abholen, eine Lore geht auch"
+      "note": "zum Abholen, zwei passen hinein"
+    },
+    {
+      "item": "Leine",
+      "count": 1,
+      "note": "zum Ziehen des Boots"
+    },
+    {
+      "item": "Bett",
+      "count": 1,
+      "note": "für den neuen Ort, falls dort noch keins steht"
     }
   ],
   "sources": [
@@ -292,9 +316,9 @@
       "26.62",
       "26.71"
     ],
-    "date": "2026-12-22",
-    "hours": 2,
+    "date": "2026-12-23",
+    "hours": 2.5,
     "measured": [],
-    "conditions": "Je eine Spielstunde auf beiden Versionen, jedes Mal 16 Kinder in zwei Durchgängen zu 8, der erste mit 40 Broten, der zweite mit 160 Karotten. Alle landeten unten im Zimmer, keines starb. Nach 27 und 50 Minuten wurden die Dorfbewohner im Zimmer per Befehl 55 Blöcke weit weggesetzt und die Betten neu aufgestellt. Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt. Der Weg der Eltern über die Rampe lief auf jeder Version zweimal, danach kamen jeweils acht Kinder."
+    "conditions": "Je 75 Spielminuten auf beiden Versionen und in allen acht Ausrichtungen, jedes Mal zwei Durchgänge, erst mit 40 Broten, dann mit 160 Karotten. In allen 16 Läufen kamen zweimal acht Kinder, wurden im Zimmer groß und blieben drin. Dazwischen haben wir die Erwachsenen per Befehl 110 Blöcke weit weggesetzt, dort stand ein Bett. Blieben am frühen Morgen Schläfer zurück, kamen beim zweiten Mal nur fünf bis sieben. Das Abholen mit dem Boot und der Weg der Eltern über die Rampe sind einzeln geprüft. Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt."
   }
 }

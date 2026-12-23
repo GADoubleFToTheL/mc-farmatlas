@@ -39,7 +39,7 @@ export function TexturePrompt({ dismissible = false, className }: { dismissible?
       );
       if (!result.ok) setFailed(true);
       // Schon gezeichnete Blöcke übernehmen nachgeladene Texturen erst nach dem Neuladen.
-      else if (failed) window.location.reload();
+      else if (partly) window.location.reload();
     } catch {
       setFailed(true);
     } finally {

@@ -160,12 +160,14 @@ describe('bedrockToJava – weitere Zustände', () => {
     );
     expect(java('minecraft:turtle_egg', { turtle_egg_count: 'four_egg', cracked_state: 'no_cracks' })).toBe('minecraft:turtle_egg[eggs=4]');
     expect(java('minecraft:vine', { vine_direction_bits: 12 })).toBe('minecraft:vine[east=true,north=true,south=false,west=false]');
-    expect(unmapped('minecraft:tube_coral_wall_fan', { coral_direction: 2 })).toEqual(['coral_direction=2']);
+    expect(java('minecraft:tube_coral_wall_fan', { coral_direction: 2 })).toBe('minecraft:tube_coral_wall_fan[facing=north]');
   });
 
   it('meldet Unbekanntes, statt es zu verschweigen', () => {
     expect(unmapped('minecraft:anvil', { direction: 2 })).toEqual(['direction=2']);
     expect(unmapped('minecraft:stone', { erfunden: 5 })).toEqual(['erfunden=5']);
+    // Alter Name bis 1.21.20: Die Korallenart steckt in Zuständen, die wir nicht lesen.
+    expect(unmapped('minecraft:coral_fan_hang', { coral_direction: 2, coral_hang_type_bit: 1, dead_bit: 0 })).toEqual(['coral_direction=2']);
     expect(unmapped('minecraft:cobblestone_wall', { wall_post_bit: 1, wall_connection_type_east: 'short' })).toEqual([]);
   });
 });

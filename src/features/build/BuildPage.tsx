@@ -57,7 +57,9 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
   const pack = usePack();
   const tiles = useTiles(blueprint, pack.index);
 
-  const [layer, setLayerRaw] = useState(() => firstOpenLayer(farmState.doneLayers, total));
+  const [chosenLayer, setLayerRaw] = useState(() => firstOpenLayer(farmState.doneLayers, total));
+  // Ein Import kann im anderen Fenster durch einen niedrigeren ersetzt worden sein.
+  const layer = Math.min(chosenLayer, total - 1);
   const [mode, setMode] = useState<'3d' | '2d'>('3d');
   const [showBelow, setShowBelow] = useState(true);
   // In 3D: fertige Ebenen abdunkeln, damit die aktuelle hervorsticht
@@ -87,7 +89,8 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
   const toggleDone = () => {
     const doneLayers = done ? farmState.doneLayers.filter((l) => l !== layer + 1) : [...farmState.doneLayers, layer + 1].sort((a, b) => a - b);
     updateFarmState(farm.id, { doneLayers });
-    if (!done && layer < total - 1) setLayer(layer + 1);
+    // Ist alles abgehakt, geht es zur obersten Ebene: Dort stehen die letzten Schritte.
+    if (!done) setLayer(doneLayers.filter((l) => l <= total).length >= total ? total - 1 : layer + 1);
   };
 
   // Vollbild (wo der Browser es erlaubt; auf dem iPhone füllt die Ansicht ohnehin den Bildschirm)
@@ -229,7 +232,8 @@ function BuildMode({ summary, blueprint }: { summary: FarmSummary; blueprint: Lo
               >
                 {allDone && (
                   <p className="text-[15px] leading-6 text-accent">
-                    Alle Ebenen sind abgehakt. Was nach dem letzten Block kommt, etwa Wasser, Pflanzen oder Tiere, steht in den letzten Schritten.
+                    Alle Ebenen sind abgehakt.
+                    {steps.length > 0 && ' Was nach dem letzten Block kommt, etwa Wasser, Pflanzen oder Tiere, steht in den letzten Schritten.'}
                   </p>
                 )}
                 <LayerSteps steps={steps} orientation={farmState.orientation} />

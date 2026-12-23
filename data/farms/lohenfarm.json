@@ -120,6 +120,7 @@
     "Nur dein Treffer zählt. Stirbt eine Lohe auf andere Weise, gibt es weder Lohenrute noch Erfahrung.",
     "Lass die Eisenfalltüren auf den Trichtern nicht weg. Ohne sie fallen die Erfahrungskugeln in die Mulde des Trichters und bleiben dort liegen, im Test kam dann nur ein kleiner Teil beim Spieler an.",
     "Bau die Lava-Lampe aus dem Wiki-Plan nicht nach. Im Test lief die Lava nach etwa neun Sekunden durch den Schacht bis in den Raum des Spielers.",
+    "Dichte jede Lava rund um den Bauplatz ab, bevor du Redstone legst. In einem Test lief sie aus dem Gelände über den Takt und spülte den Repeater weg, danach stand die ganze Farm.",
     "Die Kolben laufen ohne Pause und sind laut. Mit dem Hebel hältst du sie an.",
     "Der Eingang ist offen gezeichnet. Setz eine Tür oder zwei Blöcke davor, sonst kommen Witherskelette herein.",
     "Mehr als 16 Blöcke vom Spawner entfernt entstehen keine Lohen."
@@ -378,6 +379,6 @@
         "perHour": 161
       }
     ],
-    "conditions": "Je eine Spielstunde pro Version: 123 Ruten aus 279 Lohen auf 26.62 und 199 Ruten aus 382 Lohen auf 26.71. Auch die Erfahrung kam an, der Testspieler stieg von Stufe 0 auf 39 und auf 44. Er stand im Raum unten und traf jede halbe Sekunde einmal mit 8 Schaden, so viel wie ein Diamantschwert ohne Verzauberung. Schwierigkeit Normal, Simulationsdistanz 4. Andere Monster waren abgeschaltet."
+    "conditions": "Je eine Spielstunde pro Version: 123 Ruten aus 279 Lohen auf 26.62 und 199 Ruten aus 382 Lohen auf 26.71. Auch die Erfahrung kam an, der Testspieler stieg von Stufe 0 auf 39 und auf 44. Sechs weitere Farmen liefen gedreht und gespiegelt je 20 Minuten: Fünf brachten 62 bis 72 Ruten, bei der sechsten lief Lava aus dem Gelände über den Takt, und sie blieb nach drei Ruten stehen. Der Testspieler stand im Raum unten und traf jede halbe Sekunde einmal mit 8 Schaden, so viel wie ein Diamantschwert ohne Verzauberung. Schwierigkeit Normal, Simulationsdistanz 4. Andere Monster waren abgeschaltet."
   }
 }

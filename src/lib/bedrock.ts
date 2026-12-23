@@ -23,6 +23,7 @@ export interface BedrockConversion {
 const FACING6 = ['down', 'up', 'north', 'south', 'west', 'east'] as const;
 const PISTON6 = ['down', 'up', 'south', 'north', 'east', 'west'] as const;
 const STAIRS4 = ['east', 'west', 'south', 'north'] as const;
+const CORAL4 = ['west', 'east', 'north', 'south'] as const;
 const TRAPDOOR4 = ['east', 'west', 'south', 'north'] as const;
 /** Vierer-Richtung älterer Blöcke (Bett, Bienenstock, Kakao …). */
 const DIRECTION4 = ['south', 'west', 'north', 'east'] as const;
@@ -254,8 +255,10 @@ export function bedrockToJava(name: string, states: Record<string, BedrockValue>
         else unmapped.push(`${key}=${String(value)}`);
         break;
       }
+      case 'coral_direction':
       case 'weirdo_direction': {
-        const dir = STAIRS4[num(value)];
+        // Bis 1.21.20 hieß der Block coral_fan_hang, und die Korallenart stand in Zuständen, die wir nicht lesen: Dort bleibt der Hinweis.
+        const dir = key === 'weirdo_direction' ? STAIRS4[num(value)] : id.endsWith('_coral_wall_fan') ? CORAL4[num(value)] : undefined;
         if (dir) props.facing = dir;
         else unmapped.push(`${key}=${String(value)}`);
         break;
@@ -662,7 +665,9 @@ export function javaToBedrock(state: BlockState): JavaToBedrock {
     int('facing_direction', index6(PISTON6, take('facing')));
   } else if (id === 'ladder' || id.endsWith('_glazed_terracotta') || id.endsWith('lightning_rod') || id.endsWith('item_frame')) {
     int('facing_direction', index6(FACING6, take('facing')));
-  } else if (id === 'vine' || id === 'glow_lichen' || id === 'sculk_vein') {
+  } else if (id.endsWith('_coral_wall_fan')) {
+    int('coral_direction', index6(CORAL4, take('facing')));
+  } else if (id === 'vine' || id === 'glow_lichen' || id === 'sculk_vein' || id === 'resin_clump') {
     const sides = id === 'vine' ? VINE_SIDES : LICHEN_SIDES;
     int(id === 'vine' ? 'vine_direction_bits' : 'multi_face_direction_bits', sides.reduce((sum, side, i) => sum + (isTrue(side) ? 1 << i : 0), 0));
   } else if (id.endsWith('copper_bulb')) {

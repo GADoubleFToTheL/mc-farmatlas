@@ -61,7 +61,8 @@ function Yields({ farm }: { farm: Farm }) {
     </p>
   );
   const testedOn = test && `${EDITION_LABELS[test.edition]} ${test.versions.join(' und ')}`;
-  if (items.length === 0) return <Section title={`Geprüft auf ${testedOn}`}>{conditions}</Section>;
+  const tested = test && <Fold title={`Geprüft auf ${testedOn}`}>{conditions}</Fold>;
+  if (items.length === 0) return <div>{tested}</div>;
   return (
     <Section title="Das liefert sie" aside={test?.measured.length ? 'im Spiel gemessen' : test ? 'im Spiel geprüft' : rate ? 'laut Quelle' : undefined}>
       <ul>
@@ -73,7 +74,7 @@ function Yields({ farm }: { farm: Farm }) {
           </li>
         ))}
       </ul>
-      {test && <Fold title={`Geprüft auf ${testedOn}`}>{conditions}</Fold>}
+      {tested}
       {rate && (rate.note || measured) && (
         <p className="pt-2 text-sm leading-5 text-muted">
           {measured && `Laut Quelle${rateSource ? ` (${rateSource.author})` : ''}: ${rate.entries.map((e) => `${displayName(e.item)} ${formatPerHour(e.perHour)}`).join(', ')}. `}
@@ -202,8 +203,8 @@ export function FarmInfo({
                     <p className="max-w-prose text-[15px] leading-6">{step.text}</p>
                     {summary.hasBlueprint && step.layers && step.layers.length > 0 && (
                       <div className="mt-1 -ml-2 flex flex-wrap">
-                        {/* Lange Abschnitte bekommen einen Knopf statt zwanzig. */}
-                        {(step.layers.length > 3 ? [step.layers[0]!] : step.layers).map((l) => (
+                        {/* Lange Abschnitte bekommen einen Knopf statt zwanzig: für das letzte Stück ohne Lücke. */}
+                        {(step.layers.length > 3 ? [step.layers.findLast((l, i, all) => all[i - 1] !== l - 1)!] : step.layers).map((l) => (
                           <button
                             key={l}
                             type="button"

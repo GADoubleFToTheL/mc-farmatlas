@@ -19,11 +19,12 @@ const DB_VERSION = 1;
 const SETTINGS_KEY = 'app';
 
 let dbPromise: Promise<IDBPDatabase<FarmatlasDB> | null> | null = null;
+let wasOpen = false;
 
 function open(): Promise<IDBPDatabase<FarmatlasDB> | null> {
   dbPromise ??= (async () => {
     try {
-      return await openDB<FarmatlasDB>(DB_NAME, DB_VERSION, {
+      const db = await openDB<FarmatlasDB>(DB_NAME, DB_VERSION, {
         upgrade(db) {
           if (!db.objectStoreNames.contains('farmState')) db.createObjectStore('farmState', { keyPath: 'farmId' });
           if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings');
@@ -34,12 +35,24 @@ function open(): Promise<IDBPDatabase<FarmatlasDB> | null> {
           dbPromise = null;
         },
       });
+      wasOpen = true;
+      return db;
     } catch (e) {
       console.warn('IndexedDB nicht verfügbar – Daten werden nicht dauerhaft gespeichert.', e);
+      // Beim nächsten Zugriff noch einmal versuchen. Nicht nach einem gescheiterten Start: Dann ist hier alles leer
+      // und würde überschreiben, was gespeichert ist.
+      if (wasOpen) dbPromise = null;
       return null;
     }
   })();
   return dbPromise;
+}
+
+/** Zum Schreiben: Ohne Datenbank gibt es einen Fehler, damit der Hinweis in den Einstellungen erscheint. */
+async function openForWriting(): Promise<IDBPDatabase<FarmatlasDB>> {
+  const db = await open();
+  if (!db) throw new Error('IndexedDB nicht verfügbar');
+  return db;
 }
 
 export async function isPersistent(): Promise<boolean> {
@@ -52,8 +65,7 @@ export async function loadAllFarmStates(): Promise<FarmState[]> {
 }
 
 export async function saveFarmState(state: FarmState): Promise<void> {
-  const db = await open();
-  await db?.put('farmState', state);
+  await (await openForWriting()).put('farmState', state);
 }
 
 export async function deleteFarmState(farmId: string): Promise<void> {
@@ -62,8 +74,7 @@ export async function deleteFarmState(farmId: string): Promise<void> {
 }
 
 export async function replaceAllFarmStates(states: FarmState[]): Promise<void> {
-  const db = await open();
-  if (!db) return;
+  const db = await openForWriting();
   const tx = db.transaction('farmState', 'readwrite');
   await tx.store.clear();
   await Promise.all(states.map((s) => tx.store.put(s)));
@@ -76,8 +87,7 @@ export async function loadSettings(): Promise<Settings | undefined> {
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  const db = await open();
-  await db?.put('settings', settings, SETTINGS_KEY);
+  await (await openForWriting()).put('settings', settings, SETTINGS_KEY);
 }
 
 export async function loadUserFarms(): Promise<unknown[]> {
@@ -86,8 +96,7 @@ export async function loadUserFarms(): Promise<unknown[]> {
 }
 
 export async function saveUserFarm(record: LocalFarmRecord): Promise<void> {
-  const db = await open();
-  await db?.put('userFarms', record);
+  await (await openForWriting()).put('userFarms', record);
 }
 
 export async function deleteUserFarm(id: string): Promise<void> {
@@ -96,8 +105,7 @@ export async function deleteUserFarm(id: string): Promise<void> {
 }
 
 export async function replaceAllUserFarms(records: LocalFarmRecord[]): Promise<void> {
-  const db = await open();
-  if (!db) return;
+  const db = await openForWriting();
   const tx = db.transaction('userFarms', 'readwrite');
   await tx.store.clear();
   await Promise.all(records.map((r) => tx.store.put(r)));

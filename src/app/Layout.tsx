@@ -49,7 +49,7 @@ export function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-4 pb-[calc(env(safe-area-inset-bottom)+2rem)]">
-        <ErrorBoundary key={page}>
+        <ErrorBoundary key={page} path={pathname}>
           <Outlet />
         </ErrorBoundary>
       </main>

@@ -173,7 +173,7 @@
         "perHour": 666
       }
     ],
-    "conditions": "Je eine Spielstunde pro Version in zwei verschiedenen Schleim-Chunks: 721 und 561 Schleimbälle auf 26.62, 703 und 678 auf 26.71. Die Truhe stand auf Höhe 28, der Testspieler 34 Blöcke darüber. Simulationsdistanz 4, Schwierigkeit Normal. Die Welt war leer, also ohne Höhlen ringsum. In deiner Welt kommt weniger an, solange dunkle Höhlen in der Nähe sind. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, und jeder Block saß richtig."
+    "conditions": "Je eine Spielstunde pro Version in zwei verschiedenen Schleim-Chunks: 721 und 561 Schleimbälle auf 26.62, 703 und 678 auf 26.71. In denselben Chunks lief sie noch viermal gedreht und gespiegelt: 272 bis 294 Schleimbälle in der ersten halben Stunde. Die Truhe stand auf Höhe 28, der Testspieler 34 Blöcke darüber. Simulationsdistanz 4, Schwierigkeit Normal. Die Welt war leer, also ohne Höhlen ringsum. In deiner Welt kommt weniger an, solange dunkle Höhlen in der Nähe sind. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, und jeder Block saß richtig."
   },
   "rate": null,
   "status": "ungeprueft",

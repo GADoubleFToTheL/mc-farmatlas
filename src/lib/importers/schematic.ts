@@ -117,10 +117,11 @@ function checkVolume(size: Size3): void {
 /** Sammelt Blockzustände zu einer Palette ohne Duplikate. */
 class PaletteBuilder {
   readonly palette: BlockState[] = [AIR];
-  readonly notes: Array<string | undefined> = [undefined];
+  /** Je Eintrag, was sich nicht übersetzen ließ. Verschiedene Originale können denselben Zustand ergeben. */
+  private readonly unmapped: Array<Set<string>> = [new Set()];
   private readonly index = new Map<string, number>();
 
-  add(state: BlockState, note?: string): number {
+  add(state: BlockState, unmapped: string[] = []): number {
     if (isAir(state) || state.id === 'minecraft:structure_void') return 0;
     const key = formatBlockState(state);
     let i = this.index.get(key);
@@ -129,13 +130,15 @@ class PaletteBuilder {
       i = this.palette.length;
       this.index.set(key, i);
       this.palette.push(state);
-      this.notes.push(note);
+      this.unmapped.push(new Set());
     }
+    if (unmapped.length > 0) this.unmapped[i]!.add(unmapped.join(', '));
     return i;
   }
 
-  get hasNotes(): boolean {
-    return this.notes.some((n) => n !== undefined);
+  get notes(): Array<string | undefined> | undefined {
+    if (this.unmapped.every((u) => u.size === 0)) return undefined;
+    return this.unmapped.map((u) => (u.size > 0 ? `Bedrock-Zustand nicht vollständig übersetzt: ${[...u].join(' oder ')}` : undefined));
   }
 }
 
@@ -255,12 +258,8 @@ function readBedrock(root: Nbt): ImportedSchematic {
       } else {
         const fluid = /:(water|lava)$/.test(converted.state.id);
         if (waterlogged && !fluid) converted.state.props.waterlogged = 'true';
-        let note: string | undefined;
-        if (converted.unmapped.length > 0) {
-          note = `Bedrock-Zustand nicht vollständig übersetzt: ${converted.unmapped.join(', ')}`;
-          unmappedBlocks.add(str(entry.name)!.replace(/^minecraft:/, ''));
-        }
-        result = builder.add(converted.state, note);
+        if (converted.unmapped.length > 0) unmappedBlocks.add(str(entry.name)!.replace(/^minecraft:/, ''));
+        result = builder.add(converted.state, converted.unmapped);
       }
     }
     cache.set(key, result);
@@ -306,7 +305,7 @@ function readBedrock(root: Nbt): ImportedSchematic {
       syntax: 'java',
       palette: builder.palette,
       blocks,
-      paletteNotes: builder.hasNotes ? builder.notes : undefined,
+      paletteNotes: builder.notes,
       containers,
     },
     name: null,

@@ -79,7 +79,9 @@ Wichtige Zusammenhänge:
   Bauplan und im Bau-Modus. Liegt ein früherer Schritt weiter oben, steht dabei „erst nach Schritt n auf Ebene m“.
   Schritte ohne `layers` erscheinen, wenn alle Ebenen abgehakt sind.
 - `app/ErrorBoundary.tsx` fängt Abstürze beim Zeichnen ab, etwa wenn ohne Netz ein Programmteil fehlt.
-- `db/store.ts` liest bei der Rückkehr ins Fenster neu ein, was ein zweites Fenster gespeichert hat (`catchUp`).
+- `db/store.ts` übernimmt bei der Rückkehr ins Fenster, was ein zweites Fenster gespeichert hat (`catchUp`). Dabei gilt, was
+  in der Datenbank steht; jede Änderung muss darum sofort auch dorthin. Ließ sich die Datenbank beim Start nicht öffnen,
+  schreibt `database.ts` bis zum Neuladen nichts: Die App ist dann leer und überschriebe, was gespeichert ist.
 - `scenery.ts` legt den Boden unter die Farm (nicht im End und nicht bei `ground: 0`), nimmt fürs Bild
   geschlossene Dächer ab und wählt die Ecke, aus der man am meisten sieht; `viewer/three/pictures.ts`
   rendert daraus die Bilder für Übersicht und Detailseite (nur mit geladenen Texturen, Ablage in der
@@ -133,6 +135,8 @@ der EULA muss der Nutzer zustimmen):
   perfekt liefen, fielen am nächsten ganz aus. Testfarmen mindestens 100 Blöcke auseinander stellen.
 - Jeden Plan auch gedreht und gespiegelt messen, denn die App bietet beides an. In der Rinderfarm blieben die
   Kälber nur in manchen Richtungen liegen.
+- Wo Kinder oder Jungtiere groß werden, über das Erwachsenwerden hinaus messen (nach 24.000 Ticks) und in die Wand
+  nur volle Blöcke setzen: Aus der offenen Hälfte eines Zauntors schiebt Bedrock sie beim Wachsen nach draußen.
 - Farmen im Nether in echtem Gelände messen, nicht nur im leeren Raum: Höhlen, Ufer und Lava in der Nähe
   belegen die Obergrenze von 16 Monstern.
 - Zusätzlich setzt der Testspieler die kniffligen Teile selbst (Blickstrahl und Klick auf die Fläche). So
@@ -147,7 +151,8 @@ der EULA muss der Nutzer zustimmen):
   Geräts ab. Geladen wird nur, was die Baupläne brauchen; nichts davon kommt ins Repo.
   Nach einem App-Update lädt `usePack.ts` im Hintergrund nach, was für neue Farmen fehlt (`isPackComplete`).
 - `TexturePrompt.tsx` bietet das Laden direkt am Bauplan und im Bau-Modus an (ein Tipp);
-  `install.ts` ist der gemeinsame Ablauf für Prompt und Einstellungen.
+  `install.ts` ist der gemeinsame Ablauf für Prompt und Einstellungen. Er schaltet erst um, wenn alles geladen ist,
+  denn fehlende Texturen zeichnet die App rosa.
 - `pack.ts` liest `blocks.json` und `terrain_texture.json` (Block → Texturschlüssel → Pfad).
   Java-IDs, die in Bedrock anders heißen, stehen dort in der Alias-Tabelle.
 - `blockmodel.ts` baut je Blockzustand ein Modell aus Quadern/Kreuzen in 1/16-Einheiten, erst

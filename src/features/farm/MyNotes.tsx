@@ -30,6 +30,21 @@ export function MyNotes({ farmState }: { farmState: FarmState }) {
   };
   useEffect(() => flush, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Übernehmen, was ein zweites Fenster gespeichert hat (siehe catchUp in db/store.ts).
+  useEffect(() => {
+    if (pending.current === null) setNotes(farmState.notes);
+  }, [farmState.notes]);
+  const place = farmState.location;
+  useEffect(() => {
+    // Steht schon dieselbe Zahl im Feld, etwa „000“ mitten im Tippen, bleibt es, wie es ist.
+    setCoords((c) =>
+      place && (['x', 'y', 'z'] as const).every((k) => c[k] !== '' && Number(c[k]) === place[k])
+        ? c
+        : { x: String(place?.x ?? ''), y: String(place?.y ?? ''), z: String(place?.z ?? '') },
+    );
+    if (place) setDimension(place.dimension);
+  }, [place?.x, place?.y, place?.z, place?.dimension]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const onNotes = (value: string) => {
     setNotes(value);
     pending.current = value;

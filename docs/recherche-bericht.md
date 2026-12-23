@@ -25,8 +25,9 @@ Von den 80 Einträgen ohne Bauplan verweisen 80 auf ein Video.
 
 Jeder Bauplan lief auf dem offiziellen Bedrock-Server in 26.62 und 26.71, exportiert mit der Export-Funktion
 dieser App. Jeder Block wurde mit dem Soll verglichen, ein Testspieler stand dabei, und nach ein bis
-zwei Spielstunden wurde gezählt, was in den Behältern liegt. Neuere Farmen liefen zusätzlich an vier und
-mehr Orten der Welt, und der Testspieler hat die kniffligen Teile selbst gesetzt.
+zwei Spielstunden wurde gezählt, was in den Behältern liegt. Jeder Plan lief auch gedreht oder
+gespiegelt, fast alle dabei an anderen Orten der Welt. Bei den neueren Farmen hat der Testspieler die kniffligen
+Teile selbst gesetzt.
 
 | Farm | Im Spiel gemessen, pro Stunde | Versionen |
 |---|---|---|
@@ -82,6 +83,8 @@ Diese Anlagen stehen bewusst nicht mit Bauplan im Katalog:
   deshalb die Fassung mit zwei Falltüren.
 - **Rinderfarm mit Wasserlauf:** Mehr als die Hälfte der Kälber ertrank. Schafe und Schweine blieben im
   selben Bau stehen oder vermehrten sich nicht.
+- **Dorfbewohner-Zucht mit Zauntoren in der Wand:** Kinder blieben halb im Tor stehen und standen nach dem
+  Erwachsenwerden draußen. Im Katalog steht deshalb die Fassung mit geschlossener Wand.
 - **Hühnerkocher mit Lava:** An 12 von 20 Orten verbrannten alle Küken. Der Grund ist
   die Rundung der Position, sie hängt von der Koordinate ab.
 - **Creeper-Turm mit geschlossenen Falltüren** (Decke zu niedrig für andere Monster): Es entstand gar nichts.

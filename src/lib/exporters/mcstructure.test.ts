@@ -74,6 +74,7 @@ describe('javaToBedrock', () => {
       'minecraft:white_bed[facing=east,part=head]', 'minecraft:white_bed[facing=south,part=foot]', 'minecraft:straw_bed[facing=west,part=head]',
       'minecraft:vine[east=true,north=false,south=false,west=true]',
       'minecraft:glow_lichen[down=true,east=false,north=true,south=false,up=false,west=false]', 'minecraft:copper_bulb[lit=true,powered=false]',
+      'minecraft:resin_clump[down=false,east=true,north=true,south=false,up=false,west=false]', 'minecraft:tube_coral_wall_fan[facing=east]',
       'minecraft:oak_wall_sign[facing=west]', 'minecraft:dark_oak_wall_sign[facing=north]', 'minecraft:spruce_sign[rotation=4]',
       'minecraft:oak_fence_gate[facing=north,open=true]', 'minecraft:beehive[facing=west]', 'minecraft:campfire[facing=north,lit=true]',
       'minecraft:cocoa[age=2,facing=south]', 'minecraft:tripwire_hook[facing=east,powered=false]', 'minecraft:composter[level=3]',

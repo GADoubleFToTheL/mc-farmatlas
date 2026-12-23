@@ -18,7 +18,7 @@ export function Chip({
       type="button"
       aria-pressed={active}
       className={cx(
-        'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors',
+        'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors',
         active ? 'bg-ink text-bg' : 'bg-surface text-ink hover:bg-surface-2',
         className,
       )}

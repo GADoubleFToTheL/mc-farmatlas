@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { decompress, gzip } from '../nbt';
+import { decompress, gzip, nbt, writeNbt } from '../nbt';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { formatBlockState } from '../blockstate';
@@ -68,6 +68,21 @@ describe('importSchematic – echte .mcstructure-Datei (Bedrock)', () => {
     expect(states).toContain('minecraft:polished_deepslate_stairs[facing=east,half=bottom]');
     expect(states.some((s) => s.includes('weirdo_direction') || s.includes('vertical_half'))).toBe(false);
     expect(r.warnings).toEqual([]);
+  });
+
+  it('nennt alle Originale, wenn mehrere Blöcke denselben übersetzten Zustand ergeben', async () => {
+    const ints = (...n: number[]) => nbt.list('int', n.map(nbt.int));
+    const anvil = (direction: number) => nbt.compound({ name: nbt.string('minecraft:anvil'), states: nbt.compound({ direction: nbt.int(direction) }), version: nbt.int(1) });
+    const root = nbt.compound({
+      format_version: nbt.int(1),
+      size: ints(2, 1, 1),
+      structure: nbt.compound({
+        block_indices: nbt.list('list', [ints(0, 1), ints(-1, -1)]),
+        palette: nbt.compound({ default: nbt.compound({ block_palette: nbt.list('compound', [anvil(0), anvil(2)]) }) }),
+      }),
+    });
+    const r = await importSchematic(writeNbt(root, { littleEndian: true }), 'amboss.mcstructure');
+    expect(r.structure.paletteNotes?.[1]).toContain('direction=0 oder direction=2');
   });
 
   it('erkennt Bedrock-Dateien auch ohne Endung', async () => {

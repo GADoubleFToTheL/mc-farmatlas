@@ -82,7 +82,7 @@ export function CatalogPage() {
         </Button>
       </div>
 
-      <div role="group" aria-label="Kategorie" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:flex-wrap">
+      <div role="group" aria-label="Kategorie" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:flex-wrap sm:gap-1.5">
         <Chip
           active={state.categories.length === 0 && !state.favoritesOnly}
           onClick={() => setCatalogState({ categories: [], favoritesOnly: false })}

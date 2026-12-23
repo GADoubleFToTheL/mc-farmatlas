@@ -97,10 +97,9 @@ export async function markPackComplete(): Promise<void> {
   }
 }
 
-/** Liegt das Paket schon auf dem Gerät? (ohne Netzabfrage) */
+/** Wurde das Paket schon einmal ganz geladen? (ohne Netzabfrage) Nach einem Abbruch bietet die App das Laden wieder an. */
 export async function isPackInstalled(): Promise<boolean> {
-  const cache = await openCache();
-  return !!(cache && (await cache.match(PACK_BASE + PACK_FILES.blocks)) && (await cache.match(PACK_BASE + PACK_FILES.terrain)));
+  return !!(await (await openCache())?.match(COMPLETE_URL));
 }
 
 export async function removePack(): Promise<void> {
@@ -197,7 +196,7 @@ export function loadTexture(path: string, tint?: Tint): Promise<HTMLCanvasElemen
       canvas.height = raw.height;
       canvas.getContext('2d')!.putImageData(new ImageData(data, raw.width, raw.height), 0, 0);
       return canvas;
-    })();
+    })().catch(() => null); // etwa wenn die Verbindung mitten im Bild abreißt
     images.set(key, promise);
     void promise.then((canvas) => {
       if (!canvas) images.delete(key);
@@ -207,7 +206,12 @@ export function loadTexture(path: string, tint?: Tint): Promise<HTMLCanvasElemen
   return promise;
 }
 
-/** Lädt eine Liste von Texturen vorab (für die Offline-Nutzung). Gibt zurück, bei wie vielen das geklappt hat oder es keine gibt. */
+async function isOnDevice(path: string): Promise<boolean> {
+  const cache = await openCache();
+  return !!((await cache?.match(`${PACK_BASE}${path}.png`)) ?? (await cache?.match(`${PACK_BASE}${path}.tga`)));
+}
+
+/** Lädt eine Liste von Texturen vorab (für die Offline-Nutzung). Gibt zurück, wie viele auf dem Gerät liegen oder gar nicht existieren. */
 export async function preloadTextures(
   paths: ReadonlyArray<{ path: string; tint?: Tint }>,
   onProgress?: (done: number, total: number) => void,
@@ -217,7 +221,8 @@ export async function preloadTextures(
   const queue = [...paths];
   const worker = async (): Promise<void> => {
     for (let item = queue.shift(); item; item = queue.shift()) {
-      if ((await loadTexture(item.path, item.tint)) || kinds?.[item.path] === 'missing') settled++;
+      // Ein geladenes Bild, das sich nicht zeichnen lässt, darf „Wie im Spiel“ nicht für immer verhindern.
+      if ((await loadTexture(item.path, item.tint)) || kinds?.[item.path] === 'missing' || (await isOnDevice(item.path))) settled++;
       onProgress?.(++done, paths.length);
     }
   };

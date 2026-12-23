@@ -7,6 +7,10 @@ export function UpdatePrompt() {
     offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegisterSW({
+    onNeedRefresh() {
+      // Beim allerersten Besuch lädt das Plugin nach dem Wechsel nicht von selbst neu, auch nicht in einem zweiten Fenster.
+      navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), { once: true });
+    },
     onRegisteredSW(_url, registration) {
       // Bei lange geöffneter App stündlich nach einer neuen Version sehen.
       if (registration) setInterval(() => void registration.update(), 60 * 60 * 1000);

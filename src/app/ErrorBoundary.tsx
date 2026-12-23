@@ -2,11 +2,16 @@ import { Component, type ReactNode } from 'react';
 import { Button } from '../ui/controls';
 
 /** Fängt Abstürze beim Zeichnen ab, etwa wenn ohne Netz ein Programmteil fehlt. Sonst bliebe die Seite leer. */
-export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class ErrorBoundary extends Component<{ path: string; children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  /** Auf einer anderen Seite neu versuchen, sonst bliebe die Meldung nach „Zurück“ stehen. */
+  override componentDidUpdate(previous: { path: string }) {
+    if (this.state.failed && previous.path !== this.props.path) this.setState({ failed: false });
   }
 
   override render() {
