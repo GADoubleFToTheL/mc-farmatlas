@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "id": "erntefeld-wasserknopf",
+  "name": "Erntefeld mit Wasserknopf (Weizen und Karotten)",
+  "category": "pflanzen",
+  "outputs": [
+    "minecraft:wheat",
+    "minecraft:carrot"
+  ],
+  "tags": [
+    "Weizen",
+    "Karotten",
+    "Kartoffeln",
+    "Rote Bete",
+    "Netherwarze",
+    "Feld",
+    "Acker",
+    "Getreide",
+    "Ernte",
+    "Brot",
+    "halbautomatisch",
+    "Anfänger",
+    "crop farm",
+    "wheat farm",
+    "carrot farm"
+  ],
+  "editions": {
+    "bedrock": {
+      "from": "26.62",
+      "to": "26.71"
+    }
+  },
+  "difficulty": 2,
+  "requirements": {
+    "dimension": [
+      "overworld"
+    ],
+    "biome": null,
+    "yLevel": null,
+    "specialLocation": null,
+    "afk": {
+      "required": false,
+      "distance": null,
+      "note": "Die Pflanzen wachsen, solange du in der Nähe bist. Zum Ernten und Säen musst du selbst kommen."
+    },
+    "mobs": [],
+    "simulationDistance": "4 Chunks reichen (so gemessen)",
+    "chunkAligned": false
+  },
+  "principle": "In der Nordmauer sitzen drei Werfer mit je einem Wassereimer. Auf Knopfdruck gießen sie das Wasser aus. Es läuft über alle Beete und reißt die Pflanzen mit. Beim zweiten Druck saugen die Werfer es wieder ein. Die Ernte schwimmt in eine Rinne, in deren Mitte ein Trichter sitzt, und landet in der Truhe. Weizen und Karotten stehen in getrennten Reihen nebeneinander. So wachsen beide deutlich schneller als auf einem Feld mit nur einer Sorte. Eine Kürbislaterne im Boden und vier Fackeln sorgen dafür, dass es auch nachts weitergeht.",
+  "steps": [
+    {
+      "text": "Steck das Feld ab und heb an der Südseite die Rinne aus: neun Blöcke lang und einen tief. In ihrer Mitte gräbst du einen Block tiefer und von dort zwei Blöcke weiter nach Süden. Dort kommen zwei Trichter und die Truhe hin.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Stell die Truhe ganz außen in die Grube. Klick schleichend an ihre Rückseite und setz den ersten Trichter, an dessen Rückseite dann den zweiten. Er sitzt unter der Mitte der Rinne. Deck den Trichter neben der Truhe wieder mit Erde ab.",
+      "layers": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "Gieß an beide Enden der Rinne eine Wasserquelle, das Wasser trifft sich über dem Trichter. Eine dritte Quelle kommt an die Nordseite in die Mitte und hält die oberen Beete feucht. Genau in die Mitte des Feldes setzt du eine Kürbislaterne in den Boden.",
+      "layers": [
+        2
+      ]
+    },
+    {
+      "text": "Zieh rundherum eine Mauer, einen Block hoch. In die Nordseite kommen die drei Werfer. Stell dich dafür ins Feld, dann zeigen sie zu dir. Unter dem mittleren ist Wasser, klick für ihn an den Mauerblock daneben. Leg in jeden Werfer genau einen vollen Wassereimer.",
+      "layers": [
+        3
+      ]
+    },
+    {
+      "text": "Leg Redstone-Staub oben auf die Nordmauer und setz ans linke Ende einen Knopf (im Spiel: Steinschaltfläche). Über den Werfern musst du dabei schleichen, sonst öffnest du sie nur. Auf die Seitenmauern kommen vier Fackeln.",
+      "layers": [
+        4
+      ]
+    },
+    {
+      "text": "Mach aus der Erde mit einer Hacke Ackerboden. Säe dann immer eine Reihe Weizen und daneben eine Reihe Karotten. Die Reihen laufen von den Werfern zur Rinne.",
+      "layers": [
+        2,
+        3
+      ]
+    },
+    {
+      "text": "Nach etwa 80 Minuten ist fast alles reif. Drück den Knopf, warte fünf Sekunden und drück ihn noch einmal. Den Rest erledigt die Rinne.",
+      "layers": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "text": "Säe neu. Von jeder Ernte gehen dafür 34 Samen und 28 Karotten ab, es bleiben also gut 40 Karotten übrig. Steig über die Rinne ins Feld und lauf ganz normal, dann bleibt der Ackerboden heil.",
+      "layers": [
+        3
+      ]
+    }
+  ],
+  "pitfalls": [
+    "Drück den Knopf immer zweimal. Bleibt das Wasser stehen, kannst du nicht säen.",
+    "Spring nicht auf den Ackerboden, sonst wird er wieder zu Erde. Tiere dürfen auch nicht hinein. Ein Zaun ringsum hält sie fern.",
+    "Lass das Licht nicht weg. Auf einem reinen Weizenfeld waren im Test nach zwei Stunden mit Licht 95 von 100 Pflanzen reif, ohne Licht nur 67.",
+    "Ein paar Stücke bleiben auf der Mauer liegen, im Test drei von hundert. Sammle sie beim Säen ein.",
+    "Kartoffeln und Rote Bete kannst du genauso anbauen, das Wasser erntet sie im Test ebenso. Ihre Wachstumszeit haben wir nicht gemessen.",
+    "Für Netherwarzen nimmst du Seelensand statt Ackerboden. Laterne, Fackeln und die Quelle an der Nordseite brauchst du dann nicht. Im Test waren nach 90 Minuten fast alle reif, und eine Ernte brachte rund 180 Stück in die Truhe."
+  ],
+  "blueprintOrigin": {
+    "kind": "standarddesign",
+    "note": "Eigene Umsetzung des bekannten Feldes, das mit Wasser aus Werfern geerntet wird. Maße, Rinne und Licht sind von uns ausgearbeitet und im Spiel geprüft."
+  },
+  "extras": [
+    {
+      "item": "minecraft:water_bucket",
+      "count": 2,
+      "note": "plus eine unendliche Quelle in der Nähe. Du füllst drei Werfer und drei Quellen."
+    },
+    {
+      "item": "Hacke",
+      "count": 1,
+      "note": "eine aus Stein reicht"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tutorial: Crop farming (Wachstum, Reihen, Ernte mit Wasser)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Tutorial:Crop_farming",
+      "license": "CC BY-NC-SA 3.0"
+    },
+    {
+      "title": "Dispenser (Wassereimer ausgießen und einsaugen)",
+      "author": "Minecraft Wiki",
+      "url": "https://minecraft.wiki/w/Dispenser",
+      "license": "CC BY-NC-SA 3.0"
+    }
+  ],
+  "test": {
+    "edition": "bedrock",
+    "versions": [
+      "26.62",
+      "26.71"
+    ],
+    "date": "2026-12-23",
+    "hours": 2.7,
+    "measured": [
+      {
+        "item": "minecraft:wheat",
+        "perHour": 24
+      },
+      {
+        "item": "minecraft:carrot",
+        "perHour": 53
+      }
+    ],
+    "conditions": "Je vier Felder an verschiedenen Orten auf 26.62 und 26.71, gesät und nach 80 Minuten geerntet. In der Truhe lagen im Mittel 32 Weizen, 51 Samen und 71 Karotten. Die Werte oben sind das auf eine Stunde gerechnet, wenn du alle 80 Minuten erntest und gleich neu säst. Die Reife haben wir an je 18 Feldern gezählt: nach 40 Minuten waren drei Viertel reif, nach 60 Minuten knapp neun von zehn, nach 80 Minuten 98 von 100. Tag und Nacht wechselten dabei wie im Spiel. Ein Testspieler hat auf beiden Versionen Trichter, Truhe, Wasser, Werfer, Redstone, Licht, Acker und Saat selbst gesetzt, und jeder Block saß richtig."
+  },
+  "rate": null,
+  "status": "ungeprueft",
+  "blueprint": {
+    "format": "grid",
+    "stateSyntax": "java",
+    "start": {
+      "x": 5,
+      "y": 0,
+      "z": 10
+    },
+    "palette": {
+      "W": "minecraft:water[level=0]",
+      "1": "minecraft:water[level=1]",
+      "2": "minecraft:water[level=2]",
+      "3": "minecraft:water[level=3]",
+      "4": "minecraft:water[level=4]",
+      "e": "minecraft:dirt",
+      "F": "minecraft:farmland[moisture=7]",
+      "b": "minecraft:cobblestone",
+      "D": "minecraft:dispenser[facing=south]",
+      "h": "minecraft:hopper[facing=south]",
+      "c": "minecraft:chest[facing=south]",
+      "r": "minecraft:redstone_wire[east=side,west=side]",
+      "k": "minecraft:stone_button[face=floor,facing=north]",
+      "L": "minecraft:jack_o_lantern[facing=south]",
+      "f": "minecraft:torch",
+      "A": "minecraft:wheat[age=7]",
+      "B": "minecraft:carrots[age=7]"
+    },
+    "layers": [
+      [
+        ".....e.....",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        "...........",
+        ".eeeeheeee.",
+        ".....h.....",
+        ".....c....."
+      ],
+      [
+        "eeeeeWeeeee",
+        "eFFFFFFFFFe",
+        "eFFFFFFFFFe",
+        "eFFFFFFFFFe",
+        "eFFFFLFFFFe",
+        "eFFFFFFFFFe",
+        "eFFFFFFFFFe",
+        "eFFFFFFFFFe",
+        "eW1234321We",
+        "eeeeeeeeeee",
+        "..........."
+      ],
+      [
+        "bbDbbDbbDbb",
+        "bABABABABAb",
+        "bABABABABAb",
+        "bABABABABAb",
+        "bABAB.BABAb",
+        "bABABABABAb",
+        "bABABABABAb",
+        "bABABABABAb",
+        "b.........b",
+        "bbbbbbbbbbb",
+        "..........."
+      ],
+      [
+        ".krrrrrrr..",
+        "...........",
+        "f.........f",
+        "...........",
+        "...........",
+        "...........",
+        "f.........f",
+        "...........",
+        "...........",
+        "...........",
+        "..........."
+      ]
+    ],
+    "ground": 2,
+    "containers": [
+      {
+        "x": 2,
+        "y": 2,
+        "z": 0,
+        "items": [
+          {
+            "item": "minecraft:water_bucket",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "z": 0,
+        "items": [
+          {
+            "item": "minecraft:water_bucket",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "x": 8,
+        "y": 2,
+        "z": 0,
+        "items": [
+          {
+            "item": "minecraft:water_bucket",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+}
