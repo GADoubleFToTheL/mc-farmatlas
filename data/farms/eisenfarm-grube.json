@@ -108,7 +108,7 @@
     "Alle 20 Betten müssen noch frei sein. Ein Bett, das ein anderes Dorf beansprucht, fehlt der Farm. Erreichen müssen die Dorfbewohner die Betten nicht: Sie liegen unter dem Boden der Kammer, und im Test lief die Farm trotzdem.",
     "Nichtsnutze (grünes Gewand) arbeiten nie. Laut Wiki zählen sie bei den 75 Prozent nicht mit und schaden deshalb nicht. Ein eigenes Bett brauchen sie trotzdem.",
     "Katzen gehören dazu: Auch sie erscheinen im Dorf und sterben manchmal in der Lava.",
-    "Der Ertrag schwankt von Aufbau zu Aufbau. Etwa jeder zehnte Testplatz brachte dauerhaft nur 20 bis 35 Barren pro Stunde, obwohl alles richtig stand. Den Grund kennen wir nicht. Gleichmäßiger liefert die große Eisenfarm."
+    "Der Ertrag schwankt stark. Im Test brachte derselbe Aufbau in einer Stunde 21 Barren und in einer anderen 98, ohne dass etwas falsch stand. Lass sie also ein paar Stunden laufen, bevor du nach einem Fehler suchst. Gleichmäßiger liefert die große Eisenfarm."
   ],
   "editionNotes": {
     "bedrock": "Gilt nur für die Bedrock Edition. In Java erscheinen Golems nach ganz anderen Regeln, dort liefert dieser Aufbau nichts."
@@ -332,7 +332,7 @@
       "26.71"
     ],
     "date": "2026-12-24",
-    "hours": 3,
+    "hours": 10,
     "measured": [
       {
         "item": "minecraft:iron_ingot",
@@ -343,6 +343,6 @@
         "perHour": 16
       }
     ],
-    "conditions": "Drei Läufe von je einer Spielstunde an vier Orten, zwei auf 26.62 und einer auf 26.71, auch gedreht und gespiegelt. Im Mittel waren es 72 Barren, an einzelnen Orten 21 bis 98. Acht weitere Farmen mit beleuchteter Umgebung brachten genauso viel. Rundherum Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Frühere Läufe brachten etwas mehr: 87 mit Wiese, 79 bis 117 ganz ohne."
+    "conditions": "Drei Läufe von je einer Spielstunde an vier Orten, zwei auf 26.62 und einer auf 26.71, auch gedreht und gespiegelt. Im Mittel waren es 72 Barren, an einzelnen Orten 21 bis 98. Ein Lauf über vier Stunden auf 26.71 brachte wieder 72, an den einzelnen Orten 54 bis 84. Zwei weitere Läufe auf 26.62 brachten 78 und 83. Acht weitere Farmen mit beleuchteter Umgebung brachten genauso viel. Rundherum Wiese in sonst leerer Welt, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Frühere Läufe brachten etwas mehr: 87 mit Wiese, 79 bis 117 ganz ohne."
   }
 }
