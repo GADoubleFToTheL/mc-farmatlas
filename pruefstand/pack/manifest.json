@@ -1,0 +1,23 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Farmatlas-Prüfstand",
+    "description": "Setzt Baupläne in die Welt und misst den Ertrag",
+    "uuid": "7a0f6c1e-54c1-4c0a-9d0e-1f7a3f2b9a10",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "3f0f1b5c-7b1e-4a62-8b0a-6a9f5a1c2d11",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "beta" }
+  ]
+}

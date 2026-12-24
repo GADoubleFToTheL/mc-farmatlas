@@ -110,13 +110,14 @@
       ]
     },
     {
-      "text": "Geh in den Raum unten, schließe den Eingang hinter dir und leg den Hebel zurück. Die Kolben fangen an zu arbeiten. Stell dich dicht vor den Schlitz und schlag mit dem Schwert auf die Beine der Lohen.",
+      "text": "Geh in den Raum unten, schließe den Eingang hinter dir und leg den Hebel zurück. Die Kolben fangen an zu arbeiten. Stell dich auf die Stufen direkt hinter der Truhe, so nah es geht, aber nicht auf die Truhe. Schlag von dort durch den Schlitz auf die Beine der Lohen.",
       "layers": [
         13
       ]
     }
   ],
   "pitfalls": [
+    "Dein Platz entscheidet. Auf der Truhe stehst du zu hoch, und das Glas verdeckt dir die Lohen. Lässt du einen halben Block Abstand zur Truhe, reicht das Schwert nicht mehr. Im Test kamen an diesen Stellen nur 24 bis 84 statt rund 195 Ruten pro Stunde zusammen. Am leichtesten triffst du den Platz, wenn du von der Truhe langsam rückwärts gehst, bis du auf die Stufen rutschst.",
     "Nur dein Treffer zählt. Stirbt eine Lohe auf andere Weise, gibt es weder Lohenrute noch Erfahrung.",
     "Lass die Eisenfalltüren auf den Trichtern nicht weg. Ohne sie fallen die Erfahrungskugeln in die Mulde des Trichters und bleiben dort liegen, im Test kam dann nur ein kleiner Teil beim Spieler an.",
     "Bau die Lava-Lampe aus dem Wiki-Plan nicht nach. Im Test lief die Lava nach etwa neun Sekunden durch den Schacht bis in den Raum des Spielers.",
@@ -371,14 +372,18 @@
       "26.62",
       "26.71"
     ],
-    "date": "2026-12-22",
+    "date": "2026-12-24",
     "hours": 2,
     "measured": [
       {
         "item": "minecraft:blaze_rod",
-        "perHour": 161
+        "perHour": 195
+      },
+      {
+        "item": "farmatlas:xp",
+        "perHour": 3900
       }
     ],
-    "conditions": "Je eine Spielstunde pro Version: 123 Ruten aus 279 Lohen auf 26.62 und 199 Ruten aus 382 Lohen auf 26.71. Auch die Erfahrung kam an, der Testspieler stieg von Stufe 0 auf 39 und auf 44. Sechs weitere Farmen liefen gedreht und gespiegelt je 20 Minuten: Fünf brachten 62 bis 72 Ruten, bei der sechsten lief Lava aus dem Gelände über den Takt, und sie blieb nach drei Ruten stehen. Der Testspieler stand im Raum unten und traf jede halbe Sekunde einmal mit 8 Schaden, so viel wie ein Diamantschwert ohne Verzauberung. Schwierigkeit Normal, Simulationsdistanz 4. Andere Monster waren abgeschaltet."
+    "conditions": "Je eine Spielstunde pro Version an zwei Stellen im Nether, eine davon gespiegelt: 198 und 184 Ruten auf 26.62, 214 und 186 auf 26.71. Dazu kamen rund 3.900 Erfahrungspunkte pro Stunde. Der Testspieler stand auf den Stufen direkt hinter der Truhe und schlug zweimal pro Sekunde mit einem Diamantschwert ohne Verzauberung auf das, was er durch den Schlitz sehen und erreichen konnte. Er nahm keinen Schaden. Sechs kurze Läufe von je fünf Minuten, gedreht und gespiegelt, lagen bei 144 bis 204 Ruten pro Stunde. Schwierigkeit Normal, Simulationsdistanz 4. Andere Monster waren abgeschaltet."
   }
 }

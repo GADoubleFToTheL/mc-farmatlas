@@ -49,7 +49,7 @@ Teile selbst gesetzt.
 | Kaktusfarm (Zaun über Wasserbecken) | 32 Kaktus | 26.62 und 26.71 |
 | Kürbis- und Melonenfarm (Tageslicht-Takt) | 150 Melonenscheibe, 20 Kürbis | 26.62 und 26.71 |
 | Lavafarm (Tropfstein und Kessel) | 9,5 Lavaeimer | 26.62 und 26.71 |
-| Lohenfarm am Spawner (Kolbentrichter) | 161 Lohenrute | 26.62 und 26.71 |
+| Lohenfarm am Spawner (Kolbentrichter) | 195 Lohenrute, 3.900 XP | 26.62 und 26.71 |
 | Mobturm (zwei Etagen, Dauerströmung) | 509 Verrottetes Fleisch, 237 Knochen, 229 Pfeil, 193 Schwarzpulver, 152 Faden | 26.62 und 26.71 |
 | Ofen-Automat (zwei Öfen mit Truhen) | Funktion geprüft | 26.62 und 26.71 |
 | Rinderfarm (Fleisch und Leder, halbautomatisch) | 96 Rohes Rindfleisch, 45 Leder | 26.62 und 26.71 |

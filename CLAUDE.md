@@ -18,6 +18,7 @@ Farmen für Bedrock und Java, jeweils klar gekennzeichnet.
 | `npm run build` | Typprüfung + Produktions-Build nach `dist/` |
 | `npm run check` | alles zusammen – muss vor jedem Commit grün sein |
 | `npm run import -- <datei> --trocken` | Schematic lesen und zusammenfassen (siehe `--hilfe`) |
+| `npm run pruefstand -- <farm-id> --server 26.71` | Farm auf dem echten Bedrock-Server messen (siehe „Prüfstand“) |
 | `npm run preview` | gebauten Stand unter `http://localhost:4173/mc-farmatlas/` ansehen |
 
 ## Regeln für Inhalte (wichtiger als alles andere)
@@ -63,6 +64,7 @@ Farmen für Bedrock und Java, jeweils klar gekennzeichnet.
 | `src/features/` | `catalog`, `farm`, `viewer` (mit `three/` für die 3D-Szene), `materials`, `build`, `import`, `settings`, `textures` |
 | `src/ui/` | gemeinsame Bausteine (Knöpfe, Chips, Blatt, Icons) |
 | `scripts/` | Node-Skripte (`validate.ts`, `import.ts`) |
+| `pruefstand/` | Messung auf dem offiziellen Server: Starter (`lauf.ts`), Verhaltenspaket (`pack/`), je Farm ein Auftrag (`auftraege/`), Anleitung (`README.md`) |
 
 Wichtige Zusammenhänge:
 
@@ -120,27 +122,25 @@ Wichtige Zusammenhänge:
 
 ### Prüfstand
 
-So sind die Werte in `test` entstanden, und so geht es wieder (Server-Dateien und Welten nie ins Repo;
-der EULA muss der Nutzer zustimmen):
+Einrichten, Aufträge schreiben und Ergebnisse lesen: `pruefstand/README.md`. Kurzfassung und Regeln:
 
-- Offizieller Bedrock Dedicated Server für Linux, je einer für 26.62 und 26.71, leere Welt, Simulationsdistanz 4.
-- Ein eigenes Behavior-Pack (`@minecraft/server` und `@minecraft/server-gametest`, beide Beta-Fassung) lädt den
-  Plan als `.mcstructure` aus unserem Exporter, vergleicht jeden Block mit dem Soll, stellt einen
-  Testspieler dazu und zählt nach ein bis zwei Spielstunden, was in den Behältern liegt.
-- `libfaketime` lässt die Server-Uhr schneller laufen: Pflanzen und Redstone bis 60-fach, alles mit Mobs
-  oder Dorfbewohnern höchstens 40-fach, sonst finden sie ihre Wege nicht mehr.
+- Server-Dateien und Welten nie ins Repo (`pruefstand/server/` und `ergebnisse/` sind in `.gitignore`). Der EULA muss
+  der Nutzer zustimmen, bevor der Server geladen wird.
+- Jede Farm mit Bauplan hat einen Auftrag `pruefstand/auftraege/<id>.js`, der auf 26.62 und auf der neuesten Version
+  bestehen muss. `npm test` meldet, wenn er fehlt. `<id>.nachbau.js` prüft, ob sich
+  knifflige Stellen von Hand setzen lassen.
+- Zeitraffer über `libfaketime`: Pflanzen und Redstone bis 60-fach, alles mit Mobs oder Dorfbewohnern höchstens
+  40-fach, sonst finden sie ihre Wege nicht mehr. Höchstens drei Server zugleich.
 - Eisengolems und Monster erscheinen nur mit Testspieler in 24 bis 44 Blöcken Entfernung.
-- Jede Farm mit Tieren, Monstern oder fließenden Items an mindestens vier Orten der Welt messen und dabei
-  auch die Höhe wechseln: Bedrock rundet Positionen je nach Koordinate anders. Pläne, die an einem Ort
-  perfekt liefen, fielen am nächsten ganz aus. Testfarmen mindestens 100 Blöcke auseinander stellen.
-- Jeden Plan auch gedreht und gespiegelt messen, denn die App bietet beides an. In der Rinderfarm blieben die
-  Kälber nur in manchen Richtungen liegen.
+- Jede Farm mit Tieren, Monstern oder fließenden Items an mindestens vier Orten der Welt messen und dabei auch die Höhe
+  wechseln: Bedrock rundet Positionen je nach Koordinate anders. Pläne, die an einem Ort perfekt liefen, fielen am
+  nächsten ganz aus. Auch gedreht und gespiegelt messen, denn die App bietet beides an. Die vier Standardorte tun das.
+- Wo der Spieler zuschlägt, mit `t.fight` vom echten Platz aus messen und Plätze durchprobieren. In der Lohenfarm
+  entschied ein halber Block über 200 oder 50 Ruten pro Stunde.
 - Wo Kinder oder Jungtiere groß werden, über das Erwachsenwerden hinaus messen (nach 24.000 Ticks) und in die Wand
   nur volle Blöcke setzen: Aus der offenen Hälfte eines Zauntors schiebt Bedrock sie beim Wachsen nach draußen.
 - Farmen im Nether in echtem Gelände messen, nicht nur im leeren Raum: Höhlen, Ufer und Lava in der Nähe
   belegen die Obergrenze von 16 Monstern.
-- Zusätzlich setzt der Testspieler die kniffligen Teile selbst (Blickstrahl und Klick auf die Fläche). So
-  fällt auf, wenn ein Bauschritt gar nicht erreichbar ist.
 - In Bedrock wachsen Pflanzen langsamer als in Java (Zufallstakt 1 statt 3). Java-Raten nie übernehmen.
 
 ### Texturen („Wie im Spiel“)
@@ -201,8 +201,8 @@ Nur Farmen ohne Bauplan dürfen `size` (laut Quelle) angeben.
 1. Quelle prüfen: Ist das Design eindeutig und passt es zu Edition und Version?
 2. Datei `data/farms/<id>.json` anlegen; `id` in Kleinbuchstaben mit Bindestrichen.
 3. Steckbrief, Voraussetzungen und Texte ausfüllen (eigene Worte, Quelle verlinken).
-4. Bauplan nur eintragen, wenn er gesichert ist und auf dem Server geliefert hat (`test`) – sonst
-   `"blueprint": null`. Ebene 1 ist die unterste, Norden ist oben, jede Zeile gleich lang.
+4. Bauplan nur eintragen, wenn er gesichert ist und auf dem Server geliefert hat (`test`, samt Auftrag in
+   `pruefstand/auftraege/`) – sonst `"blueprint": null`. Ebene 1 ist die unterste, Norden ist oben, jede Zeile gleich lang.
 5. `"status": "ungeprueft"` setzen.
 6. `npm run validate` – meldet Tippfehler im Raster, unbekannte Kürzel und falsche Zustände.
 7. In der App ansehen (`npm run dev`), dann `npm run check` und committen.

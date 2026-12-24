@@ -4,3 +4,6 @@ dev-dist
 *.local
 .DS_Store
 coverage
+# Prüfstand: Server und Welten von Mojang gehören nicht ins Projekt
+pruefstand/server/
+pruefstand/ergebnisse/

@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate.ts",
     "check": "npm run typecheck && npm run validate && npm run test && vite build",
-    "import": "tsx scripts/import.ts"
+    "import": "tsx scripts/import.ts",
+    "pruefstand": "tsx pruefstand/lauf.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

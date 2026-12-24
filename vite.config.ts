@@ -51,6 +51,6 @@ export default defineConfig({
   optimizeDeps: { exclude: ['minecraft-block-reader'] },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'pruefstand/**/*.test.ts'],
   },
 });

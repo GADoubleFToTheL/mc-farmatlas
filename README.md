@@ -114,7 +114,8 @@ Favoriten, Baufortschritt, Notizen und importierte Farmen liegen nur auf deinem 
 - **Baupläne sind im echten Spiel geprüft.** Jeder lief auf dem offiziellen Bedrock-Server in den
   Versionen 26.62 und 26.71. „Im Spiel gemessen“ heißt: So viel lag dort nach einer Spielstunde in der
   Truhe. Unter welchen Bedingungen, steht zum Aufklappen dabei. In deiner Welt kann es mehr oder
-  weniger sein. Farmen, die im Test nicht liefen, stehen nicht mit Bauplan in der App.
+  weniger sein. Farmen, die im Test nicht liefen, stehen nicht mit Bauplan in der App. Die Prüfskripte liegen im
+  Ordner [pruefstand](pruefstand/README.md), der Server von Mojang gehört nicht dazu.
 - **Farmen ohne Bauplan** verweisen auf ein Video oder einen Artikel. Einen Plan daraus abzuleiten wäre
   geraten, deshalb steht dort „Bauplan fehlt“. „Laut Quelle“ heißt: Die Zahl nennt der Ersteller.
 - „Selbst gebaut“ steht bei jeder Farm auf „noch nicht“, bis du sie in deiner Welt gebaut hast.
@@ -139,6 +140,7 @@ Weitere Befehle:
 | `npm test` | führt die Tests aus |
 | `npm run build` | baut die App nach `dist/` |
 | `npm run check` | alles zusammen |
+| `npm run pruefstand -- <farm-id>` | misst eine Farm auf dem echten Bedrock-Server ([Anleitung](pruefstand/README.md)) |
 
 ### Schematic als Farm-Datei ins Repo schreiben
 

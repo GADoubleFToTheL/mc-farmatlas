@@ -1,0 +1,43 @@
+/** Hebt die Grube aus und baut die Farm komplett von Hand nach. */
+export default {
+  tempo: 20,
+  built: 0,
+  meadow: 8,
+  async run(t) {
+    await t.join([-3, 2, 1]);
+    await t.build([
+      { clear: [[2, 0, 2], [2, 0, 3], [2, 0, 4], [2, 0, 5], [2, 0, 6], [2, 1, 2], [2, 1, 3], [2, 1, 4], [2, 1, 5], [2, 1, 6], [3, 0, 5], [4, 0, 5], [3, 1, 5], [4, 1, 5], [4, 1, 1], [4, 1, 2], [4, 1, 3], [4, 1, 4], [3, 1, 2], [3, 1, 3], [3, 1, 4]] },
+      { item: 'cobblestone', stand: [3.5, 2, -0.5], aim: [3.5, 2, 1.5], result: [3, 2, 1] },
+      { set: 'dirt', at: [[3, 3, 1], [3, 3, 2], [3, 3, 3], [3, 3, 4]] },
+      { item: 'dispenser', stand: [2.5, 0, 2.5], aim: [3.3, 3, 2.5], result: [3, 2, 2] },
+      { item: 'dispenser', stand: [2.5, 0, 3.5], aim: [3.3, 3, 3.5], result: [3, 2, 3] },
+      { item: 'dispenser', stand: [2.5, 0, 4.5], aim: [3.3, 3, 4.5], result: [3, 2, 4] },
+      { clear: [[3, 3, 1], [3, 3, 2], [3, 3, 3], [3, 3, 4]] },
+      { item: 'chest', stand: [2.5, 2, 7.35], aim: [2.5, 0, 6.5], result: [2, 0, 6] },
+      { item: 'hopper', stand: [2.5, 0, 3.5], aim: [2.5, 0.85, 6], result: [2, 0, 5], sneak: true },
+      { item: 'hopper', stand: [2.5, 0, 2.5], aim: [2.5, 0.85, 5], result: [2, 0, 4], sneak: true },
+      { item: 'hopper', stand: [2.5, 2, 1.3], aim: [2.5, 0.85, 4], result: [2, 0, 3], sneak: true },
+      { item: 'hopper', stand: [2.5, 2, 1.3], aim: [2.5, 0.85, 3], result: [2, 0, 2], sneak: true },
+      { item: 'hopper', stand: [4.5, 0, 5.5], aim: [3, 0.85, 5.5], result: [3, 0, 5], sneak: true },
+      { item: 'hopper', stand: [5.4, 2, 5.5], aim: [4, 0.85, 5.5], result: [4, 0, 5], sneak: true },
+      { set: 'dirt', at: [[2, 1, 5], [3, 1, 5]] },
+      { set: 'cobblestone', at: [[3, 2, 5]] },
+      { item: 'beehive', stand: [1.4, 2, 2.5], aim: [3.1, 1, 2.5], result: [3, 1, 2] },
+      { item: 'beehive', stand: [1.4, 2, 3.5], aim: [3.1, 1, 3.5], result: [3, 1, 3] },
+      { item: 'beehive', stand: [1.4, 2, 4.5], aim: [3.1, 1, 4.5], result: [3, 1, 4] },
+      { item: 'dandelion', stand: [-0.5, 2, 2.5], aim: [1.5, 2, 2.5], result: [1, 2, 2] },
+      { item: 'dandelion', stand: [-0.5, 2, 3.5], aim: [1.5, 2, 3.5], result: [1, 2, 3] },
+      { item: 'dandelion', stand: [-0.5, 2, 4.5], aim: [1.5, 2, 4.5], result: [1, 2, 4] },
+      { set: 'glass', at: [[1, 2, 1], [2, 2, 1], [0, 2, 2], [0, 2, 3], [0, 2, 4], [1, 2, 5], [2, 2, 5]] },
+      { item: 'observer', stand: [3.5, 3, 5.5], aim: [3.5, 3, 1.7], result: [3, 3, 1] },
+      { item: 'daylight_detector', stand: [3.5, 2, -1.5], aim: [3.5, 3.4, 1], result: [3, 3, 0] },
+      { item: 'redstone', stand: [5.4, 2, 2.5], aim: [3.7, 3, 2.5], result: [3, 3, 2], sneak: true },
+      { item: 'redstone', stand: [5.4, 2, 3.5], aim: [3.7, 3, 3.5], result: [3, 3, 3], sneak: true },
+      { item: 'redstone', stand: [5.4, 2, 4.5], aim: [3.7, 3, 4.5], result: [3, 3, 4], sneak: true },
+      { item: 'water_bucket', stand: [5.4, 2, 1.5], aim: [4.5, 1, 1.5], result: [4, 1, 1] },
+      { wait: 80 },
+      { set: 'glass', at: [[1, 3, 1], [2, 3, 1], [1, 3, 2], [2, 3, 2], [1, 3, 3], [2, 3, 3], [1, 3, 4], [2, 3, 4]] },
+      { ignore: [[2, 1, 6]] },
+    ]);
+  },
+};
