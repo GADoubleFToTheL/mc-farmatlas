@@ -216,31 +216,31 @@
       "26.62",
       "26.71"
     ],
-    "date": "2026-12-23",
-    "hours": 8,
+    "date": "2026-12-24",
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:gold_nugget",
-        "perHour": 138
+        "perHour": 128
       },
       {
         "item": "farmatlas:xp",
-        "perHour": 1444
+        "perHour": 1337
       },
       {
         "item": "minecraft:golden_sword",
-        "perHour": 64
+        "perHour": 65
       },
       {
         "item": "minecraft:gold_ingot",
-        "perHour": 6
+        "perHour": 7
       },
       {
         "item": "minecraft:rotten_flesh",
-        "perHour": 139
+        "perHour": 132
       }
     ],
-    "conditions": "Vier Stunden am Stück an vier Lavaseen in natürlichem Gelände, zwei auf 26.62 und zwei auf 26.71, Simulationsdistanz 4. Der Testspieler stand eingemauert in der Kabine und schlug zweimal pro Sekunde mit einem Eisenschwert ohne Verzauberung zu. Im Mittel waren es 275 Piglins pro Stunde. Die beiden Plätze auf Y 72 und 75 brachten 172 und 151 Goldklumpen, die beiden auf Y 45 nur 97 und 133. Mit Plünderung III stieg der Ertrag in einer Stunde von 163 auf 297 Klumpen. Dem Testspieler ist dabei nichts passiert. In acht weiteren Läufen von je einer Stunde, gedreht und gespiegelt, waren es 220 bis 330 Piglins, 113 bis 166 Klumpen und 1.143 bis 1.724 Erfahrungspunkte. Einmal verlor er dort dreieinhalb Herzen. Er hat auf beiden Versionen auch alle Falltüren, einen Teil der Fackeln und Dachstufen, den letzten Block im Grubenboden und den Eingang selbst gesetzt, und alles saß richtig."
+    "conditions": "Zwei Läufe von je einer Spielstunde auf beiden Versionen über zwei Lavaseen in natürlichem Gelände, einmal mit dem Kabinenboden auf Y 45 und einmal auf Y 75, dort gedreht und gespiegelt: 101 bis 158 Goldklumpen und 1.046 bis 1.645 Erfahrungspunkte. Der Testspieler stand eingemauert in der Kabine und schlug zweimal pro Sekunde mit einem Eisenschwert ohne Verzauberung zu. Die Truhe wurde alle zehn Minuten geleert. Frühere Läufe von je vier Stunden an vier Lavaseen brachten im Mittel 138 Klumpen und 1.444 Erfahrungspunkte von 275 Piglins pro Stunde, auf Y 72 und 75 mehr als auf Y 45. Mit Plünderung III stieg der Ertrag in einer Stunde von 163 auf 297 Klumpen. In allen Läufen hat der Testspieler ein einziges Mal etwas abbekommen, das kostete dreieinhalb Herzen. Er hat auf beiden Versionen auch alle Falltüren, einen Teil der Fackeln und Dachstufen, den letzten Block im Grubenboden und den Eingang selbst gesetzt, und alles saß richtig. Simulationsdistanz 4."
   },
   "rate": null,
   "status": "ungeprueft",

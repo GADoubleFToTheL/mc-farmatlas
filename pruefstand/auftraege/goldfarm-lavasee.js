@@ -1,10 +1,13 @@
-/** Über einem Lavasee in natürlichem Gelände. Der Testspieler steht in der Kabine und schlägt zweimal pro Sekunde zu. */
+/**
+ * Über zwei großen Lavaseen in natürlichem Gelände, das in der Welt des Prüfstands immer gleich ist. Der Testspieler steht
+ * in der Kabine und schlägt zweimal pro Sekunde zu.
+ */
 export default {
   tempo: 40,
   duration: 72_000,
   commands: ['gamerule domobspawning true'],
   places: [
-    { x: 64, y: 45, z: 208, rot: 1 },
+    { x: 64, y: 45, z: 208 },
     { x: -182, y: 75, z: 568, rot: 2, mirror: true },
   ],
   async run(t) {

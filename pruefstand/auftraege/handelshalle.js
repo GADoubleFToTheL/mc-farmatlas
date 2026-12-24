@@ -1,6 +1,6 @@
 /**
  * Jeder Dorfbewohner kommt in seine Zelle, erst danach kommt sein Arbeitsblock dazu. Drei Spieltage später muss er noch
- * dort sein, den passenden Beruf haben und täglich zweimal aufgefüllt haben.
+ * dort sein, den passenden Beruf haben und mindestens fünfmal aufgefüllt haben: zweimal am Tag, am ersten manchmal nur einmal.
  */
 const PROFESSION = { composter: 1, fletching_table: 4, lectern: 5, brewing_stand: 7, blast_furnace: 8, smithing_table: 10, stonecutter_block: 13 };
 

@@ -75,7 +75,7 @@ export const jobSchema = z.strictObject({
   dimension: z.enum(['overworld', 'nether', 'the_end']).optional(),
   run: flow,
   end: flow,
-});
+}).refine((job) => (job.warmup ?? 0) < (job.duration ?? Infinity), 'warmup muss kürzer sein als duration: Der Vorlauf zählt zur Laufzeit mit.');
 export type Place = z.infer<typeof place>;
 
 /** Vier Orte mit anderen Koordinaten, Höhen und Ausrichtungen: Bedrock rundet Positionen je nach Ort anders. */
@@ -146,6 +146,8 @@ export type Message =
   | { t: 'error'; place?: number; text: string }
   | { t: 'done' };
 
+/** Diese Prüfung macht main.js in jedem Lauf. Über die Farm sagt sie nichts. */
+const STILL_ALIVE = 'Der Testspieler lebt noch';
 const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 const amount = (n: number) => n.toLocaleString('de-DE', { maximumFractionDigits: n < 20 ? 1 : 0 });
 const list = (items: Counts) => Object.entries(items).map(([id, n]) => `${amount(n)} ${displayName(id)}`).join(', ') || 'nichts';
@@ -175,6 +177,7 @@ export function evaluate(messages: Message[], places: number[], measured: Readon
     if (end.fight) lines.push(`       Testspieler: ${end.fight.hits} Treffer, wenigste Leben ${end.fight.lowestHealth} von 20${end.fight.pushed ? `, ${end.fight.pushed}-mal vom Platz gestoßen` : ''}`);
   }
   if (results.length > 0) {
+    const hours = results.reduce((sum, r) => sum + r.hours, 0);
     lines.push('', 'Mittel pro Spielstunde und Farm:');
     const rates = [...new Set([...measured.map((m) => m.item), ...results.flatMap((r) => Object.keys(r.gained))])].map((id) => {
       const values = results.map((r) => (r.gained[id] ?? 0) / r.hours);
@@ -184,17 +187,21 @@ export function evaluate(messages: Message[], places: number[], measured: Readon
       const known = measured.find((m) => m.item === id)?.perHour;
       lines.push(`  ${displayName(id)}: ${amount(now)} (${values.map(amount).join(' / ')})${known === undefined ? '' : `, im Katalog ${amount(known)}`}`);
       if (known === undefined) continue;
-      if (now < known * 0.75) {
+      // Die Wurzel lässt Platz für den Zufall bei kleinen Mengen.
+      if (now * hours < known * hours * 0.75 - Math.sqrt(known * hours)) {
         problems.push(`${displayName(id)}: nur ${amount(now)} pro Stunde statt ${amount(known)}`);
         continue;
       }
-      // Ein einzelner Ort darf stärker schwanken, aber nicht ausfallen. Die Wurzel lässt Platz für den Zufall bei kleinen Mengen.
+      // Ein einzelner Ort darf stärker schwanken, aber nicht ausfallen.
       for (const [i, r] of results.entries()) {
         const expected = known * r.hours;
         if ((r.gained[id] ?? 0) < expected * 0.6 - Math.sqrt(expected)) problems.push(`Ort ${r.nr}: ${displayName(id)} nur ${amount(values[i]!)} pro Stunde statt ${amount(known)}`);
       }
     }
   }
+  // Sonst hätte auch eine Farm bestanden, die gar nichts liefert.
+  const proof = results.some((r) => Object.keys(r.gained).length > 0) || messages.some((m) => m.t === 'check' && m.text !== STILL_ALIVE);
+  if (measured.length === 0 && !proof) problems.push('Nichts gemessen: kein Ertrag und keine Prüfung');
   for (const m of messages) {
     if (m.t === 'error') problems.push(`${m.place ? `Ort ${m.place}: ` : ''}${m.text.trim()}`);
     if (m.t !== 'check') continue;
@@ -297,6 +304,9 @@ function play(dir: string, server: string, env: Record<string, string>, onMessag
       const rows = (rest + text).split('\n');
       rest = rows.pop() ?? '';
       for (const row of rows) {
+        // Fehler, die kein Auftrag abgefangen hat, meldet nur der Server selbst.
+        const lost = / ERROR\] \[Scripting\] (.*)$/.exec(row)?.[1];
+        if (lost && !messages.some((x) => x.t === 'error' && x.text === lost)) messages.push({ t: 'error', text: lost });
         const m = /@@([a-z0-9]+)\|(\d+)\|(\d+)\|(.*)$/.exec(row);
         if (!m) continue;
         const got = parts.get(m[1]!) ?? [];
@@ -313,7 +323,8 @@ function play(dir: string, server: string, env: Record<string, string>, onMessag
     };
     child.stdout.on('data', read);
     child.stderr.on('data', read);
-    for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => { child.kill('SIGKILL'); reject(new UserError('Abgebrochen.')); });
+    // Mit `once` bräche ein zweites Signal, etwa beim Schließen des Fensters, das Aufräumen ab.
+    for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.on(signal, () => { child.kill('SIGKILL'); reject(new UserError('Abgebrochen.')); });
     child.on('error', reject);
     child.on('exit', () => {
       clearTimeout(silence);
@@ -323,11 +334,16 @@ function play(dir: string, server: string, env: Record<string, string>, onMessag
   });
 }
 
+function readOptions() {
+  try {
+    return parseArgs({ allowPositionals: true, options: { server: { type: 'string' }, ort: { type: 'string' }, hilfe: { type: 'boolean' } } });
+  } catch (error) {
+    throw new UserError(`Eine Option stimmt nicht: ${error instanceof Error ? error.message : error}\n${HELP}`);
+  }
+}
+
 async function main(): Promise<number> {
-  const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    options: { server: { type: 'string' }, ort: { type: 'string' }, hilfe: { type: 'boolean' } },
-  });
+  const { values, positionals } = readOptions();
   const [name] = positionals;
   if (values.hilfe || !name) {
     console.log(HELP);
@@ -373,7 +389,7 @@ async function main(): Promise<number> {
     const { messages, log } = await play(dir, server.dir, clock, (m) => {
       if (m.t === 'log') console.log(`  [Ort ${m.place}, Tick ${m.tick}] ${typeof m.value === 'string' ? m.value : JSON.stringify(m.value)}`);
       const percent = m.t === 'sample' && job.duration ? Math.floor((m.tick / job.duration) * 4) * 25 : 0;
-      if (percent > shown) console.log(`  ${(shown = percent)} % nach ${((Date.now() - started) / 60_000).toFixed(1)} Minuten`);
+      if (percent > shown) console.log(`  ${(shown = percent)} % nach ${amount((Date.now() - started) / 60_000)} Minuten`);
     });
     const { lines, problems } = evaluate(messages, farms.map((f) => f.nr), job.duration ? farm.test?.measured ?? [] : []);
     console.log(`\n${lines.join('\n')}\n`);

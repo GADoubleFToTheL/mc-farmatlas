@@ -1,4 +1,4 @@
-/** Hebt den Graben aus und baut die Farm komplett von Hand nach. */
+/** Hebt den Graben aus, baut die Farm nach, lockt zwei Kühe hinein, schließt den Zaun und öffnet die Falltür mit einem Klick darüber hinweg. */
 export default {
   tempo: 20,
   built: 0,
@@ -6,58 +6,27 @@ export default {
   async run(t) {
     await t.join([-2, 3, 1]);
     await t.build([
-      { clear: [[3, 0, 2], [3, 1, 2], [3, 2, 2], [3, 0, 3], [3, 1, 3], [3, 2, 3], [3, 0, 4], [3, 1, 4], [3, 2, 4], [3, 0, 5], [3, 1, 5], [3, 2, 5], [3, 0, 6], [3, 1, 6], [3, 2, 6], [3, 0, 7], [3, 1, 7], [3, 2, 7], [3, 0, 8], [3, 1, 8], [3, 2, 8], [3, 0, 9], [3, 1, 9], [3, 2, 9], [3, 0, 10], [3, 1, 10], [3, 2, 10], [3, 0, 11], [3, 1, 11], [3, 2, 11], [3, 0, 12], [3, 1, 12], [3, 2, 12], [3, 0, 13], [3, 1, 13], [3, 2, 13], [3, 0, 14], [3, 1, 14], [3, 2, 14], [3, 0, 15], [3, 1, 15], [3, 2, 15], [3, 0, 16], [3, 1, 16], [3, 2, 16], [3, 0, 17], [3, 1, 17], [3, 2, 17], [5, 2, 8], [5, 2, 7]] },
-      { item: 'chest', stand: [3.5, 3, 18.25], aim: [3.5, 0.02, 17.3], result: [3, 0, 17] },
-      { item: 'hopper', stand: [3.5, 0, 14.4], aim: [3.5, 0.5, 17], result: [3, 0, 16], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 13.4], aim: [3.5, 0.5, 16], result: [3, 0, 15], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 12.4], aim: [3.5, 0.5, 15], result: [3, 0, 14], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 11.4], aim: [3.5, 0.5, 14], result: [3, 0, 13], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 10.4], aim: [3.5, 0.5, 13], result: [3, 0, 12], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 9.4], aim: [3.5, 0.5, 12], result: [3, 0, 11], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 8.4], aim: [3.5, 0.5, 11], result: [3, 0, 10], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 7.4], aim: [3.5, 0.5, 10], result: [3, 0, 9], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 6.4], aim: [3.5, 0.5, 9], result: [3, 0, 8], sneak: true },
-      { item: 'hopper', stand: [3.5, 0, 5.4], aim: [3.5, 0.5, 8], result: [3, 0, 7], sneak: true },
+      { clear: [1, 2, 3, 4, 5, 6, 7].flatMap((z) => [[3, 0, z], [3, 1, z], [3, 2, z]]) },
+      { item: 'chest', stand: [3.5, 3, 8.25], aim: [3.5, 0.02, 7.3], result: [3, 0, 7] },
+      { item: 'ladder', stand: [3.5, 0, 4.4], aim: [3.5, 1.5, 8], result: [3, 1, 7] },
+      { item: 'ladder', stand: [3.5, 0, 4.4], aim: [3.5, 2.5, 8], result: [3, 2, 7] },
       { item: 'hopper', stand: [3.5, 0, 4.4], aim: [3.5, 0.5, 7], result: [3, 0, 6], sneak: true },
       { item: 'hopper', stand: [3.5, 0, 3.4], aim: [3.5, 0.5, 6], result: [3, 0, 5], sneak: true },
       { item: 'hopper', stand: [3.5, 0, 2.4], aim: [3.5, 0.5, 5], result: [3, 0, 4], sneak: true },
-      { item: 'hopper', stand: [3.5, 3, 1.6], aim: [3.5, 0.85, 4], result: [3, 0, 3], sneak: true },
-      { item: 'hopper', stand: [3.5, 3, 1.6], aim: [3.5, 0.85, 3], result: [3, 0, 2], sneak: true },
-      { item: 'ladder', stand: [3.5, 0.7, 14.5], aim: [3.5, 1.5, 18], result: [3, 1, 17] },
-      { item: 'ladder', stand: [3.5, 0.7, 14.5], aim: [3.5, 2.5, 18], result: [3, 2, 17] },
+      { item: 'hopper', stand: [3.5, 0, 1.4], aim: [3.5, 0.5, 4], result: [3, 0, 3], sneak: true },
+      { item: 'hopper', stand: [3.5, 3, 0.6], aim: [3.5, 0.85, 3], result: [3, 0, 2], sneak: true },
+      { item: 'hopper', stand: [3.5, 3, 0.6], aim: [3.5, 0.85, 2], result: [3, 0, 1], sneak: true },
+      { item: 'dirt', stand: [2.3, 3, 6.5], aim: [4, 1.5, 6.5], result: [3, 1, 6], sneak: true },
+      { item: 'dirt', stand: [1.6, 3, 1.5], aim: [4, 2.5, 1.5], result: [3, 2, 1] },
       { item: 'dirt', stand: [1.6, 3, 2.5], aim: [4, 2.5, 2.5], result: [3, 2, 2] },
-      { item: 'dirt', stand: [1.6, 3, 3.5], aim: [4, 2.5, 3.5], result: [3, 2, 3] },
       { item: 'dirt', stand: [1.6, 3, 4.5], aim: [4, 2.5, 4.5], result: [3, 2, 4] },
       { item: 'dirt', stand: [1.6, 3, 5.5], aim: [4, 2.5, 5.5], result: [3, 2, 5] },
       { item: 'dirt', stand: [1.6, 3, 6.5], aim: [4, 2.5, 6.5], result: [3, 2, 6] },
-      { item: 'dirt', stand: [1.6, 3, 9.5], aim: [4, 2.5, 9.5], result: [3, 2, 9] },
-      { item: 'dirt', stand: [1.6, 3, 10.5], aim: [4, 2.5, 10.5], result: [3, 2, 10] },
-      { item: 'dirt', stand: [1.6, 3, 11.5], aim: [4, 2.5, 11.5], result: [3, 2, 11] },
-      { item: 'dirt', stand: [1.6, 3, 12.5], aim: [4, 2.5, 12.5], result: [3, 2, 12] },
-      { item: 'dirt', stand: [1.6, 3, 13.5], aim: [4, 2.5, 13.5], result: [3, 2, 13] },
-      { item: 'dirt', stand: [1.6, 3, 14.5], aim: [4, 2.5, 14.5], result: [3, 2, 14] },
-      { item: 'dirt', stand: [1.6, 3, 15.5], aim: [4, 2.5, 15.5], result: [3, 2, 15] },
-      { item: 'dirt', stand: [2.3, 3, 16.5], aim: [4, 1.5, 16.5], result: [3, 1, 16] },
-      { item: 'dirt', stand: [1.6, 3, 16.5], aim: [4, 2.5, 16.5], result: [3, 2, 16] },
-      { item: 'trapdoor', stand: [4.7, 3, 8.5], aim: [3, 2.8, 8.5], result: [3, 2, 8] },
-      { item: 'trapdoor', stand: [4.7, 3, 7.5], aim: [3, 2.8, 7.5], result: [3, 2, 7] },
-      { item: 'lever', stand: [7.5, 3, 8.5], aim: [5, 2.5, 8.5], result: [5, 2, 8] },
-      { item: 'lever', stand: [7.5, 3, 7.5], aim: [5, 2.5, 7.5], result: [5, 2, 7] },
-      { item: 'glass', stand: [0.5, 3, 7.5], aim: [2.5, 3, 7.5], result: [2, 3, 7] },
-      { item: 'glass', stand: [0.5, 3, 8.5], aim: [2.5, 3, 8.5], result: [2, 3, 8] },
-      { item: 'glass', stand: [6.5, 3, 7.5], aim: [4.5, 3, 7.5], result: [4, 3, 7] },
-      { item: 'glass', stand: [6.5, 3, 8.9], aim: [4.5, 3, 8.5], result: [4, 3, 8] },
-      { item: 'glass', stand: [3.5, 3, 11.5], aim: [3.5, 3, 9.5], result: [3, 3, 9] },
-      { item: 'glass', stand: [3.5, 3, 4.5], aim: [3.5, 3, 6.5], result: [3, 3, 6] },
-      { item: 'glass', stand: [3.5, 3, 4.8], aim: [3.5, 4, 6.5], result: [3, 4, 6] },
-      { item: 'glass', stand: [5.8, 3, 7.5], aim: [4.5, 4, 7.5], result: [4, 4, 7] },
-      { item: 'glass', stand: [5.8, 3, 8.9], aim: [4.5, 4, 8.5], result: [4, 4, 8] },
-      { item: 'glass', stand: [3.5, 3, 10.8], aim: [3.5, 4, 9.5], result: [3, 4, 9] },
-      { item: 'smooth_stone_slab', stand: [1.2, 3, 7.5], aim: [4, 4.8, 7.5], result: [3, 4, 7] },
-      { item: 'smooth_stone_slab', stand: [1.2, 3, 8.5], aim: [4, 4.8, 8.5], result: [3, 4, 8] },
+      { item: 'trapdoor', stand: [4.7, 3, 3.5], aim: [3, 2.8, 3.5], result: [3, 2, 3] },
       { item: 'oak_fence', stand: [2.2, 3, 5], aim: [0.5, 3, 6.5], result: [0, 3, 6] },
       { item: 'oak_fence', stand: [2, 3, 5], aim: [1.5, 3, 6.5], result: [1, 3, 6] },
       { item: 'oak_fence', stand: [2.5, 3, 5], aim: [2.5, 3, 6.5], result: [2, 3, 6] },
+      { item: 'oak_fence', stand: [3.5, 3, 5], aim: [3.5, 3, 6.5], result: [3, 3, 6] },
       { item: 'oak_fence', stand: [4.5, 3, 5], aim: [4.5, 3, 6.5], result: [4, 3, 6] },
       { item: 'oak_fence', stand: [5, 3, 5], aim: [5.5, 3, 6.5], result: [5, 3, 6] },
       { item: 'oak_fence', stand: [4.8, 3, 5], aim: [6.5, 3, 6.5], result: [6, 3, 6] },
@@ -77,7 +46,28 @@ export default {
       { item: 'oak_fence', stand: [2.5, 3, 2], aim: [2.5, 3, 0.5], result: [2, 3, 0] },
       { item: 'oak_fence', stand: [4.5, 3, 2], aim: [4.5, 3, 0.5], result: [4, 3, 0] },
       { item: 'oak_fence', stand: [5, 3, 2], aim: [5.5, 3, 0.5], result: [5, 3, 0] },
-      { item: 'fence_gate', stand: [3.5, 3, -1.6], aim: [3.5, 3, 0.5], result: [3, 3, 0] },
+      { ignore: [[3, 3, 0]] },
     ]);
+    // Zwei Kühe nacheinander durch die Lücke im Zaun locken: Der Testspieler steht mit Weizen am anderen Ende der Weide.
+    const inside = () => t.mobs('cow', [1, 3, 1], [5, 3, 5]).length;
+    t.tester.teleport(t.point([3.5, 3, 4.8]));
+    t.tester.setItem(new t.mc.ItemStack('minecraft:wheat', 1), 0, true);
+    for (let cow = 1; cow <= 2; cow++) {
+      await t.summon('cow', [3, 3, -4], { event: 'minecraft:spawn_adult' });
+      for (let i = 0; i < 60 && inside() < cow; i++) await t.wait(20);
+    }
+    await t.build([{ item: 'oak_fence', stand: [3.5, 3, -1.6], aim: [3.5, 3, 0.5], result: [3, 3, 0] }]);
+    t.tester.teleport(t.point([3.5, 3, 0.07]));
+    await t.wait(200);
+    t.check('Beide Kühe sind auf der Weide', inside() === 2, inside());
+    // Die Falltür mit einem Klick über den Zaun öffnen. Steht eine Kuh davor, noch einmal probieren
+    const open = () => t.block([3, 2, 3]).permutation.getState('open_bit');
+    for (let i = 0; i < 10 && !open(); i++) {
+      t.tester.lookAtLocation(t.point([3.5, 3, 3.5]));
+      await t.wait(10);
+      t.tester.interact();
+      await t.wait(40);
+    }
+    t.check('Die Falltür geht über den Zaun hinweg auf', open());
   },
 };

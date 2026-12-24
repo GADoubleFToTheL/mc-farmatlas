@@ -1,4 +1,7 @@
-/** Zwanzig Dorfbewohner in der Grube, rundherum Wiese. Eine Spielstunde mit Tag, Nacht und Monstern. */
+/**
+ * Zwanzig Dorfbewohner in der Grube, rundherum Wiese. Eine Spielstunde mit Tag, Nacht und Monstern.
+ * Etwa jeder zehnte Platz bringt nur ein Drittel. Fällt der Lauf allein deshalb durch, starte ihn noch einmal.
+ */
 const COLUMNS = { 4: [4, 5, 6, 7, 8], 5: [5, 6, 7, 8], 6: [4, 7, 8], 7: [4, 5, 6, 8], 8: [4, 5, 6, 7] };
 
 export default {

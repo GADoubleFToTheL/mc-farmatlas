@@ -79,7 +79,7 @@
   "pitfalls": [
     "Lava vor dem Wasser gesetzt: Dann kann die Lava bis ans Wasser fließen, bevor es abläuft. Immer erst Wasser, dann Lava.",
     "Loch vergessen oder an der falschen Stelle: Das Wasser erreicht die Lavaquelle und macht daraus Obsidian.",
-    "Ein Teil des Bruchsteins fällt in die Lava und verbrennt. Im Test war es knapp ein Drittel. Eine Stufe über der Lava verringert den Verlust.",
+    "Ein Teil des Bruchsteins fällt in die Lava und verbrennt. Im Test waren es rund 40 Prozent. Eine Stufe über der Lava verringert den Verlust.",
     "Im Nether funktioniert der Generator nicht, weil Wasser dort verdampft."
   ],
   "blueprint": {

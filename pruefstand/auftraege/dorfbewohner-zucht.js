@@ -12,10 +12,16 @@ export default {
       const [x, , z] = t.toPlan(e.location);
       return x > 0.8 && x < 7.2 && z > 3.05 && z < 10.05;
     };
+    const inTower = (e) => {
+      const [x, y, z] = t.toPlan(e.location);
+      return x > 3 && x < 5 && y > 2.9 && z > 1 && z < 3.05;
+    };
     const report = (round) => {
       const children = all().filter(inRoom);
-      t.check(`Durchgang ${round}: Acht Kinder sind im Zimmer groß geworden`, children.length === 8 && !children.some((e) => e.hasComponent('minecraft:is_baby')), children.length);
-      t.check(`Durchgang ${round}: Niemand ist entkommen, die Eltern sitzen im Turm`, all().length === 10, all().length);
+      const small = children.filter((e) => e.hasComponent('minecraft:is_baby')).length;
+      t.check(`Durchgang ${round}: Acht Kinder sind im Zimmer groß geworden`, children.length === 8 && small === 0, `${children.length}, davon noch klein: ${small}`);
+      const parents = all().filter(inTower).length;
+      t.check(`Durchgang ${round}: Niemand ist entkommen, die Eltern sitzen im Turm`, all().length === 10 && parents === 2, `${all().length} Dorfbewohner, ${parents} im Turm`);
     };
     await t.join([25, 1, -8], { mode: 'Creative' });
     await t.villager([3, 3, 1]);
@@ -37,7 +43,8 @@ export default {
     for (const e of all().filter(inRoom)) e.teleport({ x: pit.x + 0.5, y: pit.y, z: pit.z + 0.5 });
     await t.until(53_200);
     for (const n of [64, 64, 32]) t.drop([3, 3, 1], 'carrot', n);
-    await t.until(93_000);
+    // Die letzten kommen manchmal erst am nächsten Morgen, und dann brauchen sie noch einen Tag.
+    await t.until(105_000);
     report(2);
   },
 };

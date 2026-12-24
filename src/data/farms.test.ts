@@ -10,11 +10,13 @@ import { computeMaterials } from '../lib/materials';
 import type { LocalFarmRecord } from '../lib/localfarm';
 import { validateFarm } from '../lib/schema';
 import { blockAt, structureFromBlueprint } from '../lib/structure';
+import { transformDirection } from '../lib/transform';
 import { isAir } from '../lib/blockstate';
 import { buildCatalog, REPO_FARMS } from './farms';
 
 const dir = fileURLToPath(new URL('../../data/farms/', import.meta.url));
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+const STEP = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] } as const;
 
 it('Ein angehängter Import bleibt als eigene Farm erreichbar, wenn der Katalog später selbst einen Bauplan bekommt', () => {
   const farm = REPO_FARMS.find((f) => f.blueprint)!;
@@ -62,6 +64,18 @@ describe('Farm-Dateien', () => {
       expect(Object.fromEntries(perLayer)).toEqual(Object.fromEntries(total.items));
       expect(water).toBe(total.fluids.water);
       expect(total.items.size).toBeGreaterThan(0);
+
+      // Jede halbe Doppeltruhe hat ihre andere Hälfte neben sich, sonst zeigt das Bild zwei halbe Truhen.
+      structure.blocks.forEach((_, i) => {
+        const cx = i % structure.size.x;
+        const cy = Math.floor(i / (structure.size.x * structure.size.z));
+        const cz = Math.floor(i / structure.size.x) % structure.size.z;
+        const { id, props: { type, facing } } = blockAt(structure, cx, cy, cz);
+        if (!id.endsWith('chest') || (type !== 'left' && type !== 'right')) return;
+        const [dx, dz] = STEP[transformDirection(facing as keyof typeof STEP, type === 'left' ? 'rotate-cw' : 'rotate-ccw')];
+        expect(blockAt(structure, cx + dx, cy, cz + dz), `Truhe bei ${cx}/${cy}/${cz}`)
+          .toMatchObject({ id, props: { facing, type: type === 'left' ? 'right' : 'left' } });
+      });
     });
   }
 });

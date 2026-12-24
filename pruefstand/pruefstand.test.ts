@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Blueprint } from '../src/lib/schema';
 import { blockAt, structureFromBlueprint } from '../src/lib/structure';
 import { orientStructure } from '../src/lib/transform';
-import { evaluate, levelDat, loadJob, withSoil, type Message } from './lauf';
+import { evaluate, jobSchema, levelDat, loadJob, withSoil, type Message } from './lauf';
 import { blockToWorld, sameBlock, toPlan, toWorld, turnFace } from './pack/scripts/plan.js';
 
 const files = (dir: string, ending: string) =>
@@ -22,6 +22,11 @@ describe('Aufträge', () => {
 
   it.each(jobs)('%s ist gültig', async (name) => {
     await expect(loadJob(name)).resolves.toBeDefined();
+  });
+
+  it('zählen den Vorlauf zur Laufzeit', () => {
+    expect(jobSchema.safeParse({ tempo: 40, warmup: 24_000, duration: 72_000 }).success).toBe(true);
+    expect(jobSchema.safeParse({ tempo: 40, warmup: 72_000, duration: 72_000 }).success).toBe(false);
   });
 });
 
@@ -105,12 +110,28 @@ describe('evaluate', () => {
   });
 
   it('lässt durchfallen, was zu wenig liefert, falsch ankommt, fehlschlägt oder ausbleibt', () => {
-    expect(evaluate(run(70), [1], known).problems).toHaveLength(1);
+    expect(evaluate(run(60), [1], known).problems).toHaveLength(1);
     expect(evaluate(run(0), [1], known).problems).toHaveLength(1);
     expect(evaluate(run(90, [{ t: 'check', place: 1, ok: false, text: 'Kein Huhn fehlt' }]), [1], known).problems).toHaveLength(1);
     expect(evaluate(run(90, [{ t: 'error', text: 'Absturz' }]), [1], known).problems).toHaveLength(1);
     expect(evaluate(run(90), [1, 2], known).problems).toEqual(['Ort 2 hat kein Ergebnis geliefert']);
     const wrong = run(90).map((m): Message => (m.t === 'placed' ? { ...m, wrong: 3, examples: [{ at: [0, 0, 0] }] } : m));
     expect(evaluate(wrong, [1], known).problems).toHaveLength(1);
+  });
+
+  it('lässt Platz für den Zufall, je mehr gemessen wird, desto weniger', () => {
+    const four = [1, 2, 3, 4].flatMap((place) => run(70).map((m) => ({ ...m, place }) as Message));
+    expect(evaluate(run(70), [1], known).problems).toEqual([]);
+    expect(evaluate(four, [1, 2, 3, 4], known).problems).toEqual([]);
+    const few = [1, 2, 3, 4].flatMap((place) => run(68).map((m) => ({ ...m, place }) as Message));
+    expect(evaluate(run(68), [1], known).problems).toEqual([]);
+    expect(evaluate(few, [1, 2, 3, 4], known).problems).toHaveLength(1);
+  });
+
+  it('besteht nicht, wenn eine neue Farm nichts liefert und nichts geprüft wurde', () => {
+    const check = (text: string): Message => ({ t: 'check', place: 1, ok: true, text });
+    expect(evaluate(run(0, [check('Der Testspieler lebt noch')]), [1], []).problems).toEqual(['Nichts gemessen: kein Ertrag und keine Prüfung']);
+    expect(evaluate(run(0, [check('Kein Huhn fehlt')]), [1], []).problems).toEqual([]);
+    expect(evaluate(run(5), [1], []).problems).toEqual([]);
   });
 });

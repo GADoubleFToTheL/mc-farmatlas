@@ -3,7 +3,7 @@
  * und meldet, was herauskommt. Der Starter (lauf.ts) legt job.js und data.js daneben und liest die Meldungen mit.
  */
 import * as mc from '@minecraft/server';
-import { spawnSimulatedPlayer } from '@minecraft/server-gametest';
+import { LookDuration, spawnSimulatedPlayer } from '@minecraft/server-gametest';
 import { COMMANDS, FARMS } from './data.js';
 import job from './job.js';
 import { atRest, blockText, blockToWorld, sameBlock, toPlan, toWorld, turnFace } from './plan.js';
@@ -70,10 +70,13 @@ function findContainers(f) {
   scan(f, (block, _, at) => {
     const size = block?.isAir ? 0 : containerOf(block)?.size;
     if (!size) return;
-    const half = size === 54 && found.find((c) => c.size === 54 && !c.paired && c.block.typeId === block.typeId
-      && c.at[1] === at[1] && Math.abs(c.at[0] - at[0]) + Math.abs(c.at[2] - at[2]) === 1);
+    // Beide Hälften schauen in dieselbe Richtung und liegen quer dazu nebeneinander.
+    const facing = block.permutation.getState('minecraft:cardinal_direction');
+    const [along, across] = facing === 'north' || facing === 'south' ? [0, 2] : [2, 0];
+    const half = size === 54 && found.find((c) => c.size === 54 && !c.paired && c.block.typeId === block.typeId && c.facing === facing
+      && c.at[1] === at[1] && c.at[across] === at[across] && Math.abs(c.at[along] - at[along]) === 1);
     if (half) half.paired = true;
-    else found.push({ at, size, block });
+    else found.push({ at, size, block, facing });
   });
   return found;
 }
@@ -97,7 +100,9 @@ function count(f) {
     const bag = f.tester.getComponent('minecraft:inventory').container;
     for (const [item, n] of Object.entries(itemsIn(bag))) addTo(sum, item, n);
     const held = bag.getItem(0);
-    if (held && held.typeId === f.hand) addTo(sum, f.hand, -held.amount);
+    // Nach dem Ausgießen liegt dort der leere Eimer.
+    const poured = held?.typeId === 'minecraft:bucket' && f.hand?.endsWith('_bucket');
+    if (held && (held.typeId === f.hand || poured)) addTo(sum, held.typeId, -held.amount);
     addTo(sum, XP, f.tester.getTotalXp());
   }
   return sum;
@@ -108,7 +113,7 @@ function around(f) {
   const mobs = {};
   const floor = {};
   const from = { x: f.origin.x - 4, y: f.origin.y - 4, z: f.origin.z - 4 };
-  for (const e of f.dim.getEntities({ location: from, volume: { x: f.size[0] + 8, y: f.size[1] + 8, z: f.size[2] + 8 } })) {
+  for (const e of f.dim.getEntities({ location: from, volume: { x: f.size[0] + 7, y: f.size[1] + 7, z: f.size[2] + 7 } })) {
     const stack = e.getComponent('minecraft:item')?.itemStack;
     if (stack) addTo(floor, stack.typeId, stack.amount);
     else if (e.typeId !== 'minecraft:player') addTo(mobs, e.typeId, 1);
@@ -137,7 +142,7 @@ async function placeByHand(f, step) {
   const far = Math.hypot(...Object.values(minus(aim, eye))) > 5;
   const hit = far ? undefined : f.dim.getBlockFromRay(eye, toward(eye, aim), { maxDistance: 15, includePassableBlocks: true });
   if (hit && step.sneak) {
-    // Schleichen kann der Testspieler nicht. Die freie Sicht auf die Fläche prüft der Strahl, den Block setzen wir selbst.
+    // Schleichend etwas setzen kann der Testspieler nicht. Die freie Sicht auf die Fläche prüft der Strahl, den Block setzen wir selbst.
     const target = hit.block[{ Up: 'above', Down: 'below', North: 'north', South: 'south', West: 'west', East: 'east' }[hit.face]]();
     if (target?.isAir) target.setPermutation(helper ? BlockPermutation.resolve(full(placed)) : BlockPermutation.resolve(full(want.name), want.states));
   } else if (hit) {
@@ -166,12 +171,12 @@ function expected(f, q) {
 function toolsFor(f) {
   const { dim } = f;
   const center = (q) => { const b = blockToWorld(f, q); return { x: b.x + 0.5, y: b.y, z: b.z + 0.5 }; };
-  /** Bereich zwischen zwei Blöcken (beide eingeschlossen) als Suchbereich für Mobs. */
+  /** Bereich zwischen zwei Blöcken (beide eingeschlossen) als Suchbereich für Mobs. `volume` zählt vom ersten bis zum letzten Block. */
   const area = (from, to) => {
     const a = blockToWorld(f, from);
     const b = blockToWorld(f, to);
     const low = { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), z: Math.min(a.z, b.z) };
-    return { location: low, volume: { x: Math.abs(a.x - b.x) + 1, y: Math.abs(a.y - b.y) + 1, z: Math.abs(a.z - b.z) + 1 } };
+    return { location: low, volume: { x: Math.abs(a.x - b.x), y: Math.abs(a.y - b.y), z: Math.abs(a.z - b.z) } };
   };
   const t = {
     mc,
@@ -200,12 +205,10 @@ function toolsFor(f) {
       const at = center(q);
       const below = dim.getBlock({ ...at, y: at.y - 1 });
       if (below?.isAir) below.setType('minecraft:glass');
-      if (f.tester) {
-        f.tester.teleport(at);
-        f.tester.setGameMode(GameMode[mode]);
-      } else {
-        f.tester = spawnSimulatedPlayer({ dimension: dim, ...at }, `Tester ${f.place}`, GameMode[mode]);
-      }
+      if (f.tester) f.tester.setGameMode(GameMode[mode]);
+      else f.tester = spawnSimulatedPlayer({ dimension: dim, ...at }, `Tester ${f.place}`, GameMode[mode]);
+      // Neu dazugekommen, steht er auf der Ecke des Blocks statt in der Mitte.
+      f.tester.teleport(at);
       await wait(5);
       if (look) f.tester.lookAtLocation(toWorld(f, look));
     },
@@ -271,14 +274,27 @@ function toolsFor(f) {
       await wait(2);
       f.tester.getComponent('minecraft:inventory').container.clearAll();
     },
-    /** Gibt jedem ausgewachsenen Tier im Bereich ein Futter. */
+    /**
+     * Füttert wie ein Mensch: Der Testspieler lockt die Tiere mit dem Futter an und klickt dann jedes ausgewachsene an, das
+     * nah genug steht. Was der Klick trifft, entscheidet das Spiel: Steht ein anderes Tier davor, bekommt das vordere das Futter.
+     */
     async feed(type, from, to, item) {
-      for (const e of t.mobs(type, from, to)) {
+      hand(f, item);
+      await wait(80);
+      // Zweimal reihum, denn die Tiere drängeln.
+      for (const e of [...t.mobs(type, from, to), ...t.mobs(type, from, to)]) {
         if (!e.isValid || e.hasComponent('minecraft:is_baby')) continue;
+        const { center: c } = e.getAABB();
+        const eye = { ...f.tester.location, y: f.tester.location.y + 1.62 };
+        if (Math.hypot(...Object.values(minus(c, eye))) > 3.4) continue;
         hand(f, item);
-        f.tester.interactWithEntity(e);
+        f.tester.lookAtLocation({ ...c, y: c.y + 0.3 }, LookDuration.Instant);
+        await wait(2);
+        f.tester.interact();
         await wait(2);
       }
+      // Der Stock hält das Fach besetzt. Sonst läge dort bald etwas Aufgehobenes, und die nächste Fütterung überschriebe es.
+      hand(f, 'stick');
     },
     /** Baut denselben Block immer wieder ab, sobald er nachgewachsen ist. */
     dig(q, { every = 10, item, face } = {}) {
@@ -353,8 +369,10 @@ function toolsFor(f) {
       const ignored = steps.flatMap((step) => step.ignore ?? []).map((q) => String(Object.values(minus(blockToWorld(f, q), f.origin))));
       for (const step of steps) {
         if (step.clear) for (const q of step.clear) dim.setBlockType(blockToWorld(f, q), 'minecraft:air');
-        else if (step.set) for (const q of step.at) dim.setBlockType(blockToWorld(f, q), full(step.set));
-        else if (step.item) {
+        else if (step.set) {
+          for (const q of step.at) dim.setBlockType(blockToWorld(f, q), full(step.set));
+          layers = Math.max(layers, ...step.at.map((q) => q[1] + 1));
+        } else if (step.item) {
           await placeByHand(f, step);
           layers = Math.max(layers, (step.result?.[1] ?? 0) + 1);
         }
@@ -400,12 +418,12 @@ async function runFarm(f) {
   f.start = system.currentTick;
   const sample = (kind) => say({ t: kind, place: f.place, tick: t.tick, items: count(f), ...around(f) });
   let running = true;
-  const flow = Promise.resolve(job.run?.(t)).catch((error) => fail(f, error)).finally(() => { running = false; });
+  Promise.resolve(job.run?.(t)).catch((error) => fail(f, error)).finally(() => { running = false; });
   if (job.duration) {
-    // Auch im Vorlauf regelmäßig melden, sonst hält der Starter den Server für abgestürzt.
+    // Auch im Vorlauf und auf langsamen Rechnern oft genug melden, sonst hält der Starter den Server für abgestürzt.
     const runTo = async (end) => {
       while (t.tick < end) {
-        await wait(Math.min(Math.ceil(job.duration / 20), end - t.tick));
+        await wait(Math.min(2000, end - t.tick));
         sample('sample');
       }
     };
@@ -414,11 +432,11 @@ async function runFarm(f) {
     await runTo(job.duration);
     if (running) fail(f, new Error('Der Ablauf (run) war am Ende der Messzeit noch nicht fertig'));
   } else {
-    while (running) {
+    while (running && t.tick < 1_000_000) {
       await wait(100);
       if (t.tick % 2000 < 100) sample('sample');
     }
-    await flow;
+    if (running) fail(f, new Error('Der Ablauf (run) war nach einer Million Ticks noch nicht fertig'));
   }
   for (const run of f.runs) system.clearRun(run);
   const result = { items: count(f), ...around(f), died, fight: f.fight };

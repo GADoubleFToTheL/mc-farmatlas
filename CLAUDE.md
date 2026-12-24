@@ -131,14 +131,18 @@ Einrichten, Aufträge schreiben und Ergebnisse lesen: `pruefstand/README.md`. Ku
   knifflige Stellen von Hand setzen lassen.
 - Zeitraffer über `libfaketime`: Pflanzen und Redstone bis 60-fach, alles mit Mobs oder Dorfbewohnern höchstens
   40-fach, sonst finden sie ihre Wege nicht mehr. Höchstens drei Server zugleich.
-- Eisengolems und Monster erscheinen nur mit Testspieler in 24 bis 44 Blöcken Entfernung.
+- Ohne Testspieler in der Nähe erscheint nichts: Monster nur in 24 bis 44 Blöcken Abstand, Eisengolems auch direkt neben
+  ihm und bis etwa 55 Blöcke weit, am Spawner höchstens 16 Blöcke entfernt.
 - Jede Farm mit Tieren, Monstern oder fließenden Items an mindestens vier Orten der Welt messen und dabei auch die Höhe
   wechseln: Bedrock rundet Positionen je nach Koordinate anders. Pläne, die an einem Ort perfekt liefen, fielen am
   nächsten ganz aus. Auch gedreht und gespiegelt messen, denn die App bietet beides an. Die vier Standardorte tun das.
 - Wo der Spieler zuschlägt, mit `t.fight` vom echten Platz aus messen und Plätze durchprobieren. In der Lohenfarm
   entschied ein halber Block über 200 oder 50 Ruten pro Stunde.
-- Wo Kinder oder Jungtiere groß werden, über das Erwachsenwerden hinaus messen (nach 24.000 Ticks) und in die Wand
-  nur volle Blöcke setzen: Aus der offenen Hälfte eines Zauntors schiebt Bedrock sie beim Wachsen nach draußen.
+- Wo Tiere gefüttert werden, `t.feed` nehmen: Es klickt wie ein Mensch. Tiere in einer engen Zelle stehen ineinander, und
+  jeder Klick trifft nur das vorderste. Eine Rinderfarm, die das Skript direkt fütterte, wäre für Menschen wertlos gewesen.
+- Die Zuchtpause dauert auf Bedrock gut eine Minute (gemessen), nicht fünf wie in Java.
+- Wo Kinder oder Jungtiere groß werden, über das Erwachsenwerden hinaus messen (nach 24.000 Ticks) und kein Zauntor in
+  die Wand setzen: Wer direkt am Tor steht, den schiebt Bedrock beim Wachsen nach draußen (so gemessen). Ein Zaun hält.
 - Farmen im Nether in echtem Gelände messen, nicht nur im leeren Raum: Höhlen, Ufer und Lava in der Nähe
   belegen die Obergrenze von 16 Monstern.
 - In Bedrock wachsen Pflanzen langsamer als in Java (Zufallstakt 1 statt 3). Java-Raten nie übernehmen.

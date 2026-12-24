@@ -162,8 +162,8 @@
       "f": "minecraft:fletching_table",
       "L": "minecraft:ladder[facing=east]",
       "h": "minecraft:hopper[facing=east]",
-      "c": "minecraft:chest[facing=east,type=right]",
-      "C": "minecraft:chest[facing=east,type=left]",
+      "c": "minecraft:chest[facing=east,type=left]",
+      "C": "minecraft:chest[facing=east,type=right]",
       "t": "minecraft:torch",
       "v": "minecraft:water[level=15]",
       "w": "minecraft:water[level=0]",
@@ -422,18 +422,18 @@
       "26.62",
       "26.71"
     ],
-    "date": "2026-12-22",
+    "date": "2026-12-24",
     "hours": 2,
     "measured": [
       {
         "item": "minecraft:iron_ingot",
-        "perHour": 377
+        "perHour": 350
       },
       {
         "item": "minecraft:poppy",
-        "perHour": 94
+        "perHour": 87
       }
     ],
-    "conditions": "Je eine Spielstunde auf beiden Versionen mit 20 erwachsenen Dorfbewohnern (402 Barren auf 26.71, 352 auf 26.62). Sechs weitere Farmen liefen gedreht und gespiegelt an anderen Orten und brachten in der ersten halben Stunde 138 bis 205 Barren. Ebene Wiese von 41 × 47 Blöcken in sonst leerer Welt, also ohne Höhlen, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Vermehrung und Bauablauf liefen getrennt je 80 Spielminuten auf beiden Versionen: Aus 2 Dorfbewohnern und 96 Broten wurden 24 und 23."
+    "conditions": "Je eine Spielstunde auf beiden Versionen an vier Orten, auch gedreht und gespiegelt, mit 20 erwachsenen Dorfbewohnern: 323 bis 379 Barren auf 26.62, 335 bis 374 auf 26.71. Zwei frühere Läufe brachten 352 und 402. Ebene Wiese von 41 × 47 Blöcken in sonst leerer Welt, also ohne Höhlen, Tag und Nacht, Monster an, Simulationsdistanz 4, Testspieler rund 25 Blöcke entfernt, kein anderes Dorf in der Nähe. Vermehrung und Bauablauf liefen getrennt je 80 Spielminuten auf beiden Versionen: Aus 2 Dorfbewohnern und 96 Broten wurden 24 und 23."
   }
 }

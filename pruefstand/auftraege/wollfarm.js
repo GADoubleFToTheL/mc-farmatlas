@@ -7,9 +7,8 @@ export default {
   async run(t) {
     await t.join([2, 3, 8], { mode: 'Creative' });
     await t.summon('hopper_minecart', [2, 1, 1]);
-    const [sheep] = await t.summon('sheep', [2, 3, 1], { event: 'minecraft:spawn_adult' });
-    await t.wait(1);
-    sheep.getComponent('minecraft:color').value = 0;
+    // Mit diesem Ereignis ist es immer weiß und erwachsen. Beim Schaf heißt es ohne „minecraft:“ davor.
+    await t.summon('sheep', [2, 3, 1], { event: 'spawn_adult' });
   },
   end(t) {
     t.check('Das Schaf ist noch da', t.mobs('sheep', [1, 3, 0], [3, 4, 2]).length === 1);

@@ -70,19 +70,19 @@
       ]
     },
     {
-      "text": "Bau aus Hilfsblöcken eine kleine Treppe bis zum oberen Glasrand und auf der anderen Seite, vor der Truhe, einen Turm aus drei Blöcken. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Zwei reichen für den Anfang.",
+      "text": "Vermehr deine Hühner zuerst auf der Wiese. Halte Samen in der Hand und klick jedes einmal an. Je zwei bekommen zusammen ein Küken, nach gut einer Minute geht es wieder. Nach 20 Minuten sind die Küken groß.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Es geht auch ohne Locken: Wirf vom Glasrand aus Eier in den Schacht. Aus etwa jedem achten schlüpft ein Küken, und die Küken bleiben drin.",
+      "text": "Bau aus Hilfsblöcken eine kleine Treppe bis zum oberen Glasrand und auf der anderen Seite, vor der Truhe, einen Turm aus drei Blöcken. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Mach das so oft, bis rund 20 drin sitzen. Nimm danach Treppe und Turm weg.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Bei rund 20 Hühnern kannst du aufhören. Nimm danach Treppe und Turm weg.",
+      "text": "Es geht auch mit Eiern: Wirf sie vom Glasrand aus in den Schacht. Aus etwa jedem achten schlüpft ein Küken, und die Küken bleiben drin. Allein mit den eigenen Eiern dauert das lange: Im Test waren aus zwei Hühnern nach drei Stunden erst vier bis zehn geworden.",
       "layers": [
         3
       ]
@@ -90,6 +90,7 @@
   ],
   "pitfalls": [
     "Der Auslauf des Trichters muss zur Truhe zeigen. Zeigt er woandershin, läuft der Trichter voll, und die übrigen Eier verschwinden nach fünf Minuten.",
+    "Füttern bringt im Schacht nichts. Alle Hühner sitzen im Trichter auf demselben Fleck, und jeder Klick trifft dasselbe Huhn. Im Test kam so kein einziges Küken.",
     "Küken legen nicht. Nach dem Schlüpfen dauert es 20 Minuten, bis aus ihnen Legehühner werden.",
     "Eine Lage Glas reicht nicht, einen Block hoch springen Hühner. Mit zwei Lagen ist im Test keines entkommen.",
     "Eier stapeln sich nur bis 16. Bei 20 Hühnern ist die große Truhe nach gut fünf Stunden voll.",
@@ -139,13 +140,13 @@
   "extras": [
     {
       "item": "Huhn",
-      "count": 6,
-      "note": "zum Hinauflocken, etwa die Hälfte landet im Schacht. Zwei darin reichen für den Anfang, gemessen haben wir mit 20"
+      "count": 4,
+      "note": "zum Vermehren auf der Wiese, je mehr, desto schneller. Gemessen haben wir mit 20 im Schacht"
     },
     {
       "item": "minecraft:wheat_seeds",
       "count": 40,
-      "note": "zum Locken und Füttern, zwei je Küken"
+      "note": "zum Vermehren, zwei je Küken, und zum Hinauflocken"
     },
     {
       "item": "Hilfsblöcke",

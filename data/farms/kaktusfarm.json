@@ -224,7 +224,7 @@
         "perHour": 32
       }
     ],
-    "conditions": "Leerer Server, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4, frisch gepflanzt. Der Wert ist das Mittel aus 14 Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Je Stunde kamen 25 bis 34 Kakteen in die Truhe. Zusätzlich hat ein Testspieler die Farm Schritt für Schritt gebaut und das Wasser mit zehn Eimern eingefüllt: Es verteilte sich wie im Plan."
+    "conditions": "Leerer Server, normale Wachstumsgeschwindigkeit, Simulationsdistanz 4, frisch gepflanzt. Der Wert ist das Mittel aus 14 Läufen von je zwei Spielstunden auf beiden Versionen und einem Lauf von einer Stunde, an verschiedenen Orten und in verschiedene Richtungen gedreht. Je Stunde kamen 25 bis 34 Kakteen in die Truhe. Zusätzlich hat ein Testspieler die Farm Schritt für Schritt gebaut und das Wasser mit zehn Eimern eingefüllt: Es verteilte sich wie im Plan. Schleichend etwas setzen kann er nicht: Wo das nötig ist, ist nur geprüft, dass er die Stelle sieht und erreicht."
   },
   "extras": [
     {

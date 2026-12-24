@@ -1,4 +1,4 @@
-# Recherche-Bericht (Stand: 23. Dezember 2026)
+# Recherche-Bericht (Stand: 24. Dezember 2026)
 
 ## Zahlen
 
@@ -31,17 +31,17 @@ Teile selbst gesetzt.
 
 | Farm | Im Spiel gemessen, pro Stunde | Versionen |
 |---|---|---|
-| Bambusfarm (Beobachter + Kolben) | 71 Bambus | 26.62 und 26.71 |
+| Bambusfarm (Beobachter + Kolben) | 46 Bambus | 26.62 und 26.71 |
 | Basalt-Generator | Funktion geprüft | 26.62 und 26.71 |
 | Braustand mit zwei Hebeln (halbautomatisch) | Funktion geprüft | 26.62 und 26.71 |
 | Bruchstein-Generator (kompakter Graben) | Funktion geprüft | 26.62 und 26.71 |
 | Dorfbewohner-Zucht (Turm mit Kinderzimmer) | Funktion geprüft | 26.62 und 26.71 |
 | Eierfarm (Trichter unter dem Hühnerstall) | 157 Ei | 26.62 und 26.71 |
-| Eisenfarm in der Grube | 90 Eisenbarren, 22 Mohn | 26.62 und 26.71 |
+| Eisenfarm in der Grube | 72 Eisenbarren, 16 Mohn | 26.62 und 26.71 |
 | Endermanfarm (Fallturm im End, mit Endermilbe) | 3.029 XP, 299 Enderperle | 26.62 und 26.71 |
 | Erntefeld mit Wasserknopf (Weizen und Karotten) | 24 Weizen, 53 Karotte | 26.62 und 26.71 |
-| Goldfarm im Nether (über dem Lavasee) | 138 Goldklumpen, 1.444 XP, 64 Goldschwert, 6 Goldbarren, 139 Verrottetes Fleisch | 26.62 und 26.71 |
-| Große Eisenfarm (Dorf unter dem Wasserbecken) | 377 Eisenbarren, 94 Mohn | 26.62 und 26.71 |
+| Goldfarm im Nether (über dem Lavasee) | 128 Goldklumpen, 1.337 XP, 65 Goldschwert, 7 Goldbarren, 132 Verrottetes Fleisch | 26.62 und 26.71 |
+| Große Eisenfarm (Dorf unter dem Wasserbecken) | 350 Eisenbarren, 87 Mohn | 26.62 und 26.71 |
 | Handelshalle (zehn Dorfbewohner) | Funktion geprüft | 26.62 und 26.71 |
 | Honigwabenfarm (drei Bienenstöcke) | 62 Honigwabe | 26.62 und 26.71 |
 | Hühnerfarm (Fleisch und Federn, ohne Lava) | 41 Rohes Hühnchen, 39 Feder | 26.62 und 26.71 |
@@ -52,7 +52,7 @@ Teile selbst gesetzt.
 | Lohenfarm am Spawner (Kolbentrichter) | 195 Lohenrute, 3.900 XP | 26.62 und 26.71 |
 | Mobturm (zwei Etagen, Dauerströmung) | 509 Verrottetes Fleisch, 237 Knochen, 229 Pfeil, 193 Schwarzpulver, 152 Faden | 26.62 und 26.71 |
 | Ofen-Automat (zwei Öfen mit Truhen) | Funktion geprüft | 26.62 und 26.71 |
-| Rinderfarm (Fleisch und Leder, halbautomatisch) | 96 Rohes Rindfleisch, 45 Leder | 26.62 und 26.71 |
+| Rinderfarm (Fleisch und Leder, halbautomatisch) | 72 Rohes Rindfleisch, 37 Leder | 26.62 und 26.71 |
 | Schleimfarm (im Schleim-Chunk, zwei Etagen) | 666 Schleimball | 26.62 und 26.71 |
 | Schneeballfarm (Schneegolem) | Funktion geprüft | 26.62 und 26.71 |
 | Seetangfarm (Beobachter und Kolben) | 85 Seetang | 26.62 und 26.71 |
@@ -79,10 +79,15 @@ Diese Anlagen stehen bewusst nicht mit Bauplan im Katalog:
 - **Ackerfeld mit Wasserspülung:** Rund ein Fünftel der Ernte ging verloren.
 - **Einreihige Seetangfarm** und mehrere **Kaktusfarmen** ohne Wasserbecken: zu viele Items blieben liegen.
 - **Rinderfarm mit offener Grube:** Alle zehn Kühe liefen um das Loch herum.
-- **Rinderfarm mit nur einer Falltür:** An manchen Orten blieben Kälber in der Zelle liegen. Im Katalog steht
-  deshalb die Fassung mit zwei Falltüren.
+- **Rinderfarm mit enger Glaszelle:** Sie stand bis zum 24. Dezember im Katalog, denn das Prüfskript fütterte jede
+  Kuh direkt. Mit echten Klicks trifft man nur die vorderste, und es kam kein einziges Kalb. Im Katalog steht
+  jetzt eine Weide mit Falltür im Boden.
 - **Rinderfarm mit Wasserlauf:** Mehr als die Hälfte der Kälber ertrank. Schafe und Schweine blieben im
   selben Bau stehen oder vermehrten sich nicht.
+- **Rinderfarm mit Zauntor:** Jedes Kalb, das direkt am Tor groß wurde, stand danach draußen. Am Zaun passierte
+  das nie. Die Weide im Katalog hat deshalb kein Tor.
+- **Hühner im Trichterschacht füttern:** Alle sitzen auf demselben Fleck, und jeder Klick traf dasselbe Huhn. Es
+  kam kein einziges Küken. Vermehrt wird deshalb vorher auf der Wiese.
 - **Dorfbewohner-Zucht mit Zauntoren in der Wand:** Kinder blieben halb im Tor stehen und standen nach dem
   Erwachsenwerden draußen. Im Katalog steht deshalb die Fassung mit geschlossener Wand.
 - **Hühnerkocher mit Lava:** An 12 von 20 Orten verbrannten alle Küken. Der Grund ist

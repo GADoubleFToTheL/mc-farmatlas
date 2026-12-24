@@ -38,18 +38,18 @@
     "afk": {
       "required": false,
       "distance": null,
-      "note": "Du fütterst alle fünf Minuten, der Rest läuft von selbst. Die Kälber wachsen nur, solange du in der Nähe bist."
+      "note": "Der Gang arbeitet von selbst, nur füttern musst du. Die Kälber wachsen nur, solange du in der Nähe bist."
     },
     "mobs": [
-      "Kühe: zwei zum Anfangen, rund zehn für den vollen Ertrag"
+      "Kühe: vier, zum Anfangen reichen zwei"
     ],
     "simulationDistance": "4 Chunks reichen (so gemessen)",
     "chunkAligned": false
   },
-  "principle": "Der Boden der Zelle besteht aus zwei Falltüren. Sind sie offen, bleibt ein Spalt: zu schmal für eine ausgewachsene Kuh, breit genug für ein Kalb. Du fütterst die großen Kühe, und jedes neue Kalb fällt in einen Gang darunter. Der ist nur einen Block hoch. Nach 20 Minuten ist das Kalb ausgewachsen, steckt mit dem Kopf in der Decke und erstickt. Rindfleisch und Leder fallen auf die Trichter im Boden und landen in der Truhe. Die Kühe in der Zelle bleiben am Leben.",
+  "principle": "Im Boden der Weide liegt eine Falltür. Steht sie offen, bleibt ein Loch: zu schmal für eine ausgewachsene Kuh, breit genug für ein Kalb. Du fütterst die großen Kühe vom Zaun aus, und ihre Kälber fallen nach und nach in den Gang darunter. Der ist nur einen Block hoch. Nach 20 Minuten ist das Kalb ausgewachsen, steckt mit dem Kopf in der Decke und erstickt. Rindfleisch und Leder fallen auf die Trichter im Boden und landen in der Truhe. Die Kühe auf der Weide bleiben am Leben.",
   "steps": [
     {
-      "text": "Heb einen Graben aus: einen Block breit, 16 Blöcke lang und drei tief. Er beginnt unter der späteren Weide und läuft unter der Zelle durch. Neben den Plätzen für die beiden Falltüren kommt noch je ein kleines Loch für den Hebel, einen Block tief. Die Erdblöcke dazwischen bleiben stehen.",
+      "text": "Heb einen Graben aus: einen Block breit, sieben Blöcke lang und drei tief. Er liegt unter der späteren Weide, nur das letzte Stück ragt unter dem Zaun hindurch nach draußen.",
       "layers": [
         1,
         2,
@@ -57,72 +57,61 @@
       ]
     },
     {
-      "text": "Stell die Truhe an das Ende des Grabens, ganz unten. Häng dann 15 Trichter daran und geh dabei rückwärts: schleichen und immer an die Rückseite des letzten klicken, so zeigt jeder zur Truhe. Die letzten zwei setzt du von oben.",
+      "text": "Stell die Truhe an das äußere Ende des Grabens, ganz unten. Häng darüber zwei Leitern an die Wand, so kommst du wieder heraus. Setz dann sechs Trichter an die Truhe und geh dabei rückwärts: schleichen und immer an die Rückseite des letzten klicken, so zeigt jeder zur Truhe. Die letzten zwei setzt du vom Rand aus.",
       "layers": [
-        1
+        1,
+        2,
+        3
       ]
     },
     {
-      "text": "Häng über der Truhe zwei Leitern an die Wand. Setz dann schleichend einen Erdblock auf den Trichter direkt neben der Truhe. Er trennt den Gang vom Schacht mit den Leitern. Deck den Graben danach in der obersten Lage wieder mit Erde zu. Offen bleiben nur der Platz über der Truhe und die beiden für die Falltüren. Darunter bleibt ein Gang, der überall genau einen Block hoch ist.",
+      "text": "Setz schleichend einen Erdblock auf den Trichter direkt neben der Truhe. Er trennt den Gang vom Schacht mit den Leitern. Deck den Graben danach in der obersten Lage wieder mit Erde zu. Offen bleiben nur der Platz über der Truhe und der für die Falltür, genau in der Mitte der Weide. Darunter bleibt ein Gang, der überall genau einen Block hoch ist.",
       "layers": [
         2,
         3
       ]
     },
     {
-      "text": "Stell dich auf die Seite mit den beiden kleinen Löchern und klick mit jeder Falltür auf die obere Hälfte der Wand gegenüber. Geschlossen liegen sie dann auf einer Höhe mit dem Boden. In jedes kleine Loch kommt ein Hebel, und zwar an den Erdblock, der zwischen ihm und der Falltür steht. Leg die Hebel noch nicht um.",
+      "text": "Stell dich neben das Loch und klick mit der Falltür auf die obere Hälfte der Wand gegenüber. Geschlossen liegt sie auf einer Höhe mit dem Boden. Lass sie noch zu.",
       "layers": [
         3
       ]
     },
     {
-      "text": "Bau die Zelle aus Glas. Auf der Seite ohne Hebel bleibt oben ein Spalt frei, durch den fütterst du später. Die beiden Stufen als Dach liegen in der oberen Hälfte: Klick dafür oben an das Glas.",
+      "text": "Zieh den Zaun um die Weide: außen 7 × 7 Blöcke, innen bleiben 5 × 5 frei. Lass gegenüber der Truhe vorerst einen Zaun weg, dort kommen die Kühe herein. Stell ein paar Fackeln daneben, damit nachts keine Monster auf der Weide erscheinen.",
       "layers": [
-        4,
-        5
+        4
       ]
     },
     {
-      "text": "Zieh den Zaun um die Weide und setz das Tor ein. Der Eingang von der Weide in die Zelle ist zwei Glasblöcke hoch. Lass ihn vorerst offen.",
+      "text": "Stell dich mit Weizen in der Hand ans andere Ende der Weide und lock die Kühe einzeln durch die Lücke. Steck den Weizen weg, geh hinaus und setz den letzten Zaun ein. Vier Kühe brauchst du. Hast du nur zwei, füttere sie zweimal, mit gut einer Minute Pause dazwischen. Warte dann, bis beide Kälber groß sind. Das dauert 20 Minuten.",
       "layers": [
-        4,
-        5
+        4
       ]
     },
     {
-      "text": "Halte Weizen in der Hand, führ die erste Kuh durch das Tor in die Weide und mach es zu. Stell dich dann außen hinter die Zelle, gegenüber der Weide: Die Kuh läuft zu dir in die Zelle. Steck den Weizen weg und setz zwei Erdblöcke übereinander in den Eingang.",
+      "text": "Stehen vier große Kühe auf der Weide, klappst du die Falltür auf. Das geht auch von draußen, über den Zaun hinweg. Ab jetzt fallen die Kälber in den Gang.",
       "layers": [
-        4,
-        5
+        4
       ]
     },
     {
-      "text": "Hol die zweite Kuh genauso in die Weide. Nimm erst dann die Erde heraus, lock noch einmal von hinten und mach den Eingang mit den beiden Glasblöcken endgültig zu.",
+      "text": "Stell dich zum Füttern mit Weizen in der Hand außen an den Zaun, dann drängen sich die Kühe vor dir. Klick jede einmal an und steck den Weizen gleich wieder weg, sonst bleiben auch die Kälber am Zaun. Je zwei Kühe bekommen ein Kalb, nach gut einer Minute geht es wieder. Das erste Fleisch liegt nach gut 20 Minuten in der Truhe.",
       "layers": [
-        4,
-        5
-      ]
-    },
-    {
-      "text": "Füttere die Kühe durch den Spalt mit Weizen. Je zwei bekommen ein Kalb, nach fünf Minuten geht es wieder. Lass die Falltüren zu, bis rund zehn große Kühe in der Zelle stehen. Im Test dauerte das von zwei Kühen an knapp eine Stunde.",
-      "layers": [
-        5
-      ]
-    },
-    {
-      "text": "Leg jetzt beide Hebel um. Die Falltüren klappen auf, und alle Kälber fallen in den Gang. Füttere weiter alle fünf Minuten jede Kuh einmal, ab da fällt jedes neue Kalb sofort. Nach einer halben Stunde lagen im Test rund 20 Stück Fleisch in der Truhe.",
-      "layers": [
-        5
+        4
       ]
     }
   ],
   "pitfalls": [
-    "Lock die Kühe einzeln. Zwei auf einmal verklemmten sich im Test oft im Eingang oder liefen außen herum. Nacheinander klappte es in 16 von 16 Versuchen.",
-    "Bau beide Falltüren ein. Mit nur einer blieben im Test an manchen Orten Kälber in der Zelle liegen.",
+    "Öffne die Falltür erst, wenn vier große Kühe da sind. Vorher verlierst du die Kälber, die du noch brauchst.",
+    "Lass den Weizen nicht in der Hand. Sonst bleiben auch die Kälber bei dir am Zaun: Im Test wurden so in einer Stunde über zehn von ihnen oben groß, und in der Truhe lag nur halb so viel.",
+    "Pass auf, wo du hintrittst: Durch die offene Falltür passt auch du. Klapp sie zu, bevor du auf die Weide gehst.",
+    "Nimm für die Weide kein Zauntor. Im Test rutschte jedes Kalb, das direkt am Tor groß wurde, nach draußen. Durch den Zaun kam keines.",
+    "Bau die Weide nicht kleiner. In einer engen Zelle stehen die Kühe ineinander, und jeder Klick trifft nur die vorderste. Im Test mit zehn Kühen kam so kein einziges Kalb.",
     "Der Gang darf nirgends höher als ein Block sein. Sonst werden die Kühe dort groß, ohne zu ersticken.",
     "Leite kein Wasser durch den Gang. Im Test ertrank dann über die Hälfte der Kälber, und tote Kälber bringen nichts.",
-    "Mit der Zeit werden ein paar Kühe genau unter den Falltüren groß und bleiben dort stehen. Das stört nicht: Nach zwei Stunden kamen im Test kaum noch welche dazu, und der Ertrag blieb fünf Stunden lang gleich.",
-    "Ohne Weizen kein Fleisch. Zehn Kühe fressen rund 120 Stück pro Stunde."
+    "Direkt unter der offenen Falltür haben die Kühe den Kopf frei und ersticken nicht. Im Test waren es auch nach sechs Stunden höchstens zwei. Das stört nicht.",
+    "Ohne Weizen kein Fleisch. Fütterst du alle zwei Minuten alle vier Kühe, brauchst du 120 Stück pro Stunde. Im Test waren es rund 80, denn nicht jede Kuh kam jedes Mal dran."
   ],
   "editionNotes": {
     "java": "Nur auf Bedrock geprüft. In Java verletzen sich Tiere, wenn mehr als 24 auf einem Block stehen."
@@ -134,13 +123,18 @@
   "extras": [
     {
       "item": "Kuh",
-      "count": 2,
-      "note": "zum Anfangen"
+      "count": 4,
+      "note": "zwei genügen, dann dauert der Anfang 20 Minuten länger"
     },
     {
       "item": "minecraft:wheat",
       "count": 64,
-      "note": "zum Locken und für die erste Stunde Füttern"
+      "note": "zum Locken und für die erste halbe Stunde Füttern"
+    },
+    {
+      "item": "Fackeln",
+      "count": 4,
+      "note": "für das Licht an der Weide"
     }
   ],
   "sources": [
@@ -169,19 +163,19 @@
       "26.62",
       "26.71"
     ],
-    "date": "2026-12-23",
-    "hours": 14.7,
+    "date": "2026-12-24",
+    "hours": 4,
     "measured": [
       {
         "item": "minecraft:beef",
-        "perHour": 96
+        "perHour": 72
       },
       {
         "item": "minecraft:leather",
-        "perHour": 45
+        "perHour": 37
       }
     ],
-    "conditions": "Je fünf Spielstunden auf beiden Versionen an je zwei Orten, mit zehn großen Kühen, die alle fünf Minuten gefüttert wurden. Der Wert ist das Mittel der letzten vier Stunden: 94 bis 99 Rindfleisch und 44 bis 46 Leder. Zehn weitere Läufe begannen mit zwei Kühen. Dort gingen nach 51 Minuten die Falltüren auf, danach kamen mit elf großen Kühen 103 bis 123 Rindfleisch pro Stunde. An elf Orten und in allen acht Ausrichtungen fiel jedes Kalb durch, keins starb zu früh, und nichts blieb liegen. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut und die Kühe hineingelockt. Simulationsdistanz 4, Testspieler direkt neben der Zelle."
+    "conditions": "Je zwei Spielstunden auf beiden Versionen an vier Orten, gedreht und gespiegelt. Am Anfang standen zwei Kühe auf der Weide. Nach gut 20 Minuten waren es vier große, und die Falltür ging auf. Gezählt wurde die zweite Stunde: 63 bis 79 Rindfleisch, 29 bis 44 Leder und 111 bis 135 Erfahrungspunkte vom Füttern. Der Testspieler stand außen am Zaun und klickte die Kühe alle zwei Minuten an, so wie ein Mensch. Fütterst du seltener, kommt entsprechend weniger heraus. In einem der acht Läufe wurde ein Kalb oben groß, statt in den Gang zu fallen. Ein Lauf über sechs Stunden, noch mit Zauntor, brachte pro Stunde genauso viel. Truhe, Leitern, Falltür, Zaun und die Erde über dem Gang hat der Testspieler auf beiden Versionen selbst gesetzt. Schleichend etwas setzen kann er nicht: Bei den Trichtern und dem Erdblock neben der Truhe ist nur geprüft, dass er die Stelle sieht und erreicht. Danach hat er zwei Kühe hineingelockt und die Falltür über den Zaun hinweg geöffnet. Es war immer Mittag, ohne Monster. Simulationsdistanz 4."
   },
   "rate": null,
   "status": "ungeprueft",
@@ -191,7 +185,7 @@
     "start": {
       "x": 3,
       "y": 0,
-      "z": 17
+      "z": 7
     },
     "palette": {
       "D": "minecraft:dirt",
@@ -199,25 +193,11 @@
       "C": "minecraft:chest[facing=south]",
       "o": "minecraft:oak_trapdoor[facing=east,half=top,open=false]",
       "L": "minecraft:ladder[facing=north]",
-      "G": "minecraft:glass",
-      "s": "minecraft:smooth_stone_slab[type=top]",
-      "H": "minecraft:lever[face=wall,facing=east,powered=false]",
-      "f": "minecraft:oak_fence",
-      "T": "minecraft:oak_fence_gate[facing=north,open=false]"
+      "f": "minecraft:oak_fence"
     },
     "layers": [
       [
         ".......",
-        ".......",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
-        "...h...",
         "...h...",
         "...h...",
         "...h...",
@@ -228,17 +208,7 @@
         "......."
       ],
       [
-        ".......",
         "...D...",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
-        "..D.D..",
         "..D.D..",
         "..D.D..",
         "..D.D..",
@@ -250,19 +220,9 @@
       ],
       [
         ".......",
-        ".......",
         "...D...",
         "...D...",
-        "...D...",
-        "...D...",
-        "...D...",
-        "..DoDH.",
-        "..DoDH.",
-        "...D...",
-        "...D...",
-        "...D...",
-        "...D...",
-        "...D...",
+        "..DoD..",
         "...D...",
         "...D...",
         "...D...",
@@ -270,44 +230,13 @@
         "...D..."
       ],
       [
-        "fffTfff",
+        "fffffff",
         "f.....f",
         "f.....f",
         "f.....f",
         "f.....f",
         "f.....f",
-        "fffGfff",
-        "..G.G..",
-        "..G.G..",
-        "...G...",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        "......."
-      ],
-      [
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        "...G...",
-        "...sG..",
-        "...sG..",
-        "...G...",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
-        ".......",
+        "fffffff",
         ".......",
         "......."
       ]

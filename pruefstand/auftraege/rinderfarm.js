@@ -1,22 +1,33 @@
-/** Zehn große Kühe, alle fünf Minuten gefüttert. Gezählt wird ab der zweiten Stunde, wenn die ersten Kälber groß sind. */
+/**
+ * Beginnt wie beim Nachbauen mit zwei Kühen und geschlossener Falltür. Sind es vier große, geht sie auf. Von da an
+ * füttert der Testspieler alle zwei Minuten vom Zaun aus. Gezählt wird ab der zweiten Stunde, wenn die ersten Kälber groß sind.
+ */
 export default {
   tempo: 40,
   warmup: 72_000,
   duration: 144_000,
+  meadow: 4,
   async run(t) {
-    t.command('fill {0,2,7} {1,2,9} glass');
-    await t.join([1, 3, 8], { mode: 'Creative' });
-    for (let i = 0; i < 10; i++) await t.summon('cow', [3, 3, 7 + (i % 2)], { event: 'minecraft:spawn_adult' });
-    await t.use([5, 2, 8]);
-    await t.wait(6);
-    await t.use([5, 2, 7]);
-    for (let tick = 100; tick < 144_000; tick += 6100) {
+    const PASTURE = [[1, 3, 1], [5, 3, 5]];
+    const grown = () => t.mobs('cow', ...PASTURE).filter((e) => !e.hasComponent('minecraft:is_baby')).length;
+    await t.join([-1, 3, 3], { mode: 'Survival' });
+    t.tester.teleport(t.point([0.07, 3, 3.5])); // dicht an den Zaun
+    for (const x of [1, 5]) await t.summon('cow', [x, 3, 4], { event: 'minecraft:spawn_adult' });
+    while (t.mobs('cow', ...PASTURE).length < 4) {
+      await t.feed('cow', ...PASTURE, 'wheat');
+      await t.wait(1300);
+    }
+    while (grown() < 4) await t.wait(200);
+    await t.use([3, 2, 3]);
+    for (let tick = t.tick; tick < 141_000; tick += 2400) {
       await t.until(tick);
-      await t.feed('cow', [3, 3, 7], [3, 4, 8], 'wheat');
+      await t.feed('cow', ...PASTURE, 'wheat');
     }
   },
   end(t) {
-    const cows = t.mobs('cow', [3, 3, 7], [3, 4, 8]);
-    t.check('In der Zelle stehen genau die zehn großen Kühe', cows.length === 10 && !cows.some((e) => e.hasComponent('minecraft:is_baby')), cows.length);
+    const cows = t.mobs('cow', [1, 3, 1], [5, 3, 5]).filter((e) => !e.hasComponent('minecraft:is_baby'));
+    t.check('Mindestens vier große Kühe stehen auf der Weide', cows.length >= 4, cows.length);
+    const outside = t.mobs('cow').map((e) => t.toPlan(e.location)).filter(([x, , z]) => x < 0.5 || x > 6.5 || z < 0.5 || z > 6.5);
+    t.check('Keine Kuh ist ausgebrochen', outside.length === 0, outside);
   },
 };

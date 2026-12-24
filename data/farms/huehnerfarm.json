@@ -78,20 +78,19 @@
       ]
     },
     {
-      "text": "Bau aus Hilfsblöcken eine Treppe bis zum oberen Glasrand und auf der anderen Seite einen genauso hohen Turm. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Zwei reichen für den Anfang.",
-      "layers": [
-        4,
-        5
-      ]
-    },
-    {
-      "text": "Es geht auch ohne Locken: Wirf vom Glasrand aus Eier in den Schacht. Die Küken bleiben drin, werden groß und legen dann selbst Eier.",
+      "text": "Vermehr deine Hühner zuerst auf der Wiese. Halte Samen in der Hand und klick jedes einmal an. Je zwei bekommen zusammen ein Küken, nach gut einer Minute geht es wieder. Nach 20 Minuten sind die Küken groß.",
       "layers": [
         5
       ]
     },
     {
-      "text": "Füttere die Hühner von oben mit Samen. Je zwei bekommen zusammen ein Küken, nach fünf Minuten geht es wieder. Je mehr Hühner oben sitzen, desto mehr landet in der Truhe.",
+      "text": "Bau aus Hilfsblöcken eine Treppe bis zum oberen Glasrand und auf der anderen Seite einen genauso hohen Turm. Halte Samen in der Hand und lock fünf oder sechs Hühner hinauf. Spring dann ein paar Mal über den offenen Schacht hin und her. Die Hühner laufen dir nach, und etwa die Hälfte fällt hinein. Mach das ruhig oft: Je mehr Hühner oben sitzen, desto mehr landet in der Truhe. Nimm danach Treppe und Turm weg.",
+      "layers": [
+        5
+      ]
+    },
+    {
+      "text": "Es geht auch mit Eiern, zum Beispiel aus der Eierfarm: Wirf sie vom Glasrand aus in den Schacht. Aus etwa jedem achten schlüpft ein Küken. Es bleibt drin, wird groß und legt dann selbst Eier.",
       "layers": [
         5
       ]
@@ -101,6 +100,7 @@
     "In den ersten 20 Minuten bleibt die Truhe leer. Die ersten Küken müssen erst wachsen.",
     "Der Werfer klickt nicht, obwohl Eier gelegt werden: Dann ist meist der Komparator oder der Beobachter verkehrt herum gesetzt.",
     "Setz den Komparator vor dem oberen Trichter. Andersherum verdeckt dir der Trichter die Stelle.",
+    "Füttern bringt im Schacht nichts. Alle Hühner sitzen im Trichter auf demselben Fleck, und jeder Klick trifft dasselbe Huhn. Im Test mit dem gleichen Schacht der Eierfarm kam so kein einziges Küken.",
     "Locke jedes Huhn einmal mit Samen. Hühner, die nie Futter gesehen haben, verschwinden, wenn du dich weit entfernst. Im Test waren sie bei 40 Blöcken Abstand nach kurzer Zeit alle weg. Gelockte und aus Eiern geschlüpfte Hühner sind geblieben.",
     "Wenige Hühner bringen wenig. Im Test kam je Huhn etwa ein Hühnchen pro Stunde zusammen.",
     "Das Fleisch ist roh, brate es vor dem Essen. Dafür passt der Ofen-Automat."
@@ -116,13 +116,13 @@
   "extras": [
     {
       "item": "Huhn",
-      "count": 6,
-      "note": "zum Hinauflocken, etwa die Hälfte landet im Schacht. Zwei darin reichen für den Anfang, gemessen haben wir mit 40"
+      "count": 4,
+      "note": "zum Vermehren auf der Wiese, je mehr, desto schneller. Gemessen haben wir mit 40 im Schacht"
     },
     {
       "item": "minecraft:wheat_seeds",
-      "count": 32,
-      "note": "zum Locken und Füttern, zwei je Küken"
+      "count": 80,
+      "note": "zum Vermehren, zwei je Küken, und zum Hinauflocken"
     },
     {
       "item": "Hilfsblöcke",
@@ -161,7 +161,7 @@
         "perHour": 39
       }
     ],
-    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit 40 ausgewachsenen Hühnern. Der Wert ist das Mittel der Stunde ab der 20. Minute, wenn die ersten Küken groß sind: 32 bis 50 Hühnchen und 28 bis 49 Federn. Acht weitere Läufe mit einem um eine Lage höheren Glasschacht brachten genauso viel. Gedreht und gespiegelt an anderen Orten waren es in sechs Läufen 25 bis 53 Hühnchen und 19 bis 54 Federn. Kein Huhn ging verloren, und nichts blieb liegen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, ohne Abweichung vom Plan."
+    "conditions": "Je 80 Spielminuten auf beiden Versionen an je zwei Orten, mit 40 ausgewachsenen Hühnern. Der Wert ist das Mittel der Stunde ab der 20. Minute, wenn die ersten Küken groß sind: 32 bis 50 Hühnchen und 28 bis 49 Federn. Acht weitere Läufe mit einem um eine Lage höheren Glasschacht brachten genauso viel. Gedreht und gespiegelt an anderen Orten waren es in sechs Läufen 25 bis 53 Hühnchen und 19 bis 54 Federn. Kein Huhn ging verloren, und nichts blieb liegen. Simulationsdistanz 4, Testspieler acht Blöcke entfernt. Ein Testspieler hat die Farm auf beiden Versionen Schritt für Schritt gebaut, ohne Abweichung vom Plan. Schleichend etwas setzen kann er nicht: Wo das nötig ist, ist nur geprüft, dass er die Stelle sieht und erreicht."
   },
   "rate": null,
   "status": "ungeprueft",
