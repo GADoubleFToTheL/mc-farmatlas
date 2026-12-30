@@ -101,7 +101,6 @@ export default {
       { item: 'daylight_detector', stand: [14.5, 2, 3.5], aim: [12.5, 3, 3.5], result: [12, 3, 3] },
       { item: 'torch', stand: [5.5, 4, 2.5], aim: [3.5, 4, 3.5], result: [3, 4, 3] },
       { item: 'torch', stand: [5.5, 4, 2.5], aim: [7.5, 4, 3.5], result: [7, 4, 3] },
-      { item: 'stick', stand: [-0.4, 1, 3.5], aim: [0.4, 0.875, 3.5], result: [0, 0, 3] },
       { ignore: [[0, 1, 3]] },
     ]);
   },

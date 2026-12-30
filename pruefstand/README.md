@@ -61,6 +61,8 @@ Am Ende steht „Bestanden.“ oder „NICHT bestanden.“ mit den Gründen. Bes
 - Im Mittel aller Orte kamen mindestens drei Viertel von dem zusammen, was der Katalog unter `test` nennt, und kein
   einzelner Ort lag weit darunter. Wo nur wenig zusammenkommt, darf es etwas mehr abweichen, denn da wirkt der Zufall
   stärker.
+- Solange der Katalog keine Werte nennt, hat jeder Ort etwas geliefert. Geht es nicht um Ertrag, braucht der Auftrag
+  stattdessen eigene Prüfungen.
 - Alles, was der Auftrag zusätzlich prüft, stimmt (✓), und der Testspieler lebt noch.
 
 Jede Meldung aus dem Spiel steht danach in `pruefstand/ergebnisse/`.
@@ -91,7 +93,7 @@ export default {
 | Feld | Bedeutung |
 |---|---|
 | `tempo` | So viel schneller läuft die Zeit. Pflanzen und Redstone bis 60, alles mit Tieren, Monstern oder Dorfbewohnern bis 40. |
-| `duration` | Laufzeit in Ticks. 20 sind eine Sekunde, 24.000 ein Spieltag, 72.000 eine Spielstunde. Ohne Angabe endet der Lauf mit `run`. |
+| `duration` | Laufzeit in Ticks. 20 sind eine Sekunde, 24.000 ein Spieltag, 72.000 eine Spielstunde. Ohne Angabe endet der Lauf mit `run`. Dann wird der Ertrag nur angezeigt, nicht gewertet, und der Auftrag braucht eigene Prüfungen mit `t.check`. |
 | `warmup` | So viele Ticks der Laufzeit vergehen, bevor gezählt wird. |
 | `commands` | Spielbefehle vor dem Aufbau. Ohne sie ist es immer Mittag, ohne Wetter und ohne Monster. |
 | `meadow` | So breit ist die Wiese rund um die Farm. Ohne Angabe steht sie in der Luft. |
@@ -111,7 +113,7 @@ Mit `t` bedienst du das Spiel. Das meiste erklärt sich in den vorhandenen Auftr
 | `await t.join(ort, { mode, look })` | stellt den Testspieler hin |
 | `await t.wait(ticks)`, `await t.until(tick)`, `t.every(ticks, …)` | warten oder regelmäßig etwas tun |
 | `await t.summon('cow', ort, { count })`, `await t.villager(ort)` | Tiere, Monster und Dorfbewohner |
-| `t.put(ort, 'shears', 1)`, `t.drop(ort, 'wheat', 64)` | in einen Behälter legen, auf den Boden werfen |
+| `t.put(ort, 'shears', 1)`, `t.drop(ort, 'wheat', 64)` | in einen Behälter legen, auf den Boden werfen. Was erst nach dem ersten `await` in einen Behälter kommt, zählt als Ertrag mit. Leg Zutaten deshalb davor hinein oder gib einen `warmup` an. |
 | `t.fight(von, bis, { weapon })` | schlägt zweimal pro Sekunde nach dem nächsten Mob zwischen `von` und `bis`, den der Testspieler von seinem Platz aus sieht und erreicht |
 | `await t.feed('cow', von, bis, 'wheat')` | lockt die Tiere zwischen `von` und `bis` mit dem Futter an und klickt jedes große an, das nah genug steht |
 | `t.dig(ort, { item })`, `await t.use(ort, { item, face })` | abbauen, anklicken |

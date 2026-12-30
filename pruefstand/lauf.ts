@@ -199,9 +199,13 @@ export function evaluate(messages: Message[], places: number[], measured: Readon
       }
     }
   }
-  // Sonst hätte auch eine Farm bestanden, die gar nichts liefert.
-  const proof = results.some((r) => Object.keys(r.gained).length > 0) || messages.some((m) => m.t === 'check' && m.text !== STILL_ALIVE);
-  if (measured.length === 0 && !proof) problems.push('Nichts gemessen: kein Ertrag und keine Prüfung');
+  // Eine neue Farm hat noch keine Werte im Katalog. Liefert sie nichts oder nur an manchen Orten, muss das trotzdem auffallen.
+  if (measured.length === 0) {
+    const idle = results.filter((r) => Object.keys(r.gained).length === 0);
+    const checked = messages.some((m) => m.t === 'check' && m.text !== STILL_ALIVE);
+    if (idle.length < results.length) problems.push(...idle.map((r) => `Ort ${r.nr}: kein Ertrag, an anderen Orten schon`));
+    else if (!checked) problems.push('Nichts gemessen: kein Ertrag und keine Prüfung');
+  }
   for (const m of messages) {
     if (m.t === 'error') problems.push(`${m.place ? `Ort ${m.place}: ` : ''}${m.text.trim()}`);
     if (m.t !== 'check') continue;
@@ -396,7 +400,8 @@ async function main(): Promise<number> {
     for (const p of problems) console.log(`! ${p}`);
     console.log(problems.length === 0 ? 'Bestanden.' : 'NICHT bestanden.');
     mkdirSync(RESULTS, { recursive: true });
-    const result = join(RESULTS, `${name}-${server.version}`);
+    // Ein Lauf an nur einem Ort soll das Ergebnis aller Orte nicht überschreiben.
+    const result = join(RESULTS, `${name}-${server.version}${values.ort ? `-ort${values.ort}` : ''}`);
     writeFileSync(`${result}.json`, JSON.stringify({ farm: farm.id, server: server.version, date: new Date().toISOString(), passed: problems.length === 0, problems, lines, places: farms.map(({ p }) => p), messages }, null, 1));
     writeFileSync(`${result}.log`, log);
     console.log(`Einzelheiten: ${result}.json (und .log)`);

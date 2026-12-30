@@ -134,4 +134,9 @@ describe('evaluate', () => {
     expect(evaluate(run(0, [check('Kein Huhn fehlt')]), [1], []).problems).toEqual([]);
     expect(evaluate(run(5), [1], []).problems).toEqual([]);
   });
+
+  it('besteht nicht, wenn eine neue Farm nur an manchen Orten liefert, auch wenn eine Prüfung stimmt', () => {
+    const second = run(0, [{ t: 'check', place: 1, ok: true, text: 'Kein Huhn fehlt' }]).map((m) => ({ ...m, place: 2 }) as Message);
+    expect(evaluate([...run(5), ...second], [1, 2], []).problems).toEqual(['Ort 2: kein Ertrag, an anderen Orten schon']);
+  });
 });

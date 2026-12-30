@@ -183,6 +183,7 @@ function FarmPageContent({ summary, tab: tabParam }: { summary: FarmSummary; tab
         <FarmInfo
           summary={summary}
           myEdition={settings.edition}
+          orientation={farmState.orientation}
           onOpenPlan={() => navigate(`/farm/${farm.id}/bauplan`, { replace: true })}
           onOpenLayer={(l) => navigate({ pathname: `/farm/${farm.id}/bauplan`, search: `?ebene=${l + 1}` }, { replace: true })}
           notice={

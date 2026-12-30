@@ -12,11 +12,13 @@ import { displayName } from '../../lib/names';
 import { withoutRoof } from '../../lib/scenery';
 import { EDITIONS, type Edition, type Farm } from '../../lib/schema';
 import { structureFromBlueprint } from '../../lib/structure';
+import type { Orientation } from '../../lib/transform';
 import { Difficulty, Fold, Section } from '../../ui/controls';
 import { Icon } from '../../ui/Icon';
 import { formatPerHour, formatSize } from '../catalog/FarmCard';
 import { FarmPicture } from '../viewer/FarmPicture';
 import { ItemSlot } from '../viewer/ItemSlot';
+import { OrientationHint } from '../viewer/LayerSteps';
 
 /** Zeile aus Bezeichnung und Wert. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
@@ -89,6 +91,7 @@ function Yields({ farm }: { farm: Farm }) {
 export function FarmInfo({
   summary,
   myEdition,
+  orientation,
   onOpenLayer,
   onOpenPlan,
   notice,
@@ -96,6 +99,7 @@ export function FarmInfo({
 }: {
   summary: FarmSummary;
   myEdition: Edition;
+  orientation: Orientation;
   onOpenLayer: (layer: number) => void;
   onOpenPlan: () => void;
   /** Hinweise direkt unter dem Bild (fehlender Bauplan, Import, Version). */
@@ -195,6 +199,7 @@ export function FarmInfo({
 
         {farm.steps.length > 0 && (
           <Section title="Bauschritte">
+            <OrientationHint orientation={orientation} className="mb-3" />
             <ol>
               {farm.steps.map((step, i) => (
                 <li key={i} className="flex gap-4 border-t border-line py-3.5">

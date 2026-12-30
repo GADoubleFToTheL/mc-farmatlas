@@ -80,6 +80,7 @@ Wichtige Zusammenhänge:
 - `stepsOfLayer` (ebenfalls `catalog.ts`) sucht die Bauschritte einer Ebene, `viewer/LayerSteps.tsx` zeigt sie im
   Bauplan und im Bau-Modus. Liegt ein früherer Schritt weiter oben, steht dabei „erst nach Schritt n auf Ebene m“.
   Schritte ohne `layers` erscheinen, wenn alle Ebenen abgehakt sind.
+  Die Texte beschreiben immer das Original. Wo Bauschritte stehen, gehört darum `OrientationHint` dazu.
 - `app/ErrorBoundary.tsx` fängt Abstürze beim Zeichnen ab, etwa wenn ohne Netz ein Programmteil fehlt.
 - `db/store.ts` übernimmt bei der Rückkehr ins Fenster, was ein zweites Fenster gespeichert hat (`catchUp`). Dabei gilt, was
   in der Datenbank steht; jede Änderung muss darum sofort auch dorthin. Ließ sich die Datenbank beim Start nicht öffnen,

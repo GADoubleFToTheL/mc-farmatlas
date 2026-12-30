@@ -43,7 +43,7 @@
       "note": "Die Hühner legen nur Eier, solange du in der Nähe bist. Die Farm läuft nebenbei, du musst nichts tun."
     },
     "mobs": [
-      "Hühner: zwei zum Anfangen, gemessen mit 20"
+      "Hühner: vier zum Vermehren auf der Wiese, gemessen mit 20 im Schacht"
     ],
     "simulationDistance": "4 Chunks reichen (so gemessen)",
     "chunkAligned": false
